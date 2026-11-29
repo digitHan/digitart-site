@@ -36,6 +36,7 @@ nav .menu a{opacity:.85}
 nav .menu a:hover{opacity:1}
 nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
 body.paper nav{color:var(--ink)}
+body.past nav{color:#fff}
 body.past nav{background:rgba(11,12,14,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* 고정 장면 위 글 */
@@ -614,6 +615,7 @@ function loop(now){
   requestAnimationFrame(loop);
   const past=scrollY>sceneEl.offsetHeight-innerHeight*.98;
   document.body.classList.toggle('past',past);
+  if(past)document.body.classList.remove('paper'); /* 내려간 뒤 검은 메뉴 글씨가 남지 않게 */
   if(past&&FIX===null)return; /* 장면이 가려지면 그리지 않는다 */
   const t=(now-t0)/1000;
   U.uTime.value=t;

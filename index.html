@@ -647,7 +647,7 @@ if(Q.has('mx')){tmx=mx=parseFloat(Q.get('mx'));}
 
 loadSet(innerWidth<760).then(()=>{ready=true;start();});
 function start(){
-  window.__lp&&__lp(1,1);setTimeout(()=>document.getElementById('load').classList.add('done'),Math.max(250,1500-performance.now()));
+  window.__lp&&__lp(1,1);setTimeout(()=>document.getElementById('load').classList.add('done'),Math.max(150,1000-performance.now()));
   t0=performance.now();
   if(FIX!==null){p=pt=FIX;scrollTo(0,(sceneEl.offsetHeight-innerHeight)*FIX);}
   requestAnimationFrame(loop);

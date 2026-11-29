@@ -80,8 +80,39 @@ body.paper .toggle{color:var(--ink)}
 @keyframes wheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 @keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.hint .ms i,.hint .ln i{animation:none}}
-.load{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:800;letter-spacing:.32em;font-size:22px;transition:opacity .6s}
-.load.done{opacity:0;pointer-events:none}
+.load{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 50% 45%,#0f1a26 0%,#0b0c0e 62%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease .1s,visibility 0s .9s}
+.load::before{content:"";position:absolute;inset:-20%;background-image:radial-gradient(rgba(138,192,234,.22) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);opacity:.55;animation:ldGrid 14s linear infinite}
+.load::after{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(29,111,185,.38),rgba(29,111,185,0) 62%);filter:blur(10px);animation:ldGlow 3.2s ease-in-out infinite}
+.ld-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.ld-lock{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
+.ld-mk{width:clamp(64px,9vw,92px);height:auto;overflow:visible}
+.ld-wd{width:clamp(150px,22vw,230px);height:auto;color:#fff;overflow:visible}
+.ld-mk .ol{fill:none;stroke:#8ac0ea;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ldDraw 1s cubic-bezier(.6,0,.2,1) forwards,ldOl .6s ease 1.25s forwards}
+.ld-mk .fc{opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(10px) scale(.94);animation:ldFace .7s cubic-bezier(.2,.8,.2,1) forwards}
+.ld-mk .f1{animation-delay:.55s}.ld-mk .f2{animation-delay:.68s}.ld-mk .f3{animation-delay:.81s}.ld-mk .f4{animation-delay:.94s}
+.ld-mk .hole{fill:none;stroke:#8ac0ea;stroke-width:3;opacity:0;animation:ldHole 2.4s ease-in-out 1.3s infinite}
+.ld-wd .st{fill:none;stroke:currentColor;stroke-width:13;stroke-dasharray:1;stroke-dashoffset:1;animation:ldDraw .9s cubic-bezier(.6,0,.2,1) forwards}
+.ld-wd .st:nth-child(1){animation-delay:.5s}.ld-wd .st:nth-child(2){animation-delay:.72s}
+.ld-wd .bar{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:ldBar .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ld-wd .b1{animation-delay:.62s}.ld-wd .b2{animation-delay:.84s}.ld-wd .b3{animation-delay:1s}.ld-wd .b4{animation-delay:1.08s}.ld-wd .b5{animation-delay:1.16s}
+.ld-wd .bl{fill:currentColor}
+.ld-pr{display:flex;align-items:center;gap:12px;opacity:0;animation:ldIn .6s ease .9s forwards}
+.ld-track{position:relative;width:clamp(140px,18vw,200px);height:2px;background:rgba(255,255,255,.1);overflow:hidden;border-radius:2px}
+.ld-track i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(.04);background:linear-gradient(90deg,#1d6fb9,#8ac0ea);box-shadow:0 0 12px #2f8cf0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ld-track::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:ldScan 1.6s ease-in-out infinite}
+.ld-pc{font:600 13px/1 Pretendard,system-ui,sans-serif;color:#8ac0ea;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right;letter-spacing:.04em}
+.load.done{opacity:0;visibility:hidden;pointer-events:none}
+.load.done .ld-in{transform:scale(1.06);filter:blur(6px)}
+@keyframes ldDraw{to{stroke-dashoffset:0}}
+@keyframes ldOl{to{opacity:0}}
+@keyframes ldFace{to{opacity:1;transform:none}}
+@keyframes ldBar{to{opacity:1;transform:none}}
+@keyframes ldIn{to{opacity:1}}
+@keyframes ldHole{0%,100%{opacity:0}50%{opacity:.9}}
+@keyframes ldGlow{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes ldGrid{to{transform:translate(26px,26px)}}
+@keyframes ldScan{from{left:-40%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.load *,.load::before,.load::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 .scroll{height:700vh;position:relative;z-index:2}
 
 /* 장면 뒤 본문 */
@@ -258,7 +289,11 @@ body.paper .toggle{color:var(--ink)}
 <link rel="stylesheet" href="assets/nav.css">
 </head>
 <body class="paper">
-<div class="load" id="load">DIGIT</div>
+<div class="load" id="load" role="status" aria-label="불러오는 중"><div class="ld-in"><div class="ld-lock">
+<svg class="ld-mk" viewBox="40 64 270 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path class="fc f1" d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path class="fc f2" d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path class="fc f3" d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path class="fc f4" d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/></g><path class="ol" pathLength="1" d="M175 72 300 143V288L175 357 48 288V143Z"/><path class="hole" d="M175 170 213 192V238L175 260 135 238V192Z"/></svg>
+<svg class="ld-wd" viewBox="390 100 710 230" aria-hidden="true"><g><path class="st" pathLength="1" d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path class="st" pathLength="1" d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path class="bar b3" d="M760 210H830V223H773Z"/><path class="bar b4" d="M917 108H1088V121H917Z"/><path class="bar b5" d="M997 121H1009V322L997 310Z"/></g><g><path class="bar bl b1" d="M605 108H617V310L605 322Z"/><path class="bar bl b2" d="M866 108H878V310L866 322Z"/></g></svg>
+</div><div class="ld-pr"><div class="ld-track"><i id="ldb"></i></div><span class="ld-pc" id="ldp">0%</span></div></div></div>
+<script>window.__lp=function(a,b){var r=b?a/b:1,e=document.getElementById('ldb'),p=document.getElementById('ldp');if(e)e.style.transform='scaleX('+Math.max(.04,r)+')';if(p)p.textContent=Math.round(r*100)+'%';};</script>
 <canvas id="gl"></canvas>
 <div class="shade" id="shade"></div>
 
@@ -568,7 +603,7 @@ function loadTex(list){return new Promise(res=>{let i=0;const nx=()=>{if(!list||
 let T={},hasG=false,phone=null,ready=false;
 function loadSet(isPhone){
   phone=isPhone;const M=isPhone?PH:PC;const keys=Object.keys(M);
-  return Promise.all(keys.map(k=>loadTex(M[k]))).then(arr=>{
+  let nd=0;const tot=keys.length;return Promise.all(keys.map(k=>loadTex(M[k]).then(t=>{nd++;window.__lp&&__lp(nd,tot);return t;}))).then(arr=>{
     T={};keys.forEach((k,i)=>T[k]=arr[i]);
     const asp=t=>t?t.image.width/t.image.height:1;
     U.tAd.value=T.A;U.uTex.value.set(T.A.image.width,T.A.image.height);
@@ -612,7 +647,7 @@ if(Q.has('mx')){tmx=mx=parseFloat(Q.get('mx'));}
 
 loadSet(innerWidth<760).then(()=>{ready=true;start();});
 function start(){
-  document.getElementById('load').classList.add('done');
+  window.__lp&&__lp(1,1);setTimeout(()=>document.getElementById('load').classList.add('done'),Math.max(250,1500-performance.now()));
   t0=performance.now();
   if(FIX!==null){p=pt=FIX;scrollTo(0,(sceneEl.offsetHeight-innerHeight)*FIX);}
   requestAnimationFrame(loop);

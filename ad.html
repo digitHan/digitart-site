@@ -320,7 +320,7 @@ nav .ad:hover{color:var(--accent)}
   .kit .m{display:block}
   .kit .picked{scroll-margin-bottom:110px;scroll-margin-top:72px;margin-top:16px;border:1.5px solid var(--ink);background:#fff}
   .kit .picked.flash{animation:fl .7s}
-  @keyframes fl{0%{background:var(--accsoft)}100%{background:#fff}}
+  @keyframes fl{0%{background:var(--accsoft)}100%{background:var(--sheet)}}
   .kit .pk-h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-bottom:1px solid var(--line)}
   .kit .pk-h b{font-size:17px;font-weight:900}
   .kit .pk-h span{font-size:17px;font-weight:900;color:var(--ink)}
@@ -356,6 +356,30 @@ nav .ad:hover{color:var(--accent)}
   .kit .slip-h{position:sticky;top:0;background:#fff;z-index:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 견적 칸 어둡게 (2026-11-29 디지트: 견적만 흰 게 튐) */
+.kit{--sheet:#131418;--ink:#fff;--sub:#a9abb0;--mute:#80838a;--line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.08);--acct:#ffd400;--accsoft:rgba(255,212,0,.09);color:#fff}
+.kit .wrap{border-color:rgba(255,255,255,.16);box-shadow:none}
+.kit .head,.kit .slip-h{border-bottom-color:rgba(255,255,255,.3)}
+.kit .bd:hover,.kit .it:hover,.kit .lines li.bundle{background:rgba(255,255,255,.04)}
+.kit .it.dis{background:transparent}
+.kit .bd .rd,.kit .cb,.kit .it.dis:hover .cb{border-color:#5d6068}
+.kit .cb{background:transparent}
+.kit .bd.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.kit .bd.on .rd{border-color:var(--acc)}.kit .bd.on .rd:after{background:var(--acc)}
+.kit .it.on .cb{background:var(--acc);border-color:var(--acc)}
+.kit .it.on .cb path{stroke:#111}
+.kit .bd .tag,.kit .off,.kit .nudge button,.kit .tabs i{color:#111}
+.kit .it .lk,.kit .warn{color:#ff8a5c}
+.kit .ex,.kit .tip{background:#0b0c0e;border:1px solid rgba(255,255,255,.14)}
+.kit .tip{border-top:4px solid var(--acc)}
+.kit .qty,.kit .qb{background:transparent}
+.kit .qb:hover{background:#fff;color:#111}
+.kit .btn{background:var(--acc);border-color:var(--acc);color:#111}
+.kit .btn:hover{background:#fff;border-color:#fff;color:#111}
+.kit .btn.ln{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.kit .btn.ln:hover{background:#fff;color:#111;border-color:#fff}
+.kit .picked,.kit .chip,.kit .tabs button,.kit .side,.kit .slip-h{background:var(--sheet)}
+.kit .tabs button[aria-selected="true"]{background:#fff;color:#111}
 </style>
 <link rel="stylesheet" href="assets/nav.css">
 <!--ld-ad--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "광고는 문의부터 업로드까지 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 2~4주입니다. 롱폼은 3~4주, 쇼츠와 인스타그램은 2주가 걸립니다. 문의 접수, 상품과 일정 협의, 기획안 확정, 제작과 초안 검수, 업로드와 결과 보고 순서로 진행합니다."}}, {"@type": "Question", "name": "견적 금액에 부가세가 들어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "들어 있지 않습니다. 모든 금액은 부가세 별도이고, 정확한 금액은 상담 후 확정합니다. 단가는 2026년 기준이며 채널 규모가 커지면 바뀔 수 있습니다."}}, {"@type": "Question", "name": "패키지로 하면 얼마나 절약되나요?", "acceptedAnswer": {"@type": "Answer", "text": "패키지는 상품을 따로 할 때보다 최대 20% 낮습니다. 위 견적 만들기에서 상품을 고르면 맞는 패키지를 자동으로 찾아 가장 낮은 금액을 보여 드립니다."}}, {"@type": "Question", "name": "초안을 받은 뒤 고칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "초안 검수 단계에서 2회까지 수정할 수 있습니다. 최종 편집권은 디지트에 있으며, 채널 성격과 맞지 않는 요청은 조율을 부탁드릴 수 있습니다."}}, {"@type": "Question", "name": "영상과 게시물에 광고 표시가 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "들어갑니다. 공정거래위원회 추천, 보증 심사지침에 따라 광고 포함 사실을 표시합니다."}}, {"@type": "Question", "name": "서울, 경기 밖에서도 촬영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "촬영합니다. 서울, 경기 밖 현장 촬영은 교통비 실비와 하루 300,000원이 더해집니다."}}, {"@type": "Question", "name": "회사 인터뷰 출연도 광고로 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 회사나 작업을 소개하는 인터뷰 출연은 광고와 따로 받습니다. 인터뷰 신청 페이지로 알려 주세요."}}]}</script><!--/ld-ad-->

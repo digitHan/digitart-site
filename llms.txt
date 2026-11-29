@@ -1,0 +1,65 @@
+# 건축콘텐츠연구소 디지트
+
+> 건축학과 출신 건축 크리에이터 디지트(한기준)가 운영하는 건축 콘텐츠 연구소입니다. 유튜브 디지트TV와 인스타그램 @digit.tv에서 건축 해설 영상을 만들고, 라이노, 그래스호퍼, AI 건축 시각화를 강의와 전자책으로 가르칩니다.
+
+- 운영자: 한기준(디지트), 홍익대학교 건축학과 출신, 2014년 12월부터 디지트 운영
+- 수상: 2014 대한건축학회 디지털건축대전 국토교통부장관상
+- 다루는 주제: 건축 해설, 라이노, 그래스호퍼, 나노바나나와 클로드 코드를 쓰는 AI 건축 시각화와 모델링, 설계 법규 치수
+- 유튜브: https://www.youtube.com/@digit1212
+- 인스타그램: https://www.instagram.com/digit.tv
+- 네이버 카페: https://cafe.naver.com/digitarchi
+- 전자책 판매: https://litt.ly/digit
+
+## 주요 페이지
+
+- [디지트 | 생각이 건축물이 되는 곳](https://digitart.kr/): 건축 해설 영상, 라이노, 그래스호퍼, AI 시각화 강의와 교재. 생각이 건축물이 되는 곳, 건축콘텐츠연구소 디지트.
+- [강의실](https://digitart.kr/class.html): 라이노, 그래스호퍼, AI 시각화, AI 건축 모델링까지 디지트 강의 재생목록을 한곳에서 펼쳐 보는 강의실.
+- [전자책](https://digitart.kr/ebooks/): 건축설계 백과사전, AI 건축 시각화, 실무 치수까지. 디지트가 만든 건축 전자책을 한곳에 모았습니다.
+- [건축 노트](https://digitart.kr/notes/): 건축 이야기, 설계 도구, AI와 건축, 공간 기술까지 디지트가 오래 두고 볼 내용을 글로 씁니다.
+- [광고 안내](https://digitart.kr/ad.html): 디지트 유튜브, 인스타그램, 네이버 카페 광고 협업 안내. 패키지를 고르고 필요한 상품을 더해 바로 견적을 만들어 문의할 수 있습니다.
+- [인터뷰 신청](https://digitart.kr/interview.html): 디지트 유튜브 포트폴리오, 작품 소개 인터뷰와 회사, 제품 홍보 인터뷰 신청 페이지.
+- [문의하기](https://digitart.kr/contact.html): 광고 협업, 강의와 특강 섭외, 콘텐츠 개발 외주, 그 밖의 문의를 디지트에게 바로 보내는 곳.
+
+## 강의
+
+- [AI 건축 모델링 종합편](https://digitart.kr/class.html#m1): 낙수장부터 시드니 오페라 하우스까지, 클로드 코드로 라이노에 명작 7채를 다시 짓습니다. (영상 70개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLCGFRt1klbyQ)
+- [AI 시각화, 나노바나나로 건축 렌더](https://digitart.kr/class.html#a1): 프롬프트, 재료, 조명, 카메라까지 건축과 인테리어 이미지 만드는 법 (영상 12개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLLDWusHa9SvY)
+- [광고비 없이 혼자 파는 법](https://digitart.kr/class.html#m2): 유튜브, 네이버 카페, 전자책으로 1인 사업자가 직접 알리고 파는 마케팅 (영상 51개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLPPPQxH4FRIM)
+- [라이노 쌩초보 놀이터](https://digitart.kr/class.html#b1): 처음 라이노를 켠 사람을 위한 짧은 영상 모음 (영상 8개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsji91hL7c1mtGh5KC0sFi_z-)
+- [그래스호퍼 쌩초보 놀이터](https://digitart.kr/class.html#b2): 컴포넌트부터 하나씩, 처음 그래스호퍼를 쓰는 사람을 위한 강의 (영상 21개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjiQXScyReVnx9SUWm1ESeoN)
+- [라이노 기본](https://digitart.kr/class.html#b3): 건축 모델링에 꼭 필요한 라이노 기능을 순서대로 (영상 13개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjh2aBc3Sh87TaHHl1wSTM91)
+- [그래스호퍼 기본](https://digitart.kr/class.html#b4): Set과 Bake, Domain처럼 꼭 알아야 할 개념 정리 (영상 11개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjhvJcyP9EGLd0XSYbTvvtY_)
+- [건축 라이노](https://digitart.kr/class.html#p1): 구글어스 지형부터 매스, 디테일까지 건물 한 채 모델링 (영상 20개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjhR7jN5ASDzGvy1E3jYsgzA)
+- [그래스호퍼 스피드 모델링](https://digitart.kr/class.html#p2): 보로노이 파빌리온, 빌딩 매스, 이미지 샘플링 (영상 12개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsji3VGpcXzEHmXDp5NclXm4f)
+- [라이노 건축 모델링](https://digitart.kr/class.html#p3): 꽈배기 파빌리온, 커브드 월, 트위스트 타워 (영상 8개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLLr2lL2FRXPY)
+- [곡면 라이노](https://digitart.kr/class.html#p4): 곡면 의자와 테이블로 익히는 곡면 모델링 (영상 7개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjjz4-r3pRr-vCkbo5cjPClq)
+- [라이노 가구 모델링](https://digitart.kr/class.html#p5): 둥근박스 의자, 나뭇잎 테이블처럼 작은 가구부터 (영상 6개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLQONIJDDzMg8)
+- [건축 다이어그램](https://digitart.kr/class.html#p6): 라이노, 그래스호퍼, 일러스트로 다이어그램 그리기 (영상 4개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdtZRQ7sGOD4)
+- [그래스호퍼 파라메트릭 특강](https://digitart.kr/class.html#g1): 알고리즘이 무엇인지부터 파라메트릭 설계까지, 그래스호퍼 시크릿 노트 43강 (영상 43개, 유튜브 재생목록 https://www.youtube.com/playlist?list=PLdg7fiFIJsjiHJgfa9asaEBhetEdmaN4t)
+
+## 전자책
+
+- [[클로드 코드] AI 건축 모델링 종합편](https://digitart.kr/ebooks/ai-modeling-claude-code.html): 낙수장부터 시드니 오페라 하우스까지 명작 7채를 도면 근거로 클로드 코드와 라이노 8에서 모델링하고, 같은 구도로 AI 렌더와 리터치까지 이어 가는 123쪽 교재입니다.
+- [[나노바나나] AI 시각화 마스터 클래스](https://digitart.kr/ebooks/ai-visualization-masterclass.html): 나노바나나 Flash와 Pro로 건축 이미지를 만드는 방법을 모델 고르기와 문장형 프롬프트부터 매스 스터디, 대화형 편집, 서치 그라운딩, 평면도의 3D 전환까지 7챕터 43강, 125쪽에 정리한 건축 AI 시각화 전자책입니다.
+- [[건축 스케치 워크북] Archi-Trace 통합본(100개 씬)](https://digitart.kr/ebooks/archi-trace.html): 건축 사진 위에 직접 선을 따라 그리며 투시와 비례, 재료와 빛, 도시 공간을 익히는 스케치 워크북입니다. 구조, 표면, 공간 3개 스테이지에 씬 100개를 110쪽에 담았습니다.
+- [[건축 AI 백과사전] 비포&애프터 100 2판](https://digitart.kr/ebooks/before-after-100.html): 스케치업 캡처, 평면도, 빈 방 사진을 AI 이미지로 바꾸는 나노바나나 프롬프트 100개를 넣기 전 그림과 나온 그림으로 나란히 보여 주는 120쪽 전자책입니다. 4개 파트, 10개 주제로 나눴습니다.
+- [[건축설계 백과사전] 컨셉 100 2판](https://digitart.kr/ebooks/concept-100.html): 건축 컨셉 키워드 100개를 정의, 3단계 다이어그램, 국문과 영문 포트폴리오 문장, 실제 건축 사례 400개까지 460쪽에 정리한 설계 학생용 전자책입니다.
+- [[건축설계 백과사전] 설계 치수 100](https://digitart.kr/ebooks/design-dimensions-100.html): 설계 과제에 쓰는 한국 법령 치수와 공인 기준 100개를 12개 파트에 묶어 축척 도해와 근거 조항, 법령 원문 링크로 정리한 302쪽 전자책입니다. 별책 도면 치트키와 라이노, 캐드 블록을 함께 받습니다.
+- [[건축설계 백과사전] 다이어그램 100 2판](https://digitart.kr/ebooks/diagram-100.html): 대지 분석부터 미래 기술까지 건축 다이어그램 키워드 100개를 정의, 4가지 스타일 도해와 그리는 순서, 실제 프로젝트 200건, 국문과 영문 포트폴리오 문장으로 521쪽에 정리한 설계 학생용 전자책입니다.
+- [[건축설계 백과사전] 건축 파사드 100 2판](https://digitart.kr/ebooks/facade-100.html): 벽돌, 콘크리트, 금속, 목재, 유리부터 움직이는 입면까지 파사드 키워드 100개를 정의, 3단계 외피 다이어그램, 국문과 영문 포트폴리오 문장, 실제 건축 사례 400개로 444쪽에 정리한 전자책입니다.
+- [[건축 AI 백과사전] 나노바나나 2](https://digitart.kr/ebooks/nanobanana-architecture.html): 모더니즘에서 메가스트럭처까지 12개 건축 스타일과 단독주택에서 교육시설까지 8개 빌딩 타입이 만나는 96셀에 대표 컷, 변주 세 컷, 프롬프트를 담은 243쪽 건축 AI 이미지 전자책입니다. 요소별, 컨텍스트별 부록 두 권이 함께 있습니다.
+- [[인테리어AI 백과사전] 나노바나나 2](https://digitart.kr/ebooks/nanobanana-interior.html): 인테리어 스타일 15개와 공간 8개를 엮은 셀 120개에 히어로 컷, 6칸 프롬프트, 한 줄 편집 명령 변주 3컷을 담고, 베이스 프롬프트와 편집 워크플로우 30패턴까지 312쪽에 정리한 전자책입니다.
+- [[건축설계 백과사전] 시퀀스 50](https://digitart.kr/ebooks/sequence-50.html): 렌더링 구도를 정하는 건축 장면 50개를 10개 파트로 묶고, 장면마다 렌즈와 눈높이, 빛, 조리개 값, 시각 논리, 프로젝트 적용 사례 5개, 국문과 영문 포트폴리오 문장을 220쪽에 정리한 전자책입니다.
+
+## 건축 노트
+
+- [원자폭탄 앞에 지은 집은 어떻게 무너졌나, 둠 타운 실험 정리](https://digitart.kr/notes/doom-town-house-test.html): 1953년과 1955년 미국 연방 민방위청이 네바다 사막에 세운 시험 주택이 거리와 압력에 따라 어떻게 부서지고 버텼는지, 거리별 결과표와 용어 풀이로 정리했습니다.
+- [검단 지하주차장 붕괴 3년 반, 기둥 둘레 철근은 어디서 빠졌고 책임은 어디까지 왔나](https://digitart.kr/notes/geomdan-parking-collapse.html): 2023년 인천 검단 AA13-2블록 지하주차장 붕괴에서 무량판 기둥 둘레 전단보강근이 계산서, 도면, 시공, 감리 어디서 빠졌는지와 2026년 9월 보도까지의 재시공, 처분, 소송 상황을 정리했습니다.
+- [라이노 쓰는 건축학과 컴퓨터, 돈은 어디에 써야 하나](https://digitart.kr/notes/rhino-computer-guide.html): 코어 개수, 노트북 그래픽카드의 W와 GB, 램 용량, 맥북을 살 때 막히는 프로그램까지, 맥닐과 렌더 프로그램 공식 요구사항, 벤치마크 기록, 건축학교 안내문으로 정리했습니다.
+- [스케치업 캡처를 AI 투시도로 바꿀 때 프롬프트 쓰는 순서](https://digitart.kr/notes/sketchup-to-ai-render.html): 나노바나나에 스케치업 캡처, 평면도, 빈 방 사진을 넣을 때 첫 줄에 무엇을 적고, 어떤 문장으로 층수와 창을 붙잡아 두는지, 돌린 뒤 무엇부터 세어 보는지 작업 순서대로 정리했습니다.
+- [설계 과제에서 자주 틀리는 계단, 복도, 난간 법규 치수](https://digitart.kr/notes/stair-corridor-dimensions.html): 단높이 180, 단너비 260은 모든 건물에 걸리는 법규 숫자가 아닙니다. 건축법, 주택건설기준, 편의증진법이 계단참, 난간 높이, 복도 폭을 각각 어떻게 정하는지 조문 번호와 함께 정리했습니다.
+
+## 더 보기
+
+- [건축 노트 RSS](https://digitart.kr/rss.xml)
+- [사이트맵](https://digitart.kr/sitemap.xml)

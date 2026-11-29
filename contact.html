@@ -309,8 +309,8 @@ body.sent .steps,body.sent .wrap,body.sent .hero{display:none}
           <div class="f" data-k="email" data-req="1"><label for="i_email">이메일<span class="req">필수</span></label><input type="email" id="i_email" name="email" autocomplete="email" inputmode="email" placeholder="답장 받을 주소" enterkeyhint="next"><i class="ln"></i><p class="err">답장 받을 이메일을 적어 주세요.</p></div>
           <div class="f full" data-k="phone"><label for="i_phone">연락처<span class="opt">선택</span></label><input type="tel" id="i_phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="급할 때 전화드릴 번호" enterkeyhint="next"><i class="ln"></i></div>
           <div class="f full" data-k="files">
-            <div class="lb">첨부 파일<span class="opt">선택, 최대 5개, 합계 10MB</span></div>
-            <label class="drop" id="drop"><div><b>파일을 끌어 놓거나 눌러서 고르세요</b><small>제안서, 참고 이미지, 기획안 같은 자료</small></div><i>파일 고르기</i><input type="file" id="i_files" multiple></label>
+            <div class="lb">첨부 파일<span class="opt">선택, PDF와 사진만, 최대 5개, 합계 10MB</span></div>
+            <label class="drop" id="drop"><div><b>파일을 끌어 놓거나 눌러서 고르세요</b><small>제안서, 기획안은 PDF로, 참고 이미지는 JPG, PNG로</small></div><i>파일 고르기</i><input type="file" id="i_files" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic" multiple></label>
             <ul class="flist" id="flist"></ul>
             <p class="err" id="fileErr"></p>
           </div>

@@ -5,6 +5,7 @@
 (function(){
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbwClJo_qOFHx9ssLWh988nbTIzNIQZxhBsq0tsT95tQ4f_yzPVESOOyfFPIx5rp8g33yw/exec";
   const MAX_FILES = 5, MAX_TOTAL = 10 * 1024 * 1024; // 첨부 최대 5개, 합계 10MB
+  const OK_EXT = /\.(pdf|jpe?g|png|webp|heic)$/i;      // 첨부는 PDF와 사진만 (바이러스 통로 막기, 11-30)
   const t0 = Date.now();
 
   function readFile(f){
@@ -20,6 +21,8 @@
   function checkFiles(files){
     files = [...(files || [])];
     if (files.length > MAX_FILES) return "파일은 " + MAX_FILES + "개까지 올릴 수 있습니다.";
+    const bad = files.find(f => !OK_EXT.test(f.name));
+    if (bad) return "PDF와 사진(JPG, PNG, WEBP, HEIC)만 올릴 수 있습니다. " + bad.name + " 은 PDF로 바꾸거나 링크로 적어 주세요.";
     const total = files.reduce((s, f) => s + f.size, 0);
     if (total > MAX_TOTAL) return "파일 합계가 10MB를 넘습니다. 큰 파일은 구글 드라이브 같은 링크로 적어 주세요.";
     return "";
@@ -44,7 +47,7 @@
     const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(body) });
     let j = {};
     try { j = await res.json(); } catch(e) {}
-    if (!j.ok) throw new Error("보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    if (!j.ok) throw new Error(j.err === "file_type" ? "PDF와 사진(JPG, PNG, WEBP, HEIC)만 올릴 수 있습니다." : j.err === "file_size" ? "파일 합계가 10MB를 넘습니다." : "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
     return j;
   }
 

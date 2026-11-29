@@ -100,10 +100,16 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
 .fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
 .fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
-.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+.tbl::-webkit-scrollbar{height:6px}.tbl::-webkit-scrollbar-thumb{background:#3a3d44;border-radius:3px}.tbl::-webkit-scrollbar-track{background:transparent}
 .tbl table{border-collapse:collapse;width:100%;min-width:640px}
 .tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
 .tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+@media(max-width:640px){.tbl table{min-width:0}.tbl.c2 td,.tbl.c2 th{white-space:normal}
+ .tbl.cards{border:0;overflow:visible}.tbl.cards thead{display:none}.tbl.cards tr{display:block;border:1px solid var(--line);margin-bottom:10px;padding:8px 0}
+ .tbl.cards td{display:block;border-top:0;padding:6px 16px}.tbl.cards td:first-child{font-weight:700;color:#fff;font-size:16.5px}
+ .tbl.cards td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}
+ .tbl.cards td.nw{white-space:normal}}
 .more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
 .more h2{font-size:24px;font-weight:800;margin-bottom:20px}
 .rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -135,7 +141,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
   <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">사기 전에 작업 관리자부터</a></li><li><a href="#s2">코어 개수보다 코어 하나의 속도</a></li><li><a href="#s3">그래픽카드로 렌더한다면</a></li><li><a href="#s4">노트북이라면 이름 옆 두 숫자, W와 GB</a></li><li><a href="#s5">램은 32GB에서 시작</a></li><li><a href="#s6">맥북을 살 생각이라면 수업 목록부터</a></li><li><a href="#s7">건축학교들은 무엇을 권하나</a></li><li><a href="#s8">결제 전에 확인할 다섯 가지</a></li></ol></div>
   <div class="body"><h2 id="s1">사기 전에 작업 관리자부터</h2>
 <p>새 컴퓨터를 고르기 전에 지금 쓰는 컴퓨터로 과제 파일을 열고, 윈도우 작업 관리자의 성능 탭을 켜 둔 채 평소처럼 작업해 봅니다. 어느 부품에 돈을 써야 하는지가 그래프에 먼저 드러납니다.</p>
-<div class="tbl"><table>
+<div class="tbl cards"><table>
 <thead>
 <tr>
 <th>멈추는 순간</th>
@@ -145,19 +151,19 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td>그래스호퍼 슬라이더를 당길 때</td>
-<td>CPU 코어 그래프 가운데 한두 칸만 꽉 참</td>
-<td>코어 하나가 빠른 최신 세대 프로세서</td>
+<td data-l="멈추는 순간">그래스호퍼 슬라이더를 당길 때</td>
+<td data-l="작업 관리자에 보이는 것">CPU 코어 그래프 가운데 한두 칸만 꽉 참</td>
+<td data-l="다음에 돈을 쓸 곳">코어 하나가 빠른 최신 세대 프로세서</td>
 </tr>
 <tr>
-<td>루미온, D5 화면이 끊길 때</td>
-<td>GPU 사용률과 전용 GPU 메모리가 가득 참</td>
-<td>그래픽카드 등급과 그래픽 메모리</td>
+<td data-l="멈추는 순간">루미온, D5 화면이 끊길 때</td>
+<td data-l="작업 관리자에 보이는 것">GPU 사용률과 전용 GPU 메모리가 가득 참</td>
+<td data-l="다음에 돈을 쓸 곳">그래픽카드 등급과 그래픽 메모리</td>
 </tr>
 <tr>
-<td>마우스 커서까지 굼뜰 때</td>
-<td>메모리 사용량이 거의 다 참</td>
-<td class="nw">램 용량</td>
+<td data-l="멈추는 순간">마우스 커서까지 굼뜰 때</td>
+<td data-l="작업 관리자에 보이는 것">메모리 사용량이 거의 다 참</td>
+<td data-l="다음에 돈을 쓸 곳" class="nw">램 용량</td>
 </tr>
 </tbody>
 </table></div>
@@ -207,7 +213,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>저장 장치는 용량부터 봅니다. 루미온 정식판은 문서 폴더가 있는 드라이브에 빈 공간 105GB 이상을 요구하고, 퓨젓 시스템즈는 NVMe SSD 1TB를 대부분 사용자의 출발점으로 꼽았습니다. 렌더 이미지와 버전별 라이노 파일이 쌓이는 고학년이라면 빠른 드라이브에 작업 파일을, 큰 드라이브에 지난 학기 자료를 두는 구성이 현실적입니다.</p>
 <h2 id="s6">맥북을 살 생각이라면 수업 목록부터</h2>
 <p>1학년 모델링까지는 맥으로도 별 탈이 없습니다. 맥닐의 라이노 8 요구사항은 인텔 칩 맥과 애플 칩 맥을 모두 지원한다고 적었고, 스케치업은 M 시리즈 칩 맥이라면 최소 사양을 넘긴다고 밝힙니다. 막히는 지점은 보통 <strong>렌더 과제</strong>에서 옵니다.</p>
-<div class="tbl"><table>
+<div class="tbl cards"><table>
 <thead>
 <tr>
 <th>프로그램</th>
@@ -217,44 +223,44 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td class="nw">라이노 8</td>
-<td class="nw">됨</td>
-<td>인텔 칩 맥, 애플 칩 맥 모두 지원</td>
+<td data-l="프로그램" class="nw">라이노 8</td>
+<td data-l="애플 칩 맥에서" class="nw">됨</td>
+<td data-l="공식 문서에 적힌 내용">인텔 칩 맥, 애플 칩 맥 모두 지원</td>
 </tr>
 <tr>
-<td class="nw">스케치업</td>
-<td class="nw">됨</td>
-<td>2027.0부터 맥은 애플 칩만 설치 가능</td>
+<td data-l="프로그램" class="nw">스케치업</td>
+<td data-l="애플 칩 맥에서" class="nw">됨</td>
+<td data-l="공식 문서에 적힌 내용">2027.0부터 맥은 애플 칩만 설치 가능</td>
 </tr>
 <tr>
-<td class="nw">엔스케이프</td>
-<td class="nw">됨, 조건 있음</td>
-<td>라이노, 스케치업, 아키캐드, 벡터웍스와 연동. 레빗 연동 없음, 애플 칩 VR 칸은 해당 없음</td>
+<td data-l="프로그램" class="nw">엔스케이프</td>
+<td data-l="애플 칩 맥에서" class="nw">됨, 조건 있음</td>
+<td data-l="공식 문서에 적힌 내용">라이노, 스케치업, 아키캐드, 벡터웍스와 연동. 레빗 연동 없음, 애플 칩 VR 칸은 해당 없음</td>
 </tr>
 <tr>
-<td class="nw">트윈모션</td>
-<td class="nw">됨, 조건 있음</td>
-<td>2025.1부터 애플 칩 지원. 패스 트레이서와 VR 모드 안 됨, 맥 최소 메모리 32GB</td>
+<td data-l="프로그램" class="nw">트윈모션</td>
+<td data-l="애플 칩 맥에서" class="nw">됨, 조건 있음</td>
+<td data-l="공식 문서에 적힌 내용">2025.1부터 애플 칩 지원. 패스 트레이서와 VR 모드 안 됨, 맥 최소 메모리 32GB</td>
 </tr>
 <tr>
-<td class="nw">루미온 프로</td>
-<td class="nw">공식 지원 안 됨</td>
-<td>루미온이 적은 부트캠프 방법은 인텔 맥에서만 가능</td>
+<td data-l="프로그램" class="nw">루미온 프로</td>
+<td data-l="애플 칩 맥에서" class="nw">공식 지원 안 됨</td>
+<td data-l="공식 문서에 적힌 내용">루미온이 적은 부트캠프 방법은 인텔 맥에서만 가능</td>
 </tr>
 <tr>
-<td class="nw">라이노용 브이레이</td>
-<td class="nw">안 됨</td>
-<td>카오스 도움말 기준 윈도우에서만 설치</td>
+<td data-l="프로그램" class="nw">라이노용 브이레이</td>
+<td data-l="애플 칩 맥에서" class="nw">안 됨</td>
+<td data-l="공식 문서에 적힌 내용">카오스 도움말 기준 윈도우에서만 설치</td>
 </tr>
 <tr>
-<td class="nw">D5</td>
-<td class="nw">안 됨</td>
-<td>다이렉트X 12 기반이라 맥 버전 일정 미정</td>
+<td data-l="프로그램" class="nw">D5</td>
+<td data-l="애플 칩 맥에서" class="nw">안 됨</td>
+<td data-l="공식 문서에 적힌 내용">다이렉트X 12 기반이라 맥 버전 일정 미정</td>
 </tr>
 <tr>
-<td class="nw">레빗</td>
-<td class="nw">안 됨</td>
-<td class="nw">윈도우에서만 실행</td>
+<td data-l="프로그램" class="nw">레빗</td>
+<td data-l="애플 칩 맥에서" class="nw">안 됨</td>
+<td data-l="공식 문서에 적힌 내용" class="nw">윈도우에서만 실행</td>
 </tr>
 </tbody>
 </table></div>

@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# 검색엔진과 AI 검색봇 (나중에 * 줄을 고쳐도 막히지 않게 따로 적음)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daum
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# AI 학습용 크롤러 (지금처럼 허용, 디지트 결정 전까지 유지)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://digitart.kr/sitemap.xml

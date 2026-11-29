@@ -6,7 +6,16 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>주차구획 크기 기준은 몇 m인가, 일반형 2.5×5.0부터 차로 너비까지</title>
+    <link>https://digitart.kr/notes/parking-stall-dimensions.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/parking-stall-dimensions.html</guid>
+    <description>주차장법 시행규칙 제3조의 일반형, 확장형, 경형, 장애인전용, 이륜, 평행주차 구획 치수와 제6조의 주차 형식별 차로 너비, 확장형 30% 의무를 조문 번호와 함께 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/parking-stall-dimensions/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>원자폭탄 앞에 지은 집은 어떻게 무너졌나, 둠 타운 실험 정리</title>
     <link>https://digitart.kr/notes/doom-town-house-test.html</link>

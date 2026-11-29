@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>건축 노트 | 건축콘텐츠연구소 디지트</title>
+  <link>https://digitart.kr/notes/</link>
+  <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
+  <language>ko</language>
+  <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>원자폭탄 앞에 지은 집은 어떻게 무너졌나, 둠 타운 실험 정리</title>
+    <link>https://digitart.kr/notes/doom-town-house-test.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/doom-town-house-test.html</guid>
+    <description>1953년과 1955년 미국 연방 민방위청이 네바다 사막에 세운 시험 주택이 거리와 압력에 따라 어떻게 부서지고 버텼는지, 거리별 결과표와 용어 풀이로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/doom-town-house-test/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>라이노 쓰는 건축학과 컴퓨터, 돈은 어디에 써야 하나</title>
+    <link>https://digitart.kr/notes/rhino-computer-guide.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-computer-guide.html</guid>
+    <description>코어 개수, 노트북 그래픽카드의 W와 GB, 램 용량, 맥북을 살 때 막히는 프로그램까지, 맥닐과 렌더 프로그램 공식 요구사항, 벤치마크 기록, 건축학교 안내문으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/img/yt/GfSgrMVn8Fc.jpg" type="image/jpeg" length="0"/>
+  </item>
+</channel>
+</rss>

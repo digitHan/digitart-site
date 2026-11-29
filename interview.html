@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인터뷰 신청 | 디지트</title>
+<meta name="description" content="디지트 유튜브 포트폴리오, 작품 소개 인터뷰와 회사, 제품 홍보 인터뷰 신청 페이지.">
+<link rel="canonical" href="https://digitart.kr/interview.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인터뷰 신청 | 디지트">
+<meta property="og:description" content="디지트 유튜브 포트폴리오, 작품 소개 인터뷰와 회사, 제품 홍보 인터뷰 신청 페이지.">
+<meta property="og:url" content="https://digitart.kr/interview.html">
+<meta property="og:image" content="https://digitart.kr/img/25_og_share_1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418;--err:#ff8a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:120px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+p,dd,.d,.h,.lead{text-wrap:pretty}
+.flow p,.plan dd,.pick .d,.sec-h p{text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0}
+input,select,textarea{border-radius:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+nav .ad:hover{color:var(--accent)}
+
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+.kicker i{display:inline-block;width:28px;height:2px;background:var(--accent)}
+.hero{padding:180px var(--g) 72px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:end;border-bottom:1px solid var(--line)}
+.h1{font-size:76px;line-height:1.1;font-weight:800;letter-spacing:-.04em;margin-top:22px;text-wrap:balance}
+.h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:21px;line-height:1.7;color:#cfd0d2;max-width:560px}
+.lead+.lead{margin-top:14px}
+
+.sec{padding:88px var(--g)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px}
+.h2{font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.sec-h p{font-size:17px;color:var(--sub);line-height:1.6;max-width:460px}
+
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.flow li{padding:26px 24px 30px 0;position:relative}
+.flow li+li{padding-left:24px;border-left:1px solid var(--line)}
+.flow .n{font-size:16px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.flow b{display:block;font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.flow p{font-size:16px;line-height:1.6;color:#b9babd;margin-top:10px}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plan{border:1px solid var(--line);background:var(--card);padding:36px 36px 32px;display:flex;flex-direction:column}
+.plan.paid{border-color:rgba(255,212,0,.45)}
+.plan .tag{font-size:16px;font-weight:700;color:var(--sub)}
+.plan h3{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.3;margin-top:10px;text-wrap:balance}
+.plan .price{font-size:20px;font-weight:500;margin-top:12px;font-variant-numeric:tabular-nums}
+.price .from,.pick .p .from{font-size:.8em;font-weight:400}
+.plan.paid .price{color:var(--accent)}
+.plan dl{margin-top:26px;border-top:1px solid var(--line);flex:1}
+.plan dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.plan dt{font-size:16px;color:var(--sub);line-height:1.55}
+.plan dd{font-size:17px;line-height:1.55}
+.plan dd.no{color:#c9cacd}
+.plan dd.yes{color:#fff;font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.who li{font-size:16px;font-weight:600;line-height:1.3;padding:8px 13px;border:1px solid rgba(255,255,255,.22);color:#e6e7e9}
+.perk{margin-top:18px;background:var(--accent);color:#111;padding:16px 18px;display:grid;gap:4px}
+.perk b{font-size:16px;font-weight:800}
+.perk span{font-size:17px;font-weight:600;line-height:1.5;text-wrap:pretty}
+.plan .more{display:inline-block;align-self:flex-start;margin-top:22px;font-size:16px;font-weight:700;padding:10px 16px;border:1.5px solid rgba(255,255,255,.3)}
+.plan .more:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 신청 폼 */
+.apply{display:grid;grid-template-columns:260px minmax(0,1fr);gap:72px;padding:96px var(--g) 140px;border-top:1px solid var(--line)}
+.steps{position:sticky;top:120px;align-self:start}
+.steps .h2{font-size:34px}
+.steps ol{list-style:none;margin-top:32px;border-left:1px solid var(--line)}
+.steps li a{display:flex;gap:14px;align-items:baseline;padding:11px 0 11px 18px;font-size:17px;color:var(--sub);border-left:3px solid transparent;margin-left:-2px}
+.steps li a .k{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;width:22px}
+.steps li.now a{color:#fff;border-left-color:var(--accent)}
+.steps li.ok a .k{color:var(--accent)}
+.steps li.off a{opacity:.4;pointer-events:none}
+.meter{margin-top:28px}
+.meter .track{height:3px;background:rgba(255,255,255,.12)}
+.meter .fill{height:3px;background:var(--accent);width:0;transition:width .35s ease}
+.meter p{font-size:15px;color:var(--sub);margin-top:10px;font-variant-numeric:tabular-nums}
+
+.part{padding:0 0 64px}
+.part+.part{padding-top:56px;border-top:1px solid var(--line)}
+.part.locked{display:none}
+.part.reveal{animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.part-h{display:flex;gap:16px;align-items:baseline;margin-bottom:30px}
+.part-h .k{font-size:17px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.part-h h3{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+.part-h small{font-size:16px;color:var(--sub);margin-left:auto}
+.vc{border:1px solid var(--line);background:rgba(255,255,255,.03);padding:28px 30px}
+.vc-h{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.vc-h svg{flex:none;width:46px;height:46px;color:var(--accent)}
+.vc-h b{display:block;font-size:21px;font-weight:800;line-height:1.4}
+.vc-h p{font-size:17px;line-height:1.6;color:#cfd0d2;margin-top:4px;word-break:keep-all}
+#calBtn{font-size:17px;padding:15px 22px}
+#calBtn[hidden],.cal[hidden],.cal-ok[hidden]{display:none}
+.cal{margin-top:22px}
+.cal-frame{background:#fff;min-height:700px}
+.cal-frame iframe{display:block;width:100%;height:700px;border:0}
+.cal-ok{font-size:18px;font-weight:700;color:var(--accent);margin-top:14px}
+.cal-alt{margin-top:22px;display:flex}
+.cal-alt[hidden]{display:none}
+
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pick label{position:relative;display:block;border:1.5px solid rgba(255,255,255,.22);padding:30px 30px 28px;cursor:pointer;transition:border-color .2s,background .2s}
+.pick label:hover{border-color:rgba(255,255,255,.55)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick .no{font-size:16px;font-weight:700;color:var(--sub)}
+.pick b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:12px;text-wrap:balance}
+.pick .p{display:block;font-size:17px;font-weight:500;margin-top:10px;font-variant-numeric:tabular-nums}
+.pick .d{display:block;font-size:16px;line-height:1.6;color:#b9babd;margin-top:14px}
+.pick .box{position:absolute;right:24px;top:26px;width:26px;height:26px;border:1.5px solid rgba(255,255,255,.4)}
+.pick input:checked+.in{}
+.pick label.sel{border-color:var(--accent);background:rgba(255,212,0,.06)}
+.pick label.sel .box{background:var(--accent);border-color:var(--accent)}
+.pick label.sel .box:after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pick label.sel .p{color:var(--accent)}
+.pick input:focus-visible~.box{outline:3px solid var(--accent);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 32px}
+.f{display:block;min-width:0}
+.f.w{grid-column:1/-1}
+.f>.l{display:flex;gap:10px;align-items:baseline;font-size:17px;font-weight:700}
+.f>.l .r{font-size:15px;font-weight:600;color:var(--accent)}
+.f>.l .o{font-size:15px;font-weight:500;color:var(--sub)}
+.f .h{display:block;font-size:15px;line-height:1.55;color:var(--sub);margin-top:6px}
+.in-w{position:relative;margin-top:10px}
+.in-w:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.in-w:focus-within:after{transform:scaleX(1)}
+.t{width:100%;font:inherit;font-size:19px;color:#fff;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.28);padding:12px 0 12px;line-height:1.5}
+.t::placeholder{color:#7d7f83}
+.t:focus{outline:none}
+textarea.t{resize:vertical;min-height:96px}
+select.t{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E") right 4px center/20px no-repeat}
+select.t option{background:#16171b;color:#fff}
+.f.bad .t{border-bottom-color:var(--err)}
+.f .e{display:none;font-size:15px;color:var(--err);margin-top:8px}
+.f.bad .e{display:block}
+
+.links{display:flex;flex-direction:column;gap:6px}
+.link-row{display:flex;gap:12px;align-items:flex-end}
+.link-row .in-w{flex:1}
+.x{flex:none;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.25);font-size:22px;line-height:1;color:#cfd0d2}
+.x:hover{border-color:var(--err);color:var(--err)}
+.add{margin-top:16px;font-size:16px;font-weight:700;padding:11px 16px;border:1.5px dashed rgba(255,255,255,.35)}
+.add:hover{border-color:var(--accent);color:var(--accent)}
+.add[disabled]{opacity:.35;cursor:default}
+
+.drop{margin-top:12px;border:1.5px dashed rgba(255,255,255,.3);padding:30px 24px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(255,212,0,.05)}
+.drop b{display:block;font-size:18px;font-weight:700}
+.drop span{display:block;font-size:15px;color:var(--sub);margin-top:8px;line-height:1.55}
+.drop input{display:none}
+.files{list-style:none;margin-top:10px}
+.files li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}
+.files li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li small{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+.files li .x{width:36px;height:36px;font-size:19px}
+.or{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--sub);margin:28px 0 22px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;font-size:16px;font-weight:600;padding:10px 16px;border:1.5px solid rgba(255,255,255,.26)}
+.chips label:hover span{border-color:#fff}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#111}
+.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+
+.checks{display:flex;flex-direction:column;gap:2px;margin-top:12px;border-top:1px solid var(--line)}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:1.5px solid rgba(255,255,255,.45);margin-top:1px;position:relative;cursor:pointer}
+.ck input:checked{background:var(--accent);border-color:var(--accent)}
+.ck input:checked:after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck span{font-size:17px;line-height:1.5}
+.ck span small{display:block;font-size:15px;color:var(--sub);margin-top:4px}
+
+.warn{display:none;margin-top:18px;border:1.5px solid var(--accent);background:rgba(255,212,0,.07);padding:22px 24px}
+.warn.on{display:block;animation:up .35s ease both}
+.warn b{display:block;font-size:19px;font-weight:800;color:var(--accent);line-height:1.45}
+.warn p{font-size:16px;line-height:1.6;color:#d6d7d9;margin-top:8px}
+.warn .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;padding:12px 18px;background:var(--accent);color:#111;border:1.5px solid var(--accent)}
+.btn:hover{background:#ffe04d}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.line:hover{border-color:var(--accent);color:var(--accent)}
+
+.paid-only{display:none}
+body.is-paid .paid-only{display:block}
+body.is-paid .grid.paid-only{display:grid}
+body.is-paid .free-only{display:none}
+
+.agree{border:1px solid var(--line);background:var(--card);padding:24px 26px}
+.agree dl div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:9px 0}
+.agree dt{font-size:15px;color:var(--sub);line-height:1.6}
+.agree dd{font-size:16px;line-height:1.6;color:#d6d7d9}
+.agree .ck{border:0;padding:16px 0 2px;margin-top:10px;border-top:1px solid var(--line)}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.send{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:8px}
+.go{font-size:20px;font-weight:800;padding:20px 40px;background:var(--accent);color:#111;border:1.5px solid var(--accent);display:inline-flex;align-items:center;gap:14px}
+.go:hover{background:#ffe04d}
+.go i{display:inline-block;width:22px;height:2px;background:#111;position:relative}
+.go i:after{content:"";position:absolute;right:0;top:-5px;width:10px;height:10px;border:solid #111;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.go[disabled]{opacity:.6;cursor:progress}
+.msg{font-size:16px;line-height:1.6;color:var(--err);flex:1;min-width:240px}
+
+.done{display:none;padding:180px var(--g) 140px;max-width:1040px}
+.done.on{display:block;animation:up .5s ease both}
+.done .h1{font-size:64px}
+.done .lead{margin-top:22px;max-width:640px}
+.sum{margin-top:44px;border-top:1px solid var(--line)}
+.sum div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sum dt{font-size:16px;color:var(--sub);line-height:1.6}
+.sum dd{font-size:17px;line-height:1.6;white-space:pre-line;min-width:0}
+.done .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.done .acts .btn{font-size:17px;padding:15px 22px}
+body.sent .hero,body.sent .sec,body.sent .apply{display:none}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .h1{font-size:60px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li,.flow li+li{padding:22px 20px 24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .flow li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+  .cmp{grid-template-columns:1fr}
+  .apply{grid-template-columns:1fr;gap:28px}
+  .steps{position:sticky;top:76px;z-index:9;background:rgba(11,12,14,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(var(--g)*-1);padding:14px var(--g);border-bottom:1px solid var(--line)}
+  .steps .h2,.steps ol{display:none}
+  .meter{margin:0;display:flex;align-items:center;gap:16px;flex-direction:row-reverse}
+  .meter .track{flex:1}
+  .meter p{margin:0;white-space:nowrap}
+}
+@media (max-width:760px){
+  :root{--g:16px}
+  html{scroll-padding-top:130px}
+  nav{padding:14px var(--g)}
+  nav .menu{display:none}
+  nav .logo{font-size:19px}
+  nav .ad{font-size:15px;padding:8px 12px}
+  .steps{top:62px}
+  .kicker{font-size:16px}
+  .hero{padding:110px var(--g) 44px}
+  .h1{font-size:40px;line-height:1.18}
+  .lead{font-size:18px}
+  .sec{padding:56px var(--g)}
+  .sec-h{flex-direction:column;gap:12px;margin-bottom:24px}
+  .h2{font-size:29px}
+  .sec-h p{font-size:16px}
+  .flow{grid-template-columns:1fr}
+  .flow li,.flow li+li,.flow li:nth-child(even){padding:18px 0 20px;border-left:0;display:grid;grid-template-columns:34px 1fr;column-gap:8px}
+  .flow .n{grid-row:1/3;padding-top:4px}
+  .flow b{margin-top:0;font-size:20px}
+  .flow p{margin-top:6px;font-size:16px}
+  .plan{padding:26px 20px 24px}
+  .plan h3{font-size:24px}
+  .plan .price{font-size:18px}
+  .plan dl div{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .apply{padding:48px var(--g) 96px;gap:20px}
+  .part{padding-bottom:48px}
+  .part+.part{padding-top:44px}
+  .part-h{flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .part-h h3{font-size:24px}
+  .part-h small{margin-left:0;width:100%}
+  .vc{padding:22px 18px}
+  .vc-h b{font-size:19px}
+  #calBtn{width:100%}
+  .cal-frame,.cal-frame iframe{min-height:640px;height:640px}
+  .pick{grid-template-columns:1fr;gap:12px}
+  .pick label{padding:22px 20px 20px}
+  .pick b{font-size:21px;padding-right:36px}
+  .pick .box{right:18px;top:20px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  .t{font-size:17px}
+  .agree{padding:20px 18px}
+  .agree dl div{grid-template-columns:1fr;gap:2px;padding:8px 0}
+  .go{width:100%;justify-content:center;font-size:19px;padding:19px 24px}
+  .msg{min-width:0;width:100%}
+  .done{padding:110px var(--g) 96px}
+  .done .h1{font-size:38px}
+  .sum div{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .done .acts .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg viewBox="14 12 72 76" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M50 16 81 33V67L50 84 19 67V33Z" stroke="currentColor" stroke-width="3.2"/><path d="M68 40 81 33V67L50 84V70L68 60Z" fill="#0a3781" stroke="#06142b" stroke-width="2.4"/><path d="M50 29 68 39.5V60.5L50 71 32 60.5V39.5Z" fill="#8ac5ee" stroke="#06142b" stroke-width="2.4"/><path d="M50 29 68 39.5V60.5L59 55.5V44.5L50 40Z" fill="#1d6fb9" stroke="#06142b" stroke-width="2.4"/><path d="M50 40 59 44.8V55.2L50 60 41 55.2V44.8Z" fill="#0d5bd9" stroke="#06142b" stroke-width="2.4"/></svg><span class="wm"><b>DIGIT</b><small>건축콘텐츠연구소</small></span></a>
+  <div class="menu"><a href="index.html#ring">영상</a><a href="class.html">강의</a><a href="index.html#scan">공간</a><a href="index.html#end">고객</a><a class="on" href="interview.html" aria-current="page">인터뷰</a><a href="notes/index.html">건축 노트</a></div>
+  <div class="nr"><a class="ad" href="contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="kicker"><i></i>인터뷰 신청</div>
+    <h1 class="h1">좋은 작업을<br>디지트 유튜브에서 <em>소개합니다</em></h1>
+  </div>
+  <div>
+    <p class="lead">디지트 유튜브는 설계사무소, 디자이너, 졸업작품을 마친 학생의 작업을 인터뷰로 소개합니다. 도면과 모형, 그 작업을 하게 된 이유까지 직접 들려주시면 됩니다.</p>
+    <p class="lead">신청은 두 가지입니다. 시청자에게 도움이 될 작업을 디지트가 골라 소개하는 무료 출연, 회사와 제품을 알리고 싶은 업체를 위한 유료 홍보 인터뷰가 있습니다.</p>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="sec-h"><h2 class="h2">진행 순서</h2><p>유료 홍보 인터뷰는 신청을 확인한 뒤 일정과 견적을 메일로 안내드립니다.</p></div>
+  <ol class="flow">
+    <li><span class="n">01</span><b>신청</b><p>아래 칸에 작업과 연락처를 적어 보내 주세요.</p></li>
+    <li><span class="n">02</span><b>디지트 검토</b><p>보내 주신 작업을 디지트가 직접 살펴봅니다.</p></li>
+    <li><span class="n">03</span><b>선정되면 연락</b><p>소개하기로 정한 분께 메일로 연락드립니다.</p></li>
+    <li><span class="n">04</span><b>화상 인터뷰</b><p>고르신 일정에 화상으로 인터뷰합니다. 유료 홍보는 일정과 장소를 따로 맞춥니다.</p></li>
+    <li><span class="n">05</span><b>공개</b><p>편집을 마친 뒤 디지트 유튜브에 올립니다.</p></li>
+  </ol>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="sec-h"><h2 class="h2">무료 출연과 유료 홍보의 차이</h2><p>무료 출연은 디지트가 고르고 편집합니다. 공개 날짜를 정하거나 회사, 제품을 알리고 싶으시면 유료 홍보 인터뷰로 신청해 주세요.</p></div>
+  <div class="cmp">
+    <article class="plan">
+      <span class="tag">01 출연 제안</span>
+      <h3>포트폴리오, 작품 소개</h3>
+      <p class="price">무료</p>
+      <ul class="who" aria-label="이런 분께 추천합니다"><li>건축 설계사무소</li><li>인테리어 디자이너</li><li>졸업작품을 마친 학생</li><li>흥미로운 프로젝트를 진행한 분</li></ul>
+      <div class="perk"><b>여러분 채널도 함께 알립니다</b><span>여러분의 SNS 채널과 웹사이트 링크를 영상 정보란에 넣어 홍보해 드립니다</span></div>
+      <dl>
+        <div><dt>선정</dt><dd>시청자에게 도움이 된다고 디지트가 판단한 작업만 고릅니다</dd></div>
+        <div><dt>편집과 공개 날짜</dt><dd>디지트가 정합니다</dd></div>
+      </dl>
+    </article>
+    <article class="plan paid">
+      <span class="tag">02 홍보 인터뷰</span>
+      <h3>회사, 제품 홍보</h3>
+      <p class="price">280만원<span class="from"> 부터</span></p>
+      <ul class="who" aria-label="이런 분께 추천합니다"><li>건축자재, 가구 업체</li><li>소프트웨어, AI 서비스</li><li>새 제품을 알리고 싶은 브랜드</li></ul>
+      <dl>
+        <div><dt>공개 날짜</dt><dd class="yes">원하시는 날짜에 맞춥니다</dd></div>
+        <div><dt>영상 표시</dt><dd>'유료 광고 포함' 표시가 붙습니다</dd></div>
+        <div><dt>가격</dt><dd>인터뷰 롱폼 <b>2,800,000원</b><br>인터뷰 패키지(롱폼 + 쇼츠 2편)<br><b>4,500,000원</b></dd></div>
+      </dl>
+      <a class="more" href="ad.html">광고 안내 자세히 보기</a>
+    </article>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <aside class="steps" aria-label="작성 순서">
+    <h2 class="h2">신청서</h2>
+    <ol id="stepNav">
+      <li data-s="1"><a href="#p1"><span class="k">01</span>인터뷰 종류</a></li>
+      <li data-s="2"><a href="#p2"><span class="k">02</span>신청하시는 분</a></li>
+      <li data-s="3"><a href="#p3"><span class="k">03</span>소개할 작업</a></li>
+      <li data-s="4"><a href="#p4"><span class="k">04</span>촬영과 조건</a></li>
+      <li data-s="5"><a href="#p5"><span class="k">05</span>동의와 보내기</a></li>
+    </ol>
+    <div class="meter"><div class="track"><div class="fill" id="fill"></div></div><p id="meterTxt">필수 칸 0 / 0</p></div>
+  </aside>
+
+  <form id="fm" novalidate>
+    <div class="part" id="p1" data-s="1">
+      <div class="part-h"><span class="k">01</span><h3>어떤 인터뷰를 원하시나요</h3></div>
+      <div class="pick" role="radiogroup" aria-label="인터뷰 종류">
+        <label id="pkFree"><input type="radio" name="kind" value="free"><span class="box" aria-hidden="true"></span>
+          <span class="no">01</span><b>포트폴리오, 작품 소개 출연 제안</b><span class="p">무료</span>
+          <span class="d">디지트가 검토해서 소개하기로 정한 분께만 연락드립니다. 여러분의 SNS 채널과 웹사이트 링크를 영상 정보란에 넣어 홍보해 드립니다.</span></label>
+        <label id="pkPaid"><input type="radio" name="kind" value="paid"><span class="box" aria-hidden="true"></span>
+          <span class="no">02</span><b>회사나 제품 홍보 인터뷰</b><span class="p">280만원<span class="from"> 부터</span></span>
+          <span class="d">원하시는 날짜에 맞춰 공개합니다. 영상에는 '유료 광고 포함' 표시가 붙습니다.</span></label>
+      </div>
+      <p class="f bad" id="kindErr" style="display:none"><span class="e">인터뷰 종류를 먼저 골라 주세요.</span></p>
+    </div>
+
+    <div class="part locked" id="p2" data-s="2">
+      <div class="part-h"><span class="k">02</span><h3>신청하시는 분</h3></div>
+      <div class="grid">
+        <label class="f paid-only w" data-req="paid" data-name="회사명"><span class="l">회사명<span class="r">필수</span></span>
+          <span class="in-w"><input class="t" id="company" autocomplete="organization" placeholder="회사 또는 브랜드 이름"></span><span class="e">회사명을 적어 주세요.</span></label>
+        <label class="f" data-req="all" data-name="이름"><span class="l">이름<span class="r">필수</span></span>
+          <span class="in-w"><input class="t" id="name" autocomplete="name" placeholder="홍길동"></span><span class="e">이름을 적어 주세요.</span></label>
+        <label class="f" data-req="free" data-name="소속"><span class="l"><span class="free-only">소속</span><span class="paid-only">소속 부서</span><span class="r free-only">필수</span><span class="o paid-only">선택</span></span>
+          <span class="in-w"><input class="t" id="org" autocomplete="organization" placeholder="사무소, 회사, 학교"></span><span class="e">소속을 적어 주세요. 개인 작업이면 '개인'이라고 적어 주세요.</span></label>
+        <label class="f"><span class="l">직함이나 학년<span class="o">선택</span></span>
+          <span class="in-w"><input class="t" id="role" placeholder="예: 소장, 디자이너, 4학년"></span></label>
+        <label class="f" data-req="all" data-name="이메일" data-type="email"><span class="l">이메일<span class="r">필수</span></span>
+          <span class="in-w"><input class="t" id="email" type="email" inputmode="email" autocomplete="email" placeholder="답장 받을 메일 주소"></span><span class="e">답장을 받을 수 있는 메일 주소를 적어 주세요.</span></label>
+        <label class="f"><span class="l">연락처<span class="o">선택</span></span>
+          <span class="in-w"><input class="t" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></span></label>
+        <label class="f"><span class="l">인스타그램이나 웹사이트<span class="o">선택</span></span>
+          <span class="in-w"><input class="t" id="sns" placeholder="@아이디 또는 주소"></span></label>
+      </div>
+    </div>
+
+    <div class="part locked" id="p3" data-s="3">
+      <div class="part-h"><span class="k">03</span><h3>소개할 작업</h3></div>
+      <div class="grid">
+        <label class="f paid-only w" data-req="paid" data-name="알리고 싶은 제품"><span class="l">알리고 싶은 제품이나 서비스<span class="r">필수</span></span>
+          <span class="in-w"><input class="t" id="product" placeholder="예: 건축용 3D 스캐너, 인테리어 자재 브랜드"></span><span class="e">알리고 싶은 제품이나 서비스를 적어 주세요.</span></label>
+        <label class="f paid-only w" data-req="paid" data-name="예산"><span class="l">예산<span class="r">필수</span></span>
+          <span class="in-w"><select class="t" id="budget"><option value="">골라 주세요</option><option>인터뷰 롱폼 2,800,000원</option><option>인터뷰 패키지(롱폼 + 쇼츠 2편) 4,500,000원</option><option>상담 후 정하고 싶습니다</option></select></span><span class="e">예산을 골라 주세요.</span></label>
+        <label class="f w" data-req="all" data-name="소개하고 싶은 작업"><span class="l"><span class="free-only">소개하고 싶은 작업</span><span class="paid-only">인터뷰에서 다루고 싶은 내용</span><span class="r">필수</span></span>
+          <span class="h">한두 줄이면 충분합니다. 어떤 작업인지, 무엇이 다른지 적어 주세요.</span>
+          <span class="in-w"><textarea class="t" id="work" rows="3" maxlength="600" placeholder="예: 폐교를 마을 도서관으로 바꾼 리모델링, 기존 교실 구조를 그대로 살렸습니다."></textarea></span><span class="e">소개하고 싶은 작업을 한두 줄 적어 주세요.</span></label>
+        <label class="f w"><span class="l">왜 지금 이 작업인가요<span class="o">선택</span></span>
+          <span class="in-w"><textarea class="t" id="why" rows="2" maxlength="600" placeholder="예: 이번 달 준공했고, 공사 과정 기록이 남아 있습니다."></textarea></span></label>
+      </div>
+
+      <div class="f w" id="matF" style="margin-top:38px" data-name="포트폴리오 링크 또는 PDF">
+        <span class="l">포트폴리오<span class="r free-only">링크나 PDF 중 하나 필수</span><span class="o paid-only">선택</span></span>
+        <span class="h">노션, 비핸스, 구글 드라이브, 홈페이지 주소를 적어 주세요. 링크는 5개까지 넣을 수 있습니다.</span>
+        <div class="links" id="links"></div>
+        <button type="button" class="add" id="addLink">+ 링크 추가</button>
+        <div class="or">또는 PDF 첨부</div>
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="PDF 파일 올리기">
+          <b>PDF를 여기에 끌어다 놓거나 눌러서 고르세요</b>
+          <span>최대 5개, 합계 10MB까지 올릴 수 있습니다.</span>
+          <input type="file" id="file" accept="application/pdf,.pdf" multiple>
+        </div>
+        <ul class="files" id="files"></ul>
+        <span class="e" id="matErr">포트폴리오 링크를 적거나 PDF를 올려 주세요.</span>
+      </div>
+    </div>
+
+    <div class="part locked" id="p4" data-s="4">
+      <div class="part-h"><span class="k">04</span><h3><span class="free-only">화상 인터뷰 일정</span><span class="paid-only">촬영 일정</span></h3></div>
+      <div class="free-only">
+        <div class="vc">
+          <div class="vc-h">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="28" height="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 21l12-7v20l-12-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+            <div><b>무료 출연은 화상으로 인터뷰합니다</b><p>어디에 계시든 이동 없이 1시간 정도 진행합니다. 아래 달력에서 편한 시간을 골라 주세요.</p></div>
+          </div>
+          <button type="button" class="btn" id="calBtn">화상 인터뷰 일정 고르기</button>
+          <div class="cal" id="cal" hidden>
+            <div class="cal-frame" id="calFrame"></div>
+            <p class="cal-ok" id="calOk" hidden></p>
+          </div>
+          <label class="f cal-alt" id="calAlt" hidden><span class="l">원하시는 날짜와 시간<span class="o">선택</span></span>
+            <span class="in-w"><input class="t" id="whenFree" placeholder="예: 12월 둘째 주 평일 오후"></span></label>
+        </div>
+      </div>
+      <div class="grid paid-only">
+        <label class="f"><span class="l">촬영 희망 시기<span class="o">선택</span></span>
+          <span class="in-w"><select class="t" id="when"><option value="">골라 주세요</option><option>언제든 가능합니다</option><option>1개월 안</option><option>2~3개월 안</option><option>날짜를 상의하고 싶습니다</option></select></span></label>
+        <label class="f"><span class="l">시기와 장소 메모<span class="o">선택</span></span>
+          <span class="in-w"><input class="t" id="whenEtc" placeholder="예: 12월 둘째 주, 성수동 쇼룸"></span></label>
+      </div>
+    </div>
+
+    <div class="part locked" id="p5" data-s="5">
+      <div class="part-h"><span class="k">05</span><h3>동의와 보내기</h3></div>
+      <div class="agree f" id="agreeF" data-name="개인정보 수집 동의">
+        <dl>
+          <div><dt>수집 항목</dt><dd>이름, 소속, 직함이나 학년, 이메일, 연락처, 인스타그램이나 웹사이트, 포트폴리오 링크와 첨부 파일<span class="paid-only">, 회사명, 제품, 예산</span></dd></div>
+          <div><dt>목적</dt><dd>인터뷰 검토와 연락</dd></div>
+          <div><dt>보관 기간</dt><dd>검토 후 1년. 기간이 지나면 지웁니다.</dd></div>
+        </dl>
+        <label class="ck"><input type="checkbox" id="agree"><span>개인정보 수집과 이용에 동의합니다 (필수)<small>동의하지 않으시면 신청을 보낼 수 없습니다.</small></span></label>
+        <span class="e">개인정보 수집에 동의해 주세요.</span>
+      </div>
+      <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="send" style="margin-top:34px">
+        <button type="submit" class="go" id="go">신청 보내기<i aria-hidden="true"></i></button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="done" id="done" aria-live="polite">
+  <div class="kicker"><i></i>인터뷰 신청</div>
+  <h1 class="h1" style="margin-top:22px">신청이 접수되었습니다</h1>
+  <p class="lead" id="doneLead"></p>
+  <dl class="sum" id="sum"></dl>
+  <div class="acts">
+    <a class="btn" href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">디지트 유튜브 인터뷰 영상 보러 가기</a>
+    <a class="btn line" href="index.html">첫 화면으로</a>
+  </div>
+</section>
+
+<script src="js/send.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fm=$("fm"),body=document.body;
+let kind="",files=[];
+const MAXL=5;
+
+/* 링크 칸 */
+function addLink(v){
+  const n=$("links").children.length;if(n>=MAXL)return;
+  const row=document.createElement("div");row.className="link-row";
+  row.innerHTML=`<span class="in-w"><input class="t lk" type="url" inputmode="url" placeholder="https://" aria-label="포트폴리오 링크 ${n+1}"></span>${n?'<button type="button" class="x" aria-label="이 링크 지우기">×</button>':''}`;
+  $("links").appendChild(row);
+  if(v!==undefined)row.querySelector("input").focus();
+  $("addLink").disabled=$("links").children.length>=MAXL;
+}
+addLink();
+$("addLink").onclick=()=>addLink("");
+$("links").addEventListener("click",e=>{const b=e.target.closest(".x");if(!b)return;b.parentElement.remove();$("addLink").disabled=false;update()});
+
+/* 파일 */
+const fmt=b=>b<1048576?Math.max(1,Math.round(b/1024)).toLocaleString("ko-KR")+"KB":(b/1048576).toFixed(1)+"MB";
+function drawFiles(){
+  $("files").innerHTML=files.map((f,i)=>`<li><span>${f.name.replace(/[&<>"]/g,"")}</span><small>${fmt(f.size)}</small><button type="button" class="x" data-i="${i}" aria-label="${f.name.replace(/"/g,"")} 지우기">×</button></li>`).join("");
+  update();
+}
+function addFiles(list){
+  const pdf=[...list].filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf");
+  const next=files.concat(pdf);
+  const err=DigitSend.checkFiles(next);
+  if(pdf.length<list.length)showMat("PDF 파일만 올릴 수 있습니다.");
+  else if(err){showMat(err);return}
+  else hideMat();
+  if(!err)files=next;
+  drawFiles();
+}
+function showMat(t){$("matErr").textContent=t;$("matF").classList.add("bad")}
+function hideMat(){$("matF").classList.remove("bad")}
+const drop=$("drop");
+drop.onclick=()=>$("file").click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}};
+$("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+$("files").addEventListener("click",e=>{const b=e.target.closest(".x");if(!b)return;files.splice(+b.dataset.i,1);hideMat();drawFiles()});
+
+/* 종류 고르기와 칸 펼치기 */
+function setKind(k,scroll){
+  kind=k;
+  document.querySelectorAll('input[name="kind"]').forEach(r=>{r.checked=r.value===k;r.closest("label").classList.toggle("sel",r.checked)});
+  body.classList.toggle("is-paid",k==="paid");
+  $("kindErr").style.display="none";
+  const first=[...document.querySelectorAll(".part.locked")];
+  first.forEach((p,i)=>{p.classList.remove("locked");p.classList.add("reveal");p.style.animationDelay=(i*.08)+"s"});
+  update();
+  if(scroll&&first.length)setTimeout(()=>$("p2").scrollIntoView({behavior:"smooth",block:"start"}),120);
+}
+document.querySelectorAll('input[name="kind"]').forEach(r=>r.addEventListener("change",()=>setKind(r.value,true)));
+
+/* 화상 인터뷰 일정: 캘린들리 달력을 이 자리에 띄운다. 주소가 비어 있으면 날짜를 직접 적는 칸을 연다 */
+const CALENDLY = "https://calendly.com/dbxkrvk2/interview";   // 캘린들리 일정 유형 '디지트TV 인터뷰 (화상 1시간)'
+let calPicked = "";
+$("calBtn").onclick = () => {
+  $("cal").hidden = false;
+  if (!CALENDLY) { $("cal").hidden = true; $("calAlt").hidden = false; $("calBtn").hidden = true; $("whenFree").focus(); return; }
+  if (!$("calFrame").firstChild) {
+    const f = document.createElement("iframe");
+    f.title = "화상 인터뷰 일정 고르기";
+    f.src = CALENDLY + (CALENDLY.includes("?") ? "&" : "?") + "embed_domain=" + encodeURIComponent(location.hostname || "localhost") +
+      "&embed_type=Inline&hide_gdpr_banner=1&hide_event_type_details=1&primary_color=e0b800" +
+      "&name=" + encodeURIComponent($("name").value.trim()) + "&email=" + encodeURIComponent($("email").value.trim());
+    $("calFrame").appendChild(f);
+  }
+  $("calBtn").textContent = "다른 일정 다시 고르기";
+  $("cal").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+addEventListener("message", e => {
+  if (!/calendly\.com$/.test(new URL(e.origin || "https://x.invalid").hostname)) return;
+  if (e.data && e.data.event === "calendly.event_scheduled") {
+    calPicked = "캘린들리로 예약함";
+    $("calOk").hidden = false; $("calOk").textContent = "일정이 잡혔습니다. 확인 메일을 보내 드렸습니다.";
+  }
+});
+
+/* 필수 칸 */
+const reqs=()=>[...document.querySelectorAll(".f[data-req]")].filter(f=>f.dataset.req==="all"||f.dataset.req===kind);
+const val=f=>{const i=f.querySelector(".t");return i?i.value.trim():""};
+const linksV=()=>[...document.querySelectorAll(".lk")].map(i=>i.value.trim()).filter(Boolean);
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function fieldOk(f){const v=val(f);return f.dataset.type==="email"?okEmail(v):!!v}
+function matOk(){return kind==="paid"||linksV().length>0||files.length>0}
+function update(){
+  const r=reqs();let total=r.length+2+(kind==="free"?1:0),done=r.filter(fieldOk).length+(kind?1:0)+($("agree").checked?1:0)+(kind==="free"&&matOk()?1:0);
+  if(!kind){total=1;done=0}
+  $("fill").style.width=Math.round(done/total*100)+"%";
+  $("meterTxt").textContent=`필수 칸 ${done} / ${total}`;
+  const st={1:!!kind,
+    2:r.filter(f=>f.closest("#p2")).every(fieldOk),
+    3:r.filter(f=>f.closest("#p3")).every(fieldOk)&&matOk(),
+    4:true,5:$("agree").checked};
+  document.querySelectorAll("#stepNav li").forEach(li=>{const s=+li.dataset.s;li.classList.toggle("ok",!!kind&&st[s]);li.classList.toggle("off",!kind&&s>1)});
+}
+fm.addEventListener("input",e=>{const f=e.target.closest(".f");if(f&&f.classList.contains("bad")&&f.dataset.req&&fieldOk(f))f.classList.remove("bad");if(e.target.classList.contains("lk")&&matOk())hideMat();update()});
+fm.addEventListener("change",e=>{if(e.target.id==="agree"&&e.target.checked)$("agreeF").classList.remove("bad");update()});
+
+/* 지금 보는 단계 */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const s=e.target.dataset.s;document.querySelectorAll("#stepNav li").forEach(li=>li.classList.toggle("now",li.dataset.s===s))}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll(".part").forEach(p=>io.observe(p));
+
+/* 보내기 */
+fm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const msg=$("msg");msg.textContent="";
+  if(!kind){$("kindErr").style.display="block";$("p1").scrollIntoView({behavior:"smooth",block:"start"});msg.textContent="인터뷰 종류를 먼저 골라 주세요.";return}
+  const miss=[];let first=null;
+  reqs().forEach(f=>{const ok=fieldOk(f);f.classList.toggle("bad",!ok);if(!ok){miss.push(f.dataset.name);first=first||f}});
+  if(!matOk()){showMat("포트폴리오 링크를 적거나 PDF를 올려 주세요.");miss.push("포트폴리오 링크 또는 PDF");first=first||$("matF")}
+  const ferr=DigitSend.checkFiles(files);if(ferr){showMat(ferr);miss.push("첨부 파일");first=first||$("matF")}
+  if(!$("agree").checked){$("agreeF").classList.add("bad");miss.push("개인정보 수집 동의");first=first||$("agreeF")}
+  if(miss.length){msg.textContent="빠진 칸이 있습니다: "+miss.join(", ");first.scrollIntoView({behavior:"smooth",block:"center"});const i=first.querySelector("input,textarea,select");if(i)setTimeout(()=>i.focus({preventScroll:true}),400);return}
+
+  const v=id=>$(id).value.trim();
+  const paid=kind==="paid";
+  const when=paid?[v("when"),v("whenEtc")].filter(Boolean).join(", "):[calPicked,v("whenFree")].filter(Boolean).join(", ");
+  const fields=[
+    ["종류",paid?"② 회사나 제품 홍보 인터뷰 (유료)":"① 포트폴리오, 작품 소개 출연 제안 (무료)"],
+    ...(paid?[["회사명",v("company")]]:[]),
+    ["이름",v("name")],[paid?"소속 부서":"소속",v("org")],["직함이나 학년",v("role")],
+    ["이메일",v("email")],["연락처",v("phone")],["인스타그램이나 웹사이트",v("sns")],
+    ...(paid?[["알리고 싶은 제품",v("product")],["예산",v("budget")]]:[]),
+    [paid?"다루고 싶은 내용":"소개하고 싶은 작업",v("work")],["왜 지금 이 작업인지",v("why")],
+    ["포트폴리오 링크",linksV().join("\n")],["첨부 파일",files.map(f=>f.name).join("\n")],
+    [paid?"촬영 희망 시기":"화상 인터뷰 일정",when||"아직 고르지 않음"],
+    ["개인정보 수집 동의","동의함"]
+  ];
+  const subject=paid?`[인터뷰 신청] 유료 홍보, ${v("company")}`:`[인터뷰 신청] 무료 포트폴리오, ${v("name")}, ${v("org")}`;
+  const go=$("go");go.disabled=true;go.firstChild.textContent="보내는 중";
+  try{
+    await DigitSend.send({form:"interview",subject,email:v("email"),name:v("name"),fields,files,hp:$("hp").value});
+  }catch(err){
+    go.disabled=false;go.firstChild.textContent="신청 보내기";msg.textContent=err.message||"보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.";return;
+  }
+  $("doneLead").textContent=paid
+    ?"보내 주신 내용을 확인한 뒤 적어 주신 메일로 일정과 진행 방법을 안내드립니다."
+    :"디지트가 보내 주신 작업을 직접 살펴봅니다. 소개하기로 정해지면 적어 주신 메일로 연락드립니다.";
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("sum").innerHTML=fields.filter(([k,x])=>x&&k!=="개인정보 수집 동의").map(([k,x])=>`<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("");
+  body.classList.add("sent");$("done").classList.add("on");scrollTo(0,0);
+});
+update();
+})();
+</script>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

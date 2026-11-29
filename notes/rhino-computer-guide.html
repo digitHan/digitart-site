@@ -167,6 +167,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </tr>
 </tbody>
 </table></div>
+<figure class="fig dia"><a class="dz" href="img/rhino-computer-guide/fig_taskmgr.jpg" target="_blank" rel="noopener"><img src="img/rhino-computer-guide/fig_taskmgr.jpg" alt="멈추는 순간마다 작업 관리자에서 먼저 차오르는 그래프가 다릅니다." loading="lazy" width="2400" height="1350"></a><figcaption>멈추는 순간마다 작업 관리자에서 먼저 차오르는 그래프가 다릅니다.</figcaption></figure>
 <p>마지막 줄은 마이크로소프트 문서로 설명이 됩니다. 윈도우는 램이 모자라면 오래 쓰지 않은 내용을 저장 장치의 페이징 파일로 옮기며 버티는데, 이 페이징이 지나치면 <strong>시스템 전체가 늦어진다</strong>고 적었습니다. 코어는 놀고 있는데 커서가 굼뜨다면 <mark>램부터 의심할 만합니다.</mark></p>
 <h2 id="s2">코어 개수보다 코어 하나의 속도</h2>
 <p>라이노 개발사 <span class="nw">맥닐⁠(McNeel)의</span> 라이노 8 시스템 요구사항에는 코어 개수 권장이 아예 없습니다. 프로세서 항목은 64비트 인텔 또는 AMD 프로세서라는 한 줄뿐입니다. 맥닐 공식 포럼에 코어가 많으면 라이노가 빨라지느냐는 질문이 자주 올라오는데, 2020년 글타래의 답변들은 <mark>라이노와 그래스호퍼에서 하는 일 대부분이 코어 하나로 돈다</mark>고 설명합니다. 여러 코어가 확실히 일하는 예외로 꼽힌 것은 렌더링이었습니다.</p>
@@ -202,7 +203,9 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>차이를 가르는 첫 번째 숫자는 그래픽카드 <strong><span class="nw">전력⁠(W)</span></strong>입니다. 노트북용 그래픽카드의 전력 한도는 엔비디아가 정한 범위 안에서 노트북 회사가 정합니다. 노트북체크가 시험한 RTX 5070 노트북은 60W부터 115W까지 있었고, 3D마크 <span class="nw">스피드웨이⁠(Speed Way)에서</span> 60W 노트북은 2,796점, 115W 노트북들은 3,360~3,682점을 받았습니다. 다만 전력 순서대로 줄이 서지는 않았습니다. 115W끼리도 블렌더 기록이 17초부터 22초까지 갈렸고, 가장 느린 24초는 100W 노트북에서 나왔습니다. 냉각과 전력 설정이 함께 작용한다는 뜻입니다.</p>
 <p>전력이 낮은 노트북은 대개 얇고 가볍습니다. 노트북체크가 2025년 11월에 시험한 16인치 노트북 한 대는 5070의 전력을 60W로 묶었는데, 같은 칩을 단 16인치 가운데 가장 얇은 축이었지만 렌더 작업에서는 노트북용 5070 평균보다 10⁠%⁠쯤 느렸습니다. <u>매일 들고 다니기 편한 노트북을 고르면 렌더 속도에서 그만큼을 내주는 경우</u>가 생깁니다.</p>
 <p>엔비디아는 2021년에 저전력 칩에 붙던 <span class="nw">맥스큐⁠(Max‑Q)</span> 꼬리표를 이름에서 뺐고, 그 뒤로 전력이 다른 칩이 같은 이름으로 팔립니다. 2026년 10월 기준 엔비디아의 노트북 사양표에도 노트북용 5070의 전력 칸은 따로 없습니다. <mark>사양표에 전력이 빠져 있다면 노트북 회사 공식 페이지나 시험 리뷰에서 찾아 확인해야 합니다.</mark></p>
+<figure class="fig dia"><a class="dz" href="img/rhino-computer-guide/fig_laptop_w_gb.jpg" target="_blank" rel="noopener"><img src="img/rhino-computer-guide/fig_laptop_w_gb.jpg" alt="같은 RTX 5070 노트북이라도 <span class="nw">전력⁠(W)과</span> 그래픽 <span class="nw">메모리⁠(GB)는</span> 제품마다 다릅니다. 노트북체크가 시험한 노트북은 60W부터 115W까지 있었습니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 RTX 5070 노트북이라도 <span class="nw">전력⁠(W)과</span> 그래픽 <span class="nw">메모리⁠(GB)는</span> 제품마다 다릅니다. 노트북체크가 시험한 노트북은 60W부터 115W까지 있었습니다.</figcaption></figure>
 <p>두 번째 숫자는 <strong>그래픽 <span class="nw">메모리⁠(GB)</span></strong>입니다. 루미온 공식 요구사항은 그래픽 메모리를 최소 6GB, 권장 10GB, 고사양 16GB로 적었습니다. 노트북용 5070 기본형은 8GB라 권장선에 못 미치고, 노트북체크에 따르면 2026년 5월부터는 12GB 판도 같은 이름으로 팔립니다. 루미온 도움말은 윈도우와 드라이버가 일부를 쓰기 때문에 실제로 쓸 수 있는 그래픽 메모리가 적힌 용량보다 <strong>항상 1GB 이상 적다</strong>고 적었습니다. 8GB 노트북은 7GB가 채 안 되는 메모리로 렌더를 시작하는 셈입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/rhino-computer-guide/fig_vram.jpg" target="_blank" rel="noopener"><img src="img/rhino-computer-guide/fig_vram.jpg" alt="윈도우와 드라이버가 1GB 이상을 먼저 쓰기 때문에 8GB 노트북은 루미온 권장 10GB에 한참 못 미칩니다." loading="lazy" width="2400" height="1350"></a><figcaption>윈도우와 드라이버가 1GB 이상을 먼저 쓰기 때문에 8GB 노트북은 루미온 권장 10GB에 한참 못 미칩니다.</figcaption></figure>
 <blockquote class="call">
 <p>메모리가 모자라면 루미온은 경고 창을 띄우고, 가끔 흐릴 수 있는 빠른 렌더와 결함이나 멈춤이 생길 수 있는 최고 품질 렌더 가운데 하나를 고르게 합니다.</p>
 </blockquote>
@@ -210,6 +213,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <h2 id="s5">램은 32GB에서 시작</h2>
 <p>루미온 공식 요구사항은 램을 최소 16GB, 권장 32GB, 고사양 64GB로 적었습니다. 퓨젓 시스템즈는 렌더를 그래픽카드가 하더라도 모델이 먼저 램에 올라가야 한다고 설명하고, 작은 프로젝트는 <strong>32GB면 대개 괜찮고</strong> 큰 작업도 64GB면 보통 넉넉하다고 봤습니다. 다른 프로그램을 많이 함께 켜 두는 사람이라면 이 숫자를 두 배로 잡으라고도 했습니다. 라이노에 모델을 띄우고 루미온으로 렌더를 걸면서 포토샵으로 패널을 만드는 마감 주간 작업대가 바로 그 경우입니다.</p>
 <p>브이레이를 그래픽카드로 렌더한다면 계산법이 있습니다. 퓨젓 시스템즈는 브이레이 GPU 렌더용 컴퓨터에 <mark>그래픽 메모리의 두 배만큼 시스템 램</mark>을 권합니다. 그래픽 메모리가 12GB인 카드라면 24GB 이상이니 32GB, 32GB 카드라면 64GB가 됩니다.</p>
+<figure class="fig dia"><a class="dz" href="img/rhino-computer-guide/fig_ram.jpg" target="_blank" rel="noopener"><img src="img/rhino-computer-guide/fig_ram.jpg" alt="루미온 권장과 퓨젓 시스템즈 기준 모두 32GB를 출발점으로 봅니다. 브이레이 GPU 렌더라면 그래픽 메모리의 두 배를 램으로 잡습니다." loading="lazy" width="2400" height="1350"></a><figcaption>루미온 권장과 퓨젓 시스템즈 기준 모두 32GB를 출발점으로 봅니다. 브이레이 GPU 렌더라면 그래픽 메모리의 두 배를 램으로 잡습니다.</figcaption></figure>
 <p>저장 장치는 용량부터 봅니다. 루미온 정식판은 문서 폴더가 있는 드라이브에 빈 공간 105GB 이상을 요구하고, 퓨젓 시스템즈는 NVMe SSD 1TB를 대부분 사용자의 출발점으로 꼽았습니다. 렌더 이미지와 버전별 라이노 파일이 쌓이는 고학년이라면 빠른 드라이브에 작업 파일을, 큰 드라이브에 지난 학기 자료를 두는 구성이 현실적입니다.</p>
 <h2 id="s6">맥북을 살 생각이라면 수업 목록부터</h2>
 <p>1학년 모델링까지는 맥으로도 별 탈이 없습니다. 맥닐의 라이노 8 요구사항은 인텔 칩 맥과 애플 칩 맥을 모두 지원한다고 적었고, 스케치업은 M 시리즈 칩 맥이라면 최소 사양을 넘긴다고 밝힙니다. 막히는 지점은 보통 <strong>렌더 과제</strong>에서 옵니다.</p>
@@ -282,6 +286,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <li>램 32GB 이상. 맥은 나중에 늘릴 수 없으니 주문할 때 정합니다.</li>
 <li>학교 전산실과 가상 컴퓨터 서비스. 노트북 한 대에 졸업설계 렌더를 다 맡기기 전에 학과 사무실에 먼저 물어봅니다.</li>
 </ol>
+<figure class="fig dia"><a class="dz" href="img/rhino-computer-guide/fig_checklist.jpg" target="_blank" rel="noopener"><img src="img/rhino-computer-guide/fig_checklist.jpg" alt="결제 전에 이 다섯 가지를 순서대로 확인합니다." loading="lazy" width="2400" height="1350"></a><figcaption>결제 전에 이 다섯 가지를 순서대로 확인합니다.</figcaption></figure>
 <p>이 글의 점수, 요구사항, 안내문 내용은 2026년 10월 27일에 각 공식 페이지에서 확인한 값입니다. 프로그램 지원 범위는 자주 바뀌니, 결제 직전에 공식 요구사항 페이지를 한 번 더 열어 보시기 바랍니다.</p></div>
   <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
   <aside class="goal"><a class="gimg" href="../ebooks/ai-modeling-claude-code.html"><img src="../ebooks/img/ai-modeling-claude-code/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[클로드 코드] AI 건축 모델링 종합편</b><p>낙수장부터 시드니 오페라 하우스까지 명작 7채를 도면 근거로 클로드 코드와 라이노 8에서 모델링하고, 같은 구도로 AI 렌더와 리터치까지 이어 가는 123쪽 교재입니다.</p><a class="gbtn" href="../ebooks/ai-modeling-claude-code.html">전자책 보기</a></div></aside>

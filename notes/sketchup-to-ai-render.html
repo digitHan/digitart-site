@@ -187,10 +187,11 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </tbody>
 </table></div>
 <p>재질을 맨 앞에 두는 이유는 스케치업 캡처에서 가장 먼저 티가 나는 곳이 표면이기 때문입니다. 벽돌 무늬가 그려진 평면, 단색 유리, 초록 단색 바닥이 그렇습니다. 빛은 재질과 줄을 나눠야 고치기 쉽습니다. 결과의 그림자가 마음에 들지 않을 때 빛 줄만 바꿔 다시 돌리면 됩니다. 사진 품질이나 해상도를 말하는 마감 줄은 맨 끝에 둡니다.</p>
-<figure class="fig tall"><img src="../ebooks/img/before-after-100/p010.jpg" alt="넣기 전 스케치업 캡처와 01 Sketchup Default 프롬프트로 나온 그림. 외벽의 벽돌, 흰 매스, 창 자리는 캡처를 따르고 표면과 주변만 바뀌었습니다." loading="lazy" width="900" height="1125"><figcaption>넣기 전 스케치업 캡처와 01 Sketchup Default 프롬프트로 나온 그림. 외벽의 벽돌, 흰 매스, 창 자리는 캡처를 따르고 표면과 주변만 바뀌었습니다.</figcaption></figure>
+<figure class="fig dia"><a class="dz" href="img/sketchup-to-ai-render/fig_p010.jpg" target="_blank" rel="noopener"><img src="img/sketchup-to-ai-render/fig_p010.jpg" alt="넣기 전 스케치업 캡처와 01 Sketchup Default 프롬프트로 나온 그림입니다. 노란 칸의 형태는 위아래가 같고, 점선 칸의 표면과 주변만 바뀌었습니다." loading="lazy" width="2400" height="1350"></a><figcaption>넣기 전 스케치업 캡처와 01 Sketchup Default 프롬프트로 나온 그림입니다. 노란 칸의 형태는 위아래가 같고, 점선 칸의 표면과 주변만 바뀌었습니다.</figcaption></figure>
 <p>위 그림에서 넣기 전과 나온 그림을 위아래로 맞대 보면, 벽돌 면과 흰 면이 나뉘는 자리, 지붕 슬래브가 튀어나온 모양, 창이 뚫린 위치가 캡처를 따릅니다. 달라진 것은 벽돌의 깊이, 유리의 반사, 초록 바닥이 바뀐 잔디와 나무입니다. <mark>빛과 재질만 바꾼다는 원칙이 지켜진 결과</mark>가 이런 모습입니다.</p>
 <h2 id="s4">고정 문장은 따로 한 덩어리로</h2>
 <p>책의 프롬프트는 무엇을 바꿀지에 집중해서 쓰여 있습니다. 내 설계 캡처에 쓸 때는 여기에 <mark class="nw">남길 것을 적은 문장</mark>을 따로 한 덩어리 붙입니다. 붙이는 자리는 세부 지시가 끝난 맨 아래가 좋습니다. 바꿀 것을 다 읽은 뒤 마지막에 선을 긋는 순서입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/sketchup-to-ai-render/fig_prompt_lines.jpg" target="_blank" rel="noopener"><img src="img/sketchup-to-ai-render/fig_prompt_lines.jpg" alt="첫 줄, 재질, 빛, 주변, 마감 줄 아래에 남길 것을 적은 고정 문장을 한 덩어리로 붙입니다." loading="lazy" width="2400" height="1350"></a><figcaption>첫 줄, 재질, 빛, 주변, 마감 줄 아래에 남길 것을 적은 고정 문장을 한 덩어리로 붙입니다.</figcaption></figure>
 <p>고정할 대상은 다섯 가지로 나눠 생각하면 빠뜨리지 않습니다.</p>
 <ul>
 <li><strong>외곽선과 비례:</strong> 매스의 높이와 폭, 튀어나오고 들어간 자리</li>
@@ -199,6 +200,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <li><strong>기둥과 보:</strong> 개수와 간격, 굵기</li>
 <li><strong>시점:</strong> 카메라 높이, 각도, 화각</li>
 </ul>
+<figure class="fig dia"><a class="dz" href="img/sketchup-to-ai-render/fig_fix_five.jpg" target="_blank" rel="noopener"><img src="img/sketchup-to-ai-render/fig_fix_five.jpg" alt="고정할 다섯 가지를 입면에 표시했습니다. 외곽선과 비례, 층수, 창, 기둥과 보, 시점입니다." loading="lazy" width="2400" height="1350"></a><figcaption>고정할 다섯 가지를 입면에 표시했습니다. 외곽선과 비례, 층수, 창, 기둥과 보, 시점입니다.</figcaption></figure>
 <p>문장으로 옮기면 이렇게 됩니다.</p>
 <ul>
 <li>건물의 외곽선과 층수, 창의 개수와 위치, 기둥 개수는 넣은 그림 그대로 두고 재질과 빛만 바꿔줘.</li>
@@ -209,6 +211,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <h2 id="s5">야경으로 바꿀 때 특히 조심할 줄</h2>
 <p>고정 문장이 가장 필요한 때는 실내를 보여 달라는 줄이 들어갈 때입니다. 책의 07 Night View Conv.⁠은 낮 시간대 오피스 빌딩을 블루아워 야경으로 바꾸는 프롬프트이고, 세부 지시에 유리 파사드 너머로 따뜻한 조명과 사무실 책상, 천장이 비치게 하라는 줄이 들어 있습니다.</p>
 <p>이 줄은 야경을 살아 있게 만들지만, 내 설계 캡처에 그대로 쓰면 AI가 유리 뒤에 <strong>바닥판과 천장을 새로 그려 넣어야</strong> 합니다. 원본이 층 높이를 넘는 키 큰 유리면이라면 AI가 그 면을 사무실 높이에 맞춰 두세 단으로 나눠 버릴 수 있습니다. 빛과 분위기는 주문대로 나와도 건물의 층 구성이 달라지는 경우입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/sketchup-to-ai-render/fig_night_split.jpg" target="_blank" rel="noopener"><img src="img/sketchup-to-ai-render/fig_night_split.jpg" alt="야경 프롬프트의 실내 줄을 그대로 쓰면, 층 높이를 넘는 유리면이 바닥판과 천장으로 나뉠 수 있습니다." loading="lazy" width="2400" height="1350"></a><figcaption>야경 프롬프트의 실내 줄을 그대로 쓰면, 층 높이를 넘는 유리면이 바닥판과 천장으로 나뉠 수 있습니다.</figcaption></figure>
 <blockquote class="call">
 <p>분위기 단어가 길어질수록, 남길 것을 적은 문장도 같이 길어져야 합니다.</p>
 </blockquote>
@@ -243,7 +246,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </table></div>
 <p>평면도는 31 2D Plan to 3D가 기준이 됩니다. 첫 줄은 '[2D 평면도 모델링]을 벽체가 돌출된 깔끔한 화이트 미니멀 스타일의 3D 아이소메트릭 평면도로 변형해줘.'입니다. 책의 예시에서는 거실, 주방, 침실, 식사 공간의 자리가 대체로 입체로 따라왔습니다. 다만 평면도에는 치수선이 적혀 있으니, 나온 그림은 방의 자리만 보고 넘기지 말고 벽 길이와 문 위치까지 원본과 맞대 봐야 합니다. 32 Section Perspective처럼 단면도를 넣을 때는 층 개수와 계단 자리가 그대로인지 먼저 봅니다. 책의 예시는 네 개 층과 계단실이 원본 단면 그대로 나왔습니다.</p>
 <p>빈 방 사진은 반대로 생각합니다. 바꿀 것이 가구와 조명뿐이니, 그 밖의 모든 것이 고정 대상입니다. '창과 문, 벽, 바닥, 천장은 사진 그대로 두고 가구와 조명만 채워줘' 한 줄이면 됩니다.</p>
-<figure class="fig tall"><img src="../ebooks/img/before-after-100/p076.jpg" alt="빈 거실 사진과 61 Virtual Staging 프롬프트로 나온 그림. 창의 나눔과 오른쪽 문, 마루 바닥은 그대로 두고 가구와 조명, 식물만 들어왔습니다." loading="lazy" width="900" height="1125"><figcaption>빈 거실 사진과 61 Virtual Staging 프롬프트로 나온 그림. 창의 나눔과 오른쪽 문, 마루 바닥은 그대로 두고 가구와 조명, 식물만 들어왔습니다.</figcaption></figure>
+<figure class="fig dia"><a class="dz" href="img/sketchup-to-ai-render/fig_p076.jpg" target="_blank" rel="noopener"><img src="img/sketchup-to-ai-render/fig_p076.jpg" alt="빈 거실 사진과 61 Virtual Staging 프롬프트로 나온 그림입니다. 창의 나눔과 오른쪽 문, 마루 바닥은 그대로 두고 가구와 조명, 식물만 들어왔습니다." loading="lazy" width="2400" height="1350"></a><figcaption>빈 거실 사진과 61 Virtual Staging 프롬프트로 나온 그림입니다. 창의 나눔과 오른쪽 문, 마루 바닥은 그대로 두고 가구와 조명, 식물만 들어왔습니다.</figcaption></figure>
 <p>61 Virtual Staging의 첫 줄은 '[평범한 거실 모델링]을 곡선형 소파와 석제 테이블이 어우러진 현대적 안식처 스타일로 변형해줘.'입니다. 위아래 그림을 비교하면 창의 개수와 창틀 위치, 바닥 마루의 결이 바뀌지 않았습니다. 빈 방 작업이 매물 사진이나 리모델링 제안에 쓰인다면 이 부분이 달라지는 순간 <mark>그 그림은 다른 집의 사진</mark>이 됩니다.</p>
 <h2 id="s7">돌린 뒤에는 개수부터 센다</h2>
 <p>결과가 나오면 분위기를 보기 전에 원본과 나란히 띄우고 셉니다. 순서는 이렇게 잡습니다.</p>

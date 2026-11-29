@@ -100,16 +100,12 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
 .fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
 .fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
-.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
-.tbl::-webkit-scrollbar{height:6px}.tbl::-webkit-scrollbar-thumb{background:#3a3d44;border-radius:3px}.tbl::-webkit-scrollbar-track{background:transparent}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
 .tbl table{border-collapse:collapse;width:100%;min-width:640px}
 .tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
 .tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
-@media(max-width:640px){.tbl table{min-width:0}.tbl.c2 td,.tbl.c2 th{white-space:normal}
- .tbl.cards{border:0;overflow:visible}.tbl.cards thead{display:none}.tbl.cards tr{display:block;border:1px solid var(--line);margin-bottom:10px;padding:8px 0}
- .tbl.cards td{display:block;border-top:0;padding:6px 16px}.tbl.cards td:first-child{font-weight:700;color:#fff;font-size:16.5px}
- .tbl.cards td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}
- .tbl.cards td.nw{white-space:normal}}
 .more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
 .more h2{font-size:24px;font-weight:800;margin-bottom:20px}
 .rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -145,7 +141,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>거꾸로 말하면 연면적 <strong>200⁠㎡ 이하</strong> 건물에는 피난방화규칙 제15조의 계단 치수가 바로 걸리지 않습니다.</p>
 <h2 id="s2">단 치수 숫자가 붙은 곳은 학교뿐</h2>
 <p>피난방화규칙 제15조 제2항은 계단과 계단참의 너비, 단높이, 단너비를 용도별로 나눠 정합니다. 너비 기준은 옥내계단에만 적용합니다.</p>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>건축법 대상</th>
@@ -156,34 +152,34 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="건축법 대상" class="nw">초등학교</td>
-<td data-l="계단과 계단참 유효너비" class="nw">1,500 이상</td>
-<td data-l="단높이" class="nw">160 이하</td>
-<td data-l="단너비" class="nw">260 이상</td>
+<td class="nw">초등학교</td>
+<td class="nw">1,500 이상</td>
+<td class="nw">160 이하</td>
+<td class="nw">260 이상</td>
 </tr>
 <tr>
-<td data-l="건축법 대상" class="nw">중학교, 고등학교</td>
-<td data-l="계단과 계단참 유효너비" class="nw">1,500 이상</td>
-<td data-l="단높이" class="nw">180 이하</td>
-<td data-l="단너비" class="nw">260 이상</td>
+<td class="nw">중학교, 고등학교</td>
+<td class="nw">1,500 이상</td>
+<td class="nw">180 이하</td>
+<td class="nw">260 이상</td>
 </tr>
 <tr>
-<td data-l="건축법 대상">공연장, 집회장, 관람장, 판매시설 등</td>
-<td data-l="계단과 계단참 유효너비" class="nw">1,200 이상</td>
-<td data-l="단높이" class="nw">정하지 않음</td>
-<td data-l="단너비" class="nw">정하지 않음</td>
+<td>공연장, 집회장, 관람장, 판매시설 등</td>
+<td class="nw">1,200 이상</td>
+<td class="nw">정하지 않음</td>
+<td class="nw">정하지 않음</td>
 </tr>
 <tr>
-<td data-l="건축법 대상">위층 거실 바닥면적 합계 200⁠㎡ 이상</td>
-<td data-l="계단과 계단참 유효너비" class="nw">1,200 이상</td>
-<td data-l="단높이" class="nw">정하지 않음</td>
-<td data-l="단너비" class="nw">정하지 않음</td>
+<td>위층 거실 바닥면적 합계 200⁠㎡ 이상</td>
+<td class="nw">1,200 이상</td>
+<td class="nw">정하지 않음</td>
+<td class="nw">정하지 않음</td>
 </tr>
 <tr>
-<td data-l="건축법 대상" class="nw">그 밖의 계단</td>
-<td data-l="계단과 계단참 유효너비" class="nw">600 이상</td>
-<td data-l="단높이" class="nw">정하지 않음</td>
-<td data-l="단너비" class="nw">정하지 않음</td>
+<td class="nw">그 밖의 계단</td>
+<td class="nw">600 이상</td>
+<td class="nw">정하지 않음</td>
+<td class="nw">정하지 않음</td>
 </tr>
 </tbody>
 </table></div>
@@ -192,7 +188,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <figure class="fig tall"><img src="../ebooks/img/design-dimensions-100/p101.jpg" alt="초등학교와 중, 고등학교 계단의 단높이와 단너비 법정값" loading="lazy" width="900" height="1125"><figcaption>초등학교와 중, 고등학교 계단의 단높이와 단너비 법정값</figcaption></figure>
 <h2 id="s3">주택단지와 편의시설은 단 치수를 따로 정합니다</h2>
 <p>건축법이 비워 둔 칸을 다른 법이 채우는 경우가 있습니다. 주택건설기준 등에 관한 규정 제16조 제1항 표와 편의증진법 시행규칙 별표 1 제8호입니다.</p>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>기준</th>
@@ -204,32 +200,32 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="기준">피난방화규칙 제15조 제2항</td>
-<td data-l="적용 계단" class="nw">중학교, 고등학교</td>
-<td data-l="유효너비⁠(폭)" class="nw">1,500 이상</td>
-<td data-l="단높이⁠(챌면)" class="nw">180 이하</td>
-<td data-l="단너비⁠(디딤판)" class="nw">260 이상</td>
+<td>피난방화규칙 제15조 제2항</td>
+<td class="nw">중학교, 고등학교</td>
+<td class="nw">1,500 이상</td>
+<td class="nw">180 이하</td>
+<td class="nw">260 이상</td>
 </tr>
 <tr>
-<td data-l="기준">주택건설기준 규정 제16조 제1항</td>
-<td data-l="적용 계단">주택단지에서 공동으로 쓰는 계단</td>
-<td data-l="유효너비⁠(폭)" class="nw">1,200 이상</td>
-<td data-l="단높이⁠(챌면)" class="nw">180 이하</td>
-<td data-l="단너비⁠(디딤판)" class="nw">260 이상</td>
+<td>주택건설기준 규정 제16조 제1항</td>
+<td>주택단지에서 공동으로 쓰는 계단</td>
+<td class="nw">1,200 이상</td>
+<td class="nw">180 이하</td>
+<td class="nw">260 이상</td>
 </tr>
 <tr>
-<td data-l="기준" class="nw">같은 표</td>
-<td data-l="적용 계단" class="nw">주택단지 옥외계단</td>
-<td data-l="유효너비⁠(폭)" class="nw">900 이상</td>
-<td data-l="단높이⁠(챌면)" class="nw">200 이하</td>
-<td data-l="단너비⁠(디딤판)" class="nw">240 이상</td>
+<td class="nw">같은 표</td>
+<td class="nw">주택단지 옥외계단</td>
+<td class="nw">900 이상</td>
+<td class="nw">200 이하</td>
+<td class="nw">240 이상</td>
 </tr>
 <tr>
-<td data-l="기준">편의증진법 시행규칙 별표 1 제8호</td>
-<td data-l="적용 계단" class="nw">편의시설 대상 계단</td>
-<td data-l="유효너비⁠(폭)">1,200 이상, 옥외피난계단 900</td>
-<td data-l="단높이⁠(챌면)" class="nw">180 이하</td>
-<td data-l="단너비⁠(디딤판)" class="nw">280 이상</td>
+<td>편의증진법 시행규칙 별표 1 제8호</td>
+<td class="nw">편의시설 대상 계단</td>
+<td>1,200 이상, 옥외피난계단 900</td>
+<td class="nw">180 이하</td>
+<td class="nw">280 이상</td>
 </tr>
 </tbody>
 </table></div>
@@ -254,7 +250,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>피난방화규칙 제15조에는 계단 난간 높이 숫자가 없습니다.</p>
 </blockquote>
 <p>과제에서 흔히 쓰는 1,200, 900, 100은 다른 조문의 값입니다.</p>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>자리</th>
@@ -265,28 +261,28 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="자리" class="nw">난간 높이</td>
-<td data-l="숫자">바닥 마감면에서 1,200 이상</td>
-<td data-l="근거">주택건설기준 규정 제18조 제2항 제1호</td>
-<td data-l="대상" class="nw">사업계획승인 주택</td>
+<td class="nw">난간 높이</td>
+<td>바닥 마감면에서 1,200 이상</td>
+<td>주택건설기준 규정 제18조 제2항 제1호</td>
+<td class="nw">사업계획승인 주택</td>
 </tr>
 <tr>
-<td data-l="자리">건축물 내부계단, 계단 중간처럼 위험이 적은 곳</td>
-<td data-l="숫자">900 이상으로 할 수 있음</td>
-<td data-l="근거" class="nw">같은 호 단서</td>
-<td data-l="대상" class="nw">사업계획승인 주택</td>
+<td>건축물 내부계단, 계단 중간처럼 위험이 적은 곳</td>
+<td>900 이상으로 할 수 있음</td>
+<td class="nw">같은 호 단서</td>
+<td class="nw">사업계획승인 주택</td>
 </tr>
 <tr>
-<td data-l="자리" class="nw">난간 간살 간격</td>
-<td data-l="숫자">안목치수 100 이하</td>
-<td data-l="근거" class="nw">같은 항 제2호</td>
-<td data-l="대상" class="nw">사업계획승인 주택</td>
+<td class="nw">난간 간살 간격</td>
+<td>안목치수 100 이하</td>
+<td class="nw">같은 항 제2호</td>
+<td class="nw">사업계획승인 주택</td>
 </tr>
 <tr>
-<td data-l="자리">옥상광장, 2층 이상 층의 노대등 주위</td>
-<td data-l="숫자" class="nw">1,200 이상</td>
-<td data-l="근거">건축법 시행령 제40조 제1항</td>
-<td data-l="대상" class="nw">건축법 적용 건축물</td>
+<td>옥상광장, 2층 이상 층의 노대등 주위</td>
+<td class="nw">1,200 이상</td>
+<td>건축법 시행령 제40조 제1항</td>
+<td class="nw">건축법 적용 건축물</td>
 </tr>
 </tbody>
 </table></div>
@@ -294,7 +290,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>손잡이는 피난방화규칙 제15조 제3항과 제4항이 정합니다. 대상은 공동주택⁠(기숙사 제외), 근린생활시설, 업무, 숙박, 판매, 의료, 노유자시설 같은 용도의 주계단, 피난계단, 특별피난계단이고, 양쪽에 벽이 있어 난간이 없으면 손잡이를 둡니다. 최대지름 32 이상 38 이하의 원형이나 타원형 단면, 벽에서 50 이상, 계단 끝 수평부분에서 바깥쪽으로 300 이상 나오게 합니다. 높이는 계단에서 <mark class="nw">850이 되도록</mark> 정했습니다. 850 이상이 아니라 그 높이에 맞추라는 뜻입니다.</p>
 <h2 id="s6">복도 폭은 양옆에 거실이 있는지로 나뉩니다</h2>
 <p>피난방화규칙 제15조의2 제1항 표는 편복도, 중복도라는 말 대신 '양옆에 거실이 있는 복도'와 '기타의 복도'로 나눕니다. 연면적 200⁠㎡⁠를 넘는 건축물의 복도에 적용합니다.</p>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>구분</th>
@@ -304,19 +300,19 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="구분">유치원, 초등학교, 중학교, 고등학교</td>
-<td data-l="양옆에 거실이 있는 복도" class="nw">2,400 이상</td>
-<td data-l="기타의 복도" class="nw">1,800 이상</td>
+<td>유치원, 초등학교, 중학교, 고등학교</td>
+<td class="nw">2,400 이상</td>
+<td class="nw">1,800 이상</td>
 </tr>
 <tr>
-<td data-l="구분" class="nw">공동주택, 오피스텔</td>
-<td data-l="양옆에 거실이 있는 복도" class="nw">1,800 이상</td>
-<td data-l="기타의 복도" class="nw">1,200 이상</td>
+<td class="nw">공동주택, 오피스텔</td>
+<td class="nw">1,800 이상</td>
+<td class="nw">1,200 이상</td>
 </tr>
 <tr>
-<td data-l="구분">당해 층 거실 바닥면적 합계 200⁠㎡ 이상</td>
-<td data-l="양옆에 거실이 있는 복도">1,500 이상, 의료시설 1,800 이상</td>
-<td data-l="기타의 복도" class="nw">1,200 이상</td>
+<td>당해 층 거실 바닥면적 합계 200⁠㎡ 이상</td>
+<td>1,500 이상, 의료시설 1,800 이상</td>
+<td class="nw">1,200 이상</td>
 </tr>
 </tbody>
 </table></div>
@@ -325,7 +321,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>편의시설 대상 복도는 편의증진법 시행규칙 별표 1 제7호에 따라 유효폭 1,200 이상, 통로 위 유효높이 2,100 이상을 따로 맞춥니다. 손잡이를 두면 높이는 800 이상 900 이하입니다.</p>
 <h2 id="s7">같은 자리에 법이 둘 걸릴 때</h2>
 <p>한 계단, 한 복도에 기준이 두 개 걸리면 <mark>각 숫자에서 더 엄한 쪽</mark>을 고르면 됩니다. 과제에서 자주 겹치는 자리만 모았습니다.</p>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>같은 자리</th>
@@ -336,40 +332,40 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="같은 자리" class="nw">계단 단너비</td>
-<td data-l="기준 하나">학교 260 이상⁠(피난방화규칙)</td>
-<td data-l="기준 둘">편의시설 280 이상⁠(편의증진법)</td>
-<td data-l="둘 다 맞추려면" class="nw">280 이상</td>
+<td class="nw">계단 단너비</td>
+<td>학교 260 이상⁠(피난방화규칙)</td>
+<td>편의시설 280 이상⁠(편의증진법)</td>
+<td class="nw">280 이상</td>
 </tr>
 <tr>
-<td data-l="같은 자리" class="nw">계단 단높이</td>
-<td data-l="기준 하나">초등학교 160 이하⁠(피난방화규칙)</td>
-<td data-l="기준 둘">편의시설 180 이하⁠(편의증진법)</td>
-<td data-l="둘 다 맞추려면" class="nw">160 이하</td>
+<td class="nw">계단 단높이</td>
+<td>초등학교 160 이하⁠(피난방화규칙)</td>
+<td>편의시설 180 이하⁠(편의증진법)</td>
+<td class="nw">160 이하</td>
 </tr>
 <tr>
-<td data-l="같은 자리" class="nw">계단참 간격</td>
-<td data-l="기준 하나">높이 3m 이내마다⁠(피난방화규칙)</td>
-<td data-l="기준 둘">높이 2m 이내마다⁠(주택건설기준)</td>
-<td data-l="둘 다 맞추려면" class="nw">2m 이내마다</td>
+<td class="nw">계단참 간격</td>
+<td>높이 3m 이내마다⁠(피난방화규칙)</td>
+<td>높이 2m 이내마다⁠(주택건설기준)</td>
+<td class="nw">2m 이내마다</td>
 </tr>
 <tr>
-<td data-l="같은 자리" class="nw">계단 손잡이 높이</td>
-<td data-l="기준 하나">850이 되도록⁠(피난방화규칙)</td>
-<td data-l="기준 둘">800 이상 900 이하⁠(편의증진법)</td>
-<td data-l="둘 다 맞추려면" class="nw">850</td>
+<td class="nw">계단 손잡이 높이</td>
+<td>850이 되도록⁠(피난방화규칙)</td>
+<td>800 이상 900 이하⁠(편의증진법)</td>
+<td class="nw">850</td>
 </tr>
 <tr>
-<td data-l="같은 자리">계단 대신 두는 경사로</td>
-<td data-l="기준 하나">1:8 이하⁠(피난방화규칙 제15조 제5항)</td>
-<td data-l="기준 둘">1/12 이하⁠(편의증진법 별표 1 제12호)</td>
-<td data-l="둘 다 맞추려면" class="nw">1/12 이하</td>
+<td>계단 대신 두는 경사로</td>
+<td>1:8 이하⁠(피난방화규칙 제15조 제5항)</td>
+<td>1/12 이하⁠(편의증진법 별표 1 제12호)</td>
+<td class="nw">1/12 이하</td>
 </tr>
 </tbody>
 </table></div>
 <p>손잡이 850은 두 기준을 함께 맞추지만, 높이를 재는 기준이 편의증진법은 바닥면, 피난방화규칙은 계단입니다. 상세도에 850을 적을 때 어디서부터 잰 값인지 함께 적어 둡니다.</p>
 <h2 id="s8">도면에 치수 적기 전에</h2>
-<div class="tbl c2"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>확인할 것</th>

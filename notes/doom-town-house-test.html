@@ -100,16 +100,12 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
 .fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
 .fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
-.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
-.tbl::-webkit-scrollbar{height:6px}.tbl::-webkit-scrollbar-thumb{background:#3a3d44;border-radius:3px}.tbl::-webkit-scrollbar-track{background:transparent}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
 .tbl table{border-collapse:collapse;width:100%;min-width:640px}
 .tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
 .tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
-@media(max-width:640px){.tbl table{min-width:0}.tbl.c2 td,.tbl.c2 th{white-space:normal}
- .tbl.cards{border:0;overflow:visible}.tbl.cards thead{display:none}.tbl.cards tr{display:block;border:1px solid var(--line);margin-bottom:10px;padding:8px 0}
- .tbl.cards td{display:block;border-top:0;padding:6px 16px}.tbl.cards td:first-child{font-weight:700;color:#fff;font-size:16.5px}
- .tbl.cards td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}
- .tbl.cards td.nw{white-space:normal}}
 .more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
 .more h2{font-size:24px;font-weight:800;margin-bottom:20px}
 .rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -176,7 +172,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <p>보강에 든 비용은 보통 공사비보다 약 10⁠% 많았습니다.</p>
 </blockquote>
 <h2 id="s4">거리별 결과 한눈에 보기</h2>
-<div class="tbl cards"><table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>실험</th>
@@ -188,46 +184,46 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </thead>
 <tbody>
 <tr>
-<td data-l="실험" class="nw">1953</td>
-<td data-l="폭심에서 거리" class="nw">약 1.1km</td>
-<td data-l="받은 압력" class="nw">약 5psi</td>
-<td data-l="집" class="nw">2층 목조주택</td>
-<td data-l="결과">1층이 주저앉고 2층이 잔해 위로 내려앉음</td>
+<td class="nw">1953</td>
+<td class="nw">약 1.1km</td>
+<td class="nw">약 5psi</td>
+<td class="nw">2층 목조주택</td>
+<td>1층이 주저앉고 2층이 잔해 위로 내려앉음</td>
 </tr>
 <tr>
-<td data-l="실험" class="nw">1953</td>
-<td data-l="폭심에서 거리" class="nw">약 2.3km</td>
-<td data-l="받은 압력" class="nw">1.7psi</td>
-<td data-l="집" class="nw">2층 목조주택</td>
-<td data-l="결과">서 있었으나 1층 장선 여러 개 파손, 버팀목을 대면 비상 거처 가능</td>
+<td class="nw">1953</td>
+<td class="nw">약 2.3km</td>
+<td class="nw">1.7psi</td>
+<td class="nw">2층 목조주택</td>
+<td>서 있었으나 1층 장선 여러 개 파손, 버팀목을 대면 비상 거처 가능</td>
 </tr>
 <tr>
-<td data-l="실험" class="nw">1955</td>
-<td data-l="폭심에서 거리" class="nw">약 1.4km</td>
-<td data-l="받은 압력" class="nw">약 5psi</td>
-<td data-l="집" class="nw">2층 벽돌집</td>
-<td data-l="결과">지상부 완전 파손, 철근콘크리트 욕실 대피소는 멀쩡</td>
+<td class="nw">1955</td>
+<td class="nw">약 1.4km</td>
+<td class="nw">약 5psi</td>
+<td class="nw">2층 벽돌집</td>
+<td>지상부 완전 파손, 철근콘크리트 욕실 대피소는 멀쩡</td>
 </tr>
 <tr>
-<td data-l="실험" class="nw">1955</td>
-<td data-l="폭심에서 거리" class="nw">약 1.4km</td>
-<td data-l="받은 압력" class="nw">약 5psi</td>
-<td data-l="집">프리캐스트 콘크리트 집, 철근 보강 블록집</td>
-<td data-l="결과">구조 이상 없음, 문과 창만 갈면 다시 거주 가능</td>
+<td class="nw">1955</td>
+<td class="nw">약 1.4km</td>
+<td class="nw">약 5psi</td>
+<td>프리캐스트 콘크리트 집, 철근 보강 블록집</td>
+<td>구조 이상 없음, 문과 창만 갈면 다시 거주 가능</td>
 </tr>
 <tr>
-<td data-l="실험" class="nw">1955</td>
-<td data-l="폭심에서 거리" class="nw">약 1.7km</td>
-<td data-l="받은 압력" class="nw">약 4psi</td>
-<td data-l="집">보강한 2층 목조주택</td>
-<td data-l="결과">무너지지 않았으나 지붕이 꺾여 수리 가치 없음</td>
+<td class="nw">1955</td>
+<td class="nw">약 1.7km</td>
+<td class="nw">약 4psi</td>
+<td>보강한 2층 목조주택</td>
+<td>무너지지 않았으나 지붕이 꺾여 수리 가치 없음</td>
 </tr>
 <tr>
-<td data-l="실험" class="nw">1955</td>
-<td data-l="폭심에서 거리" class="nw">약 2.4km</td>
-<td data-l="받은 압력" class="nw">2.6psi</td>
-<td data-l="집">보강한 2층 목조주택</td>
-<td data-l="결과">버팀목과 수리로 비상 거처 가능</td>
+<td class="nw">1955</td>
+<td class="nw">약 2.4km</td>
+<td class="nw">2.6psi</td>
+<td>보강한 2층 목조주택</td>
+<td>버팀목과 수리로 비상 거처 가능</td>
 </tr>
 </tbody>
 </table></div>

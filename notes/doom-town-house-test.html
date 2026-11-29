@@ -65,7 +65,15 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
 .body ul,.body ol{margin:0 0 22px 22px}
 .body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
-.body strong{color:#fff}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px;text-wrap:pretty}
 .nw{white-space:nowrap}
 .fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
 .fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:pretty}
@@ -80,9 +88,12 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .rel a{display:block;border:1px solid var(--line);background:var(--card)}
 .rel a:hover{border-color:var(--accent)}
 .rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
 .rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
 @media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
- .body h2{font-size:24px;margin-top:52px}.body p{font-size:17.5px}.body li{font-size:17px}.rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:30px}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
 </style>
 <link rel="stylesheet" href="../assets/nav.css">
 </head>
@@ -102,35 +113,41 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
   <p class="vcap">영상: 원자폭탄 앞에 진짜 집을 지었다, 둠 타운</p>
   <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">실험은 어떻게 준비됐나</a></li><li><a href="#s2">1953년, 2와 3분의 1초</a></li><li><a href="#s3">1955년, 보강해서 다시 지은 열 채</a></li><li><a href="#s4">거리별 결과 한눈에 보기</a></li><li><a href="#s5">민방위청의 결론은 지하실</a></li><li><a href="#s6">실험이 남긴 한계</a></li><li><a href="#s7">용어 풀이</a></li><li><a href="#s8">지금도 서 있는 집</a></li></ol></div>
   <div class="body"><h2 id="s1">실험은 어떻게 준비됐나</h2>
-<p>1953년 3월 17일, 미국 연방 <span class="nw">민방위청(FCDA)은</span> 원자력위원회가 진행하던 핵실험 <span class="nw">'애니(Annie)'에</span> 주택 실험을 얹었습니다. 위력은 TNT 1만 6,000톤, 폭발 지점은 높이 약 91m 철탑 위였습니다. 기자들은 이 실험을 도어스텝 <span class="nw">작전(Operation Doorstep)이라고</span> 불렀습니다. 원자폭탄이 대도시의 문 앞에서 터지면 집이 어떻게 되는지 보여 준다는 뜻입니다.</p>
-<p>시험 주택은 민방위청과 <span class="nw">미국건축가협회(AIA)가</span> 표준 주택 설계안 가운데서 골랐습니다. 가운데 복도가 있는 콜로니얼 양식 2층 목조주택으로, 지하실과 벽돌 굴뚝을 갖췄습니다. 똑같은 집 두 채를 철탑에서 약 1.1km와 2.3km 떨어진 곳에 세웠습니다.</p>
+<p>1953년 3월 17일, 미국 연방 <span class="nw">민방위청(FCDA)은</span> 원자력위원회가 진행하던 핵실험 <span class="nw">'애니(Annie)'에</span> 주택 실험을 얹었습니다. 위력은 TNT 1만 6,000톤, 폭발 지점은 높이 약 91m 철탑 위였습니다. 기자들은 이 실험을 <strong>도어스텝 <span class="nw">작전(Operation Doorstep)</span></strong>이라고 불렀습니다. <mark>원자폭탄이 대도시의 문 앞에서 터지면 집이 어떻게 되는지</mark> 보여 준다는 뜻입니다.</p>
+<p>시험 주택은 민방위청과 <span class="nw">미국건축가협회(AIA)가</span> 표준 주택 설계안 가운데서 골랐습니다. 가운데 복도가 있는 <strong>콜로니얼 양식 2층 목조주택</strong>으로, 지하실과 벽돌 굴뚝을 갖췄습니다. 똑같은 집 두 채를 철탑에서 <u>약 1.1km와 2.3km</u> 떨어진 곳에 세웠습니다.</p>
 <p>구조가 무너지는 과정을 읽으려고 준비한 장치도 있습니다.</p>
 <ul>
-<li>집이 불타 버리면 구조 손상을 판독할 수 없어서 외벽을 흰색으로 칠했습니다.</li>
+<li>집이 불타 버리면 구조 손상을 판독할 수 없어서 <strong>외벽을 흰색으로</strong> 칠했습니다.</li>
 <li>폭심을 향한 창에는 알루미늄 마감 블라인드를 달았고, 가까운 집 지붕에는 불에 강한 석면 시멘트 슁글을 얹었습니다.</li>
 <li>전기, 배관, 난방은 넣지 않았고, 실내는 회반죽만 바르고 칠하지 않았습니다.</li>
-<li>거실과 식탁, 침실에는 매장용 마네킹 가족을 앉혔습니다.</li>
+<li>거실과 식탁, 침실에는 <strong>매장용 마네킹 가족</strong>을 앉혔습니다.</li>
 <li>지하실에는 약 40달러짜리 기댐형 대피소와, 한 변 약 1.8m 나무 상자로 짠 약 95달러짜리 모서리방형 대피소를 두었습니다.</li>
 </ul>
 <h2 id="s2">1953년, 2와 3분의 1초</h2>
-<p>1.1km 거리의 집에 섬광이 닿자 덧문 살 사이로 검은 연기가 뿜어져 나왔습니다. 나무 표면이 열에 그을린 연기였고, 불꽃은 일지 않았습니다. 탄 깊이는 평균 1.6mm 남짓이었습니다.</p>
+<div class="stats"><div><b>1.1km</b><span>가까운 집과 폭심 사이 거리</span></div><div><b>약 5psi</b><span>그 집이 받은 압력</span></div><div><b>2와 1/3초</b><span>1층이 주저앉기까지</span></div></div>
+
+<p>1.1km 거리의 집에 섬광이 닿자 덧문 살 사이로 검은 연기가 뿜어져 나왔습니다. 나무 표면이 열에 그을린 연기였고, <strong>불꽃은 일지 않았습니다.</strong> 탄 깊이는 평균 1.6mm 남짓이었습니다.</p>
 <figure class="fig"><img src="img/doom-town-house-test/fig1.jpg" alt="그림 1. 1953년 실험에서 충격파가 집에 닿는 순간을 재구성한 그림" loading="lazy" width="1200" height="675"><figcaption>그림 1. 1953년 실험에서 충격파가 집에 닿는 순간을 재구성한 그림</figcaption></figure>
-<p>이어서 충격파가 닿았습니다. 앞면이 부서지고 지붕이 뒤로 벗겨진 뒤 1층이 통째로 주저앉았습니다. 크게 망가진 2층은 그 잔해 위로 내려앉았습니다. 붕괴에 걸린 시간은 2와 3분의 1초입니다. 1층 거실과 식당의 마네킹 가족은 크게 부서졌습니다.</p>
-<p>1977년판 미국 핵무기 효과 교범은 이 집이 받은 압력을 약 5psi로 적었습니다. 벽면 1제곱미터에 약 3.5톤이 한순간에 실리는 힘입니다.</p>
-<p>지하실은 사정이 달랐습니다. 지하 벽은 앞쪽이 조금 밀려 들어갔지만, 기댐형과 모서리방형 대피소에는 손상이라 할 것이 없었습니다. 안에 둔 마네킹도 놓인 자리 그대로였습니다.</p>
+<p>이어서 충격파가 닿았습니다. 앞면이 부서지고 지붕이 뒤로 벗겨진 뒤 <mark>1층이 통째로 주저앉았습니다.</mark> 크게 망가진 2층은 그 잔해 위로 내려앉았습니다. 붕괴에 걸린 시간은 <strong>2와 3분의 1초</strong>입니다. 1층 거실과 식당의 마네킹 가족은 크게 부서졌습니다.</p>
+<blockquote class="call">
+<p>1977년판 미국 핵무기 효과 교범은 이 집이 받은 압력을 약 5psi로 적었습니다. 벽면 1제곱미터에 <mark class="nw">약 3.5톤</mark>이 한순간에 실리는 힘입니다.</p>
+</blockquote>
+<p>지하실은 사정이 달랐습니다. 지하 벽은 앞쪽이 조금 밀려 들어갔지만, <mark>기댐형과 모서리방형 대피소에는 손상이라 할 것이 없었습니다.</mark> 안에 둔 마네킹도 <strong>놓인 자리 그대로</strong>였습니다.</p>
 <figure class="fig"><img src="img/doom-town-house-test/fig2.jpg" alt="그림 2. 무너진 지상층과 버틴 지하 대피소를 재구성한 그림" loading="lazy" width="1200" height="675"><figcaption>그림 2. 무너진 지상층과 버틴 지하 대피소를 재구성한 그림</figcaption></figure>
-<p>2.3km 거리의 집은 1.7psi를 받고 서 있었습니다. 겉으로는 창만 깨진 듯 보였지만 1층 바닥 장선이 여러 개 부러졌고, 대부분 장선 아랫면의 옹이에서 금이 시작됐습니다. 민방위청은 창과 문을 막고 지하실에 버팀목을 대면 비상시에 살 수 있다고 판정했습니다.</p>
+<p>2.3km 거리의 집은 <strong>1.7psi를 받고 서 있었습니다.</strong> 겉으로는 창만 깨진 듯 보였지만 1층 바닥 장선이 여러 개 부러졌고, 대부분 <u class="nw">장선 아랫면의 옹이</u>에서 금이 시작됐습니다. 민방위청은 창과 문을 막고 지하실에 버팀목을 대면 비상시에 살 수 있다고 판정했습니다.</p>
 <h2 id="s3">1955년, 보강해서 다시 지은 열 채</h2>
-<p>2년 뒤인 1955년 5월 5일, 큐 <span class="nw">작전(Operation Cue)이</span> 열렸습니다. 위력은 2만 9,000톤, 철탑 높이는 약 152m였습니다. 이번에는 다섯 가지 집을 두 채씩, 모두 열 채 세웠습니다. 한 채는 무너질 만한 거리에, 다른 한 채는 부서져도 서 있을 만한 거리에 두었습니다.</p>
-<p>2층 목조주택은 1953년에 무너진 곳을 고쳐 다시 설계했습니다. 보강 목록은 다음과 같습니다.</p>
+<p>2년 뒤인 1955년 5월 5일, <strong>큐 <span class="nw">작전(Operation Cue)</span></strong>이 열렸습니다. 위력은 2만 9,000톤, 철탑 높이는 약 152m였습니다. 이번에는 <mark>다섯 가지 집을 두 채씩, 모두 열 채</mark> 세웠습니다. 한 채는 무너질 만한 거리에, 다른 한 채는 부서져도 서 있을 만한 거리에 두었습니다.</p>
+<p>2층 목조주택은 <strong>1953년에 무너진 곳을 고쳐</strong> 다시 설계했습니다. 보강 목록은 다음과 같습니다.</p>
 <ul>
-<li>외벽과 기초를 잇는 연결부 보강</li>
-<li>지하실 강관 기둥 자리에 철근콘크리트 전단벽 설치</li>
+<li><strong>외벽과 기초</strong>를 잇는 연결부 보강</li>
+<li>지하실 강관 기둥 자리에 <strong>철근콘크리트 전단벽</strong> 설치</li>
 <li>1층 장선 단면 확대</li>
 <li>회반죽 대신 합판 마감</li>
 <li>서까래를 2×8인치로 키우고 못을 더 박음</li>
 </ul>
+<blockquote class="call">
 <p>보강에 든 비용은 보통 공사비보다 약 10% 많았습니다.</p>
+</blockquote>
 <h2 id="s4">거리별 결과 한눈에 보기</h2>
 <div class="tbl"><table>
 <thead>
@@ -187,14 +204,17 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </tr>
 </tbody>
 </table></div>
-<p>표에서 보듯 같은 5psi에서도 결과는 구조 방식에 따라 갈렸습니다. 다만 민방위청은 이 결과로 벽돌과 블록 중 어느 재료가 낫다고 말할 수 없다고 적었습니다. 철근을 넣은 낮은 벽에 무거운 콘크리트 지붕을 얹은 집과, 철근 없는 높은 벽에 가벼운 나무 지붕을 얹은 집은 같은 조건의 비교가 아니기 때문입니다.</p>
+<p>표에서 보듯 <mark>같은 5psi에서도 결과는 구조 방식에 따라 갈렸습니다.</mark> 다만 민방위청은 이 결과로 <strong>벽돌과 블록 중 어느 재료가 낫다고 말할 수 없다</strong>고 적었습니다. 철근을 넣은 낮은 벽에 무거운 콘크리트 지붕을 얹은 집과, 철근 없는 높은 벽에 가벼운 나무 지붕을 얹은 집은 같은 조건의 비교가 아니기 때문입니다.</p>
 <h2 id="s5">민방위청의 결론은 지하실</h2>
-<p>두 실험에서 민방위청이 끌어낸 결론은 지하 대피소였습니다. 무너진 집 밑에서도 지하 대피소는 버텼고, 땅속에 있으면 바깥 낙진 방사선을 최대 90%까지 줄일 수 있다고 봤습니다. 1953년 실험 뒤 지하실과 대피소 안에서 잰 방사선량은 바깥의 평균 10분의 1 수준이었습니다.</p>
-<p>출구 문제도 함께 적었습니다. 1.1km 집의 지하실 출구는 잔해에 막혀, 조사원들은 1층 바닥틀과 지하 벽 사이 틈으로 드나들었습니다. 그래서 1953년 보고서는 지하실과 바깥 양쪽으로 출구가 난 대피소를 가장 좋은 형태로 권했습니다. 지하실이 없는 집에는 1955년 단층집처럼 욕실을 철근콘크리트로 감싸 대피소로 쓰는 방법이 제시됐습니다.</p>
+<blockquote class="call">
+<p>두 실험에서 민방위청이 끌어낸 결론은 지하 대피소였습니다.</p>
+</blockquote>
+<p>무너진 집 밑에서도 지하 대피소는 버텼고, 땅속에 있으면 바깥 낙진 방사선을 <mark class="nw">최대 90%까지</mark> 줄일 수 있다고 봤습니다. 1953년 실험 뒤 지하실과 대피소 안에서 잰 방사선량은 바깥의 <strong>평균 10분의 1</strong> 수준이었습니다.</p>
+<p>출구 문제도 함께 적었습니다. 1.1km 집의 <u>지하실 출구는 잔해에 막혀</u>, 조사원들은 1층 바닥틀과 지하 벽 사이 틈으로 드나들었습니다. 그래서 1953년 보고서는 <mark>지하실과 바깥 양쪽으로 출구가 난 대피소</mark>를 가장 좋은 형태로 권했습니다. 지하실이 없는 집에는 1955년 단층집처럼 <strong>욕실을 철근콘크리트로 감싸</strong> 대피소로 쓰는 방법이 제시됐습니다.</p>
 <h2 id="s6">실험이 남긴 한계</h2>
 <ul>
-<li>대피소 안의 압력과 마네킹의 움직임을 잴 장비는 예산이 없어 달지 못했습니다.</li>
-<li>실험에 쓴 폭탄은 1만 6,000톤과 2만 9,000톤이었습니다. 1954년 미국이 비키니 환초에서 터뜨린 수소폭탄 캐슬 브라보는 1,500만 톤이었습니다.</li>
+<li>대피소 안의 압력과 마네킹의 움직임을 잴 장비는 <strong>예산이 없어</strong> 달지 못했습니다.</li>
+<li>실험에 쓴 폭탄은 1만 6,000톤과 2만 9,000톤이었습니다. 1954년 미국이 비키니 환초에서 터뜨린 수소폭탄 캐슬 브라보는 <mark class="nw">1,500만 톤</mark>이었습니다.</li>
 <li>1955년 보고서는 메가톤급 폭탄이라면 같은 5psi라도 충격파가 훨씬 오래 밀어붙여 피해가 크게 늘 수 있다고 적었습니다.</li>
 </ul>
 <h2 id="s7">용어 풀이</h2>
@@ -206,8 +226,11 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <li><strong>프리캐스트 콘크리트:</strong> 공장에서 미리 만든 콘크리트 부재를 현장에서 조립하는 방식입니다.</li>
 </ul>
 <h2 id="s8">지금도 서 있는 집</h2>
-<p>1953년의 두 집은 실험 뒤 철거됐습니다. 1955년의 집 가운데 일부는 지금도 네바다 국가안보 시험장에 남아 견학 코스가 됐습니다. 창은 모두 빠지고 페인트는 벗겨졌지만 2층 목조주택과 벽돌집은 뼈대를 지키고 있습니다.</p>
-<p>1955년 집에 들어간 보강은 외벽과 기초의 연결, 지하실 전단벽, 넉넉한 못질처럼 집 짓기의 기본기였습니다. 핵폭탄 앞에서 집의 운명을 가른 것도 결국 거리와 압력, 그리고 그 기본기였습니다.</p></div>
+<p>1953년의 두 집은 실험 뒤 철거됐습니다. 1955년의 집 가운데 일부는 <strong>지금도 네바다 국가안보 시험장에 남아</strong> 견학 코스가 됐습니다. 창은 모두 빠지고 페인트는 벗겨졌지만 2층 목조주택과 벽돌집은 뼈대를 지키고 있습니다.</p>
+<p>1955년 집에 들어간 보강은 외벽과 기초의 연결, 지하실 전단벽, 넉넉한 못질처럼 집 짓기의 기본기였습니다.</p>
+<blockquote class="call">
+<p>핵폭탄 앞에서 집의 운명을 가른 것도 결국 거리와 압력, 그리고 그 기본기였습니다.</p>
+</blockquote></div>
 </article>
 <section class="more"><h2>함께 보면 좋은 영상</h2><div class="rel"><a href="https://www.youtube.com/watch?v=sKPSOjZRnVw" target="_blank" rel="noopener"><img src="../img/yt/sKPSOjZRnVw.jpg" alt="" loading="lazy"><span>워싱턴 기념탑 중간에 줄이 있는 이유</span></a><a href="https://www.youtube.com/watch?v=qLBLpNtj26k" target="_blank" rel="noopener"><img src="../img/yt/qLBLpNtj26k.jpg" alt="" loading="lazy"><span>고베 지진을 버틴 고무, 20년 뒤 154동의 숫자가 고쳐져 있었다</span></a></div></section>
 <script>

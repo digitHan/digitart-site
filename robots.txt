@@ -20,4 +20,7 @@ User-agent: ClaudeBot
 User-agent: Google-Extended
 Allow: /
 
+# 다음 웹마스터도구 소유 확인 (지우면 확인이 풀림)
+#DaumWebMasterTool:b8692a47d51e4a314274863aa96780ecc03177e9f3318f43b88bacc6e8522e97:XWSu46agU1ZL7AzpmFyrow==
+
 Sitemap: https://digitart.kr/sitemap.xml

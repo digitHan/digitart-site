@@ -77,6 +77,13 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
 .body .stats span{display:block;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px;text-wrap:pretty}
 .nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
 .body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
 .body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
 .body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
@@ -102,7 +109,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
 .rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
 @media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
- .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:30px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:30px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
 </style>
 <link rel="stylesheet" href="../assets/nav.css">
 </head>
@@ -264,6 +271,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <li>학교 전산실과 가상 컴퓨터 서비스. 노트북 한 대에 졸업설계 렌더를 다 맡기기 전에 학과 사무실에 먼저 물어봅니다.</li>
 </ol>
 <p>이 글의 점수, 요구사항, 안내문 내용은 2026년 10월 27일에 각 공식 페이지에서 확인한 값입니다. 프로그램 지원 범위는 자주 바뀌니, 결제 직전에 공식 요구사항 페이지를 한 번 더 열어 보시기 바랍니다.</p></div>
+  <aside class="goal"><a class="gimg" href="../ebooks/ai-modeling-claude-code.html"><img src="../ebooks/img/ai-modeling-claude-code/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[클로드 코드] AI 건축 모델링 종합편</b><p>낙수장부터 시드니 오페라 하우스까지 명작 7채를 도면 근거로 클로드 코드와 라이노 8에서 모델링하고, 같은 구도로 AI 렌더와 리터치까지 이어 가는 123쪽 교재입니다.</p><a class="gbtn" href="../ebooks/ai-modeling-claude-code.html">전자책 보기</a></div></aside>
 </article>
 <section class="more"><h2>함께 보면 좋은 영상</h2><div class="rel"><a href="https://www.youtube.com/watch?v=2-bvBXuW7pA" target="_blank" rel="noopener"><img src="../img/yt/2-bvBXuW7pA.jpg" alt="" loading="lazy"><span>같은 RTX 5070인데 노트북이 느린 이유</span></a><a href="https://www.youtube.com/watch?v=ZQwA0ytxhCI" target="_blank" rel="noopener"><img src="../img/yt/ZQwA0ytxhCI.jpg" alt="" loading="lazy"><span>건축학과에서 맥북 사면 생기는 일</span></a></div></section>
 <section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="doom-town-house-test.html"><img src="img/doom-town-house-test/thumb.jpg" alt="" loading="lazy"><em>건축 이야기</em><span>원자폭탄 앞에 지은 집은 어떻게 무너졌나, 둠 타운 실험 정리</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>

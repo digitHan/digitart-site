@@ -77,6 +77,13 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
 .body .stats span{display:block;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px;text-wrap:pretty}
 .nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
 .body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
 .body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
 .body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
@@ -102,7 +109,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 .notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
 .rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
 @media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
- .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:30px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:30px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
 </style>
 <link rel="stylesheet" href="../assets/nav.css">
 </head>
@@ -239,6 +246,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 <blockquote class="call">
 <p>핵폭탄 앞에서 집의 운명을 가른 것도 결국 거리와 압력, 그리고 그 기본기였습니다.</p>
 </blockquote></div>
+  <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
 </article>
 <section class="more"><h2>함께 보면 좋은 영상</h2><div class="rel"><a href="https://www.youtube.com/watch?v=sKPSOjZRnVw" target="_blank" rel="noopener"><img src="../img/yt/sKPSOjZRnVw.jpg" alt="" loading="lazy"><span>워싱턴 기념탑 중간에 줄이 있는 이유</span></a><a href="https://www.youtube.com/watch?v=qLBLpNtj26k" target="_blank" rel="noopener"><img src="../img/yt/qLBLpNtj26k.jpg" alt="" loading="lazy"><span>고베 지진을 버틴 고무, 20년 뒤 154동의 숫자가 고쳐져 있었다</span></a></div></section>
 <section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="rhino-computer-guide.html"><img src="../img/yt/GfSgrMVn8Fc.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 쓰는 건축학과 컴퓨터, 돈은 어디에 써야 하나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>

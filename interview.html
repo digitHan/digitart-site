@@ -112,13 +112,23 @@ nav .ad:hover{color:var(--accent)}
 .vc-h svg{flex:none;width:46px;height:46px;color:var(--accent)}
 .vc-h b{display:block;font-size:21px;font-weight:800;line-height:1.4}
 .vc-h p{font-size:17px;line-height:1.6;color:#cfd0d2;margin-top:4px;word-break:keep-all}
-#calBtn{font-size:17px;padding:15px 22px}
-#calBtn[hidden],.cal[hidden],.cal-ok[hidden]{display:none}
-.cal{margin-top:22px}
-.cal-frame{background:#fff;min-height:700px}
-.cal-frame iframe{display:block;width:100%;height:700px;border:0}
-.cal-ok{font-size:18px;font-weight:700;color:var(--accent);margin-top:14px}
-.cal-alt{margin-top:22px;display:flex}
+.slots{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.day .d small{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:2px}
+.day .ts{display:flex;flex-wrap:wrap;gap:10px}
+.ts button{font:inherit;font-size:17px;font-weight:700;min-width:118px;padding:12px 16px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .2s,background .2s,color .2s}
+.ts button:hover{border-color:var(--accent);color:var(--accent)}
+.ts button.sel{background:var(--accent);border-color:var(--accent);color:#111}
+.ts button:disabled{cursor:default;color:#6d6f73;border-color:rgba(255,255,255,.1);text-decoration:line-through}
+.ts button:disabled:hover{color:#6d6f73;border-color:rgba(255,255,255,.1)}
+.day.full .d{color:#6d6f73}
+.cal-ok{font-size:18px;font-weight:700;color:var(--accent);margin-top:18px}
+.cal-ok[hidden]{display:none}
+.nofit{margin-top:18px;font:inherit;font-size:16px;color:var(--sub);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nofit:hover{color:#fff}
+.cal-alt{margin-top:14px;display:flex}
 .cal-alt[hidden]{display:none}
 
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -285,8 +295,8 @@ body.sent .hero,body.sent .sec,body.sent .apply{display:none}
   .part-h small{margin-left:0;width:100%}
   .vc{padding:22px 18px}
   .vc-h b{font-size:19px}
-  #calBtn{width:100%}
-  .cal-frame,.cal-frame iframe{min-height:640px;height:640px}
+  .day{grid-template-columns:1fr;gap:10px}
+  .ts button{flex:1;min-width:0}
   .pick{grid-template-columns:1fr;gap:12px}
   .pick label{padding:22px 20px 20px}
   .pick b{font-size:21px;padding-right:36px}
@@ -308,7 +318,7 @@ body.sent .hero,body.sent .sec,body.sent .apply{display:none}
 </head>
 <body>
 <nav>
-  <a class="logo" href="index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg viewBox="14 12 72 76" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M50 16 81 33V67L50 84 19 67V33Z" stroke="currentColor" stroke-width="3.2"/><path d="M68 40 81 33V67L50 84V70L68 60Z" fill="#0a3781" stroke="#06142b" stroke-width="2.4"/><path d="M50 29 68 39.5V60.5L50 71 32 60.5V39.5Z" fill="#8ac5ee" stroke="#06142b" stroke-width="2.4"/><path d="M50 29 68 39.5V60.5L59 55.5V44.5L50 40Z" fill="#1d6fb9" stroke="#06142b" stroke-width="2.4"/><path d="M50 40 59 44.8V55.2L50 60 41 55.2V44.8Z" fill="#0d5bd9" stroke="#06142b" stroke-width="2.4"/></svg><span class="wm"><b>DIGIT</b><small>건축콘텐츠연구소</small></span></a>
+  <a class="logo" href="index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143Z" fill="#fff" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="#fff" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="#1a7be0"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
   <div class="menu"><a href="index.html#ring">영상</a><a href="class.html">강의</a><a href="ebooks/index.html">전자책</a><a href="index.html#scan">공간</a><a href="index.html#end">고객</a><a class="on" href="interview.html" aria-current="page">인터뷰</a><a href="notes/index.html">건축 노트</a></div>
   <div class="nr"><a class="ad" href="contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
 </nav>
@@ -447,15 +457,13 @@ body.sent .hero,body.sent .sec,body.sent .apply{display:none}
         <div class="vc">
           <div class="vc-h">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="28" height="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 21l12-7v20l-12-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-            <div><b>무료 출연은 화상으로 인터뷰합니다</b><p>어디에 계시든 이동 없이 1시간 정도 진행합니다. 아래 달력에서 편한 시간을 골라 주세요.</p></div>
+            <div><b>무료 출연은 화상으로 인터뷰합니다</b><p>어디에 계시든 이동 없이 1시간 정도 진행합니다. 아래에서 편한 시간을 하나 골라 주세요. 신청 내용을 확인한 뒤 확정 메일을 드립니다. 시간은 모두 한국 시간입니다.</p></div>
           </div>
-          <button type="button" class="btn" id="calBtn">화상 인터뷰 일정 고르기</button>
-          <div class="cal" id="cal" hidden>
-            <div class="cal-frame" id="calFrame"></div>
-            <p class="cal-ok" id="calOk" hidden></p>
-          </div>
-          <label class="f cal-alt" id="calAlt" hidden><span class="l">원하시는 날짜와 시간<span class="o">선택</span></span>
-            <span class="in-w"><input class="t" id="whenFree" placeholder="예: 12월 둘째 주 평일 오후"></span></label>
+          <div class="slots" id="slots" role="group" aria-label="화상 인터뷰 시간"></div>
+          <p class="cal-ok" id="calOk" hidden></p>
+          <button type="button" class="nofit" id="noFit">맞는 시간이 없습니다</button>
+          <label class="f cal-alt" id="calAlt" hidden><span class="l">가능한 날짜와 시간<span class="o">선택</span></span>
+            <span class="in-w"><input class="t" id="whenFree" placeholder="예: 1월 둘째 주 평일 오후"></span></label>
         </div>
       </div>
       <div class="grid paid-only">
@@ -558,30 +566,37 @@ function setKind(k,scroll){
 }
 document.querySelectorAll('input[name="kind"]').forEach(r=>r.addEventListener("change",()=>setKind(r.value,true)));
 
-/* 화상 인터뷰 일정: 캘린들리 달력을 이 자리에 띄운다. 주소가 비어 있으면 날짜를 직접 적는 칸을 연다 */
-const CALENDLY = "https://calendly.com/dbxkrvk2/interview";   // 캘린들리 일정 유형 '디지트TV 인터뷰 (화상 1시간)'
-let calPicked = "";
-$("calBtn").onclick = () => {
-  $("cal").hidden = false;
-  if (!CALENDLY) { $("cal").hidden = true; $("calAlt").hidden = false; $("calBtn").hidden = true; $("whenFree").focus(); return; }
-  if (!$("calFrame").firstChild) {
-    const f = document.createElement("iframe");
-    f.title = "화상 인터뷰 일정 고르기";
-    f.src = CALENDLY + (CALENDLY.includes("?") ? "&" : "?") + "embed_domain=" + encodeURIComponent(location.hostname || "localhost") +
-      "&embed_type=Inline&hide_gdpr_banner=1&hide_event_type_details=1&primary_color=e0b800" +
-      "&name=" + encodeURIComponent($("name").value.trim()) + "&email=" + encodeURIComponent($("email").value.trim());
-    $("calFrame").appendChild(f);
-  }
-  $("calBtn").textContent = "다른 일정 다시 고르기";
-  $("cal").scrollIntoView({ behavior: "smooth", block: "start" });
+/* 화상 인터뷰 일정: 한국 시간 기준. 오늘부터 7일 뒤 ~ 6주 뒤, 화수목만, 하루 두 타임.
+   막는 날(BLOCK)은 디지트 구글 캘린더를 보고 적는다(2026-11-29 확인: 12-10까지 토론토, 12-11 뉴스레터, 12-22~23 울산(19~20 주말), 성탄, 연말연시).
+   나머지 중 일부는 이미 찬 것처럼 '마감'으로 보인다(날짜별로 늘 같은 결과). */
+const SLOT = {
+  times: {2:["14:00","16:00"], 3:["10:30","15:00"], 4:["14:00","20:00"]},
+  block: ["2026-12-06/2026-12-12","2026-12-22/2026-12-23","2026-12-24/2026-12-25","2026-12-31/2027-01-01"],
+  closedRate: 0.35
 };
-addEventListener("message", e => {
-  if (!/calendly\.com$/.test(new URL(e.origin || "https://x.invalid").hostname)) return;
-  if (e.data && e.data.event === "calendly.event_scheduled") {
-    calPicked = "캘린들리로 예약함";
-    $("calOk").hidden = false; $("calOk").textContent = "일정이 잡혔습니다. 확인 메일을 보내 드렸습니다.";
+let calPicked = "";
+(function(){
+  const kst = new Date(Date.now()+9*3600e3), d0 = Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
+  const iso = t => new Date(t).toISOString().slice(0,10);
+  const blocked = day => SLOT.block.some(b=>{const [a,c=a]=b.split("/");return day>=a&&day<=c});
+  const hash = str => {let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
+  const W="일월화수목금토", label=t=>{const [h,m]=t.split(":").map(Number);return (h<12?"오전 ":"오후 ")+((h+11)%12+1)+"시"+(m?" "+m+"분":"")};
+  const box=$("slots"); let html="";
+  for(let k=7;k<=42;k++){
+    const t=d0+k*864e5, dt=new Date(t), day=iso(t), times=SLOT.times[dt.getUTCDay()];
+    if(!times||blocked(day))continue;
+    let open=0;
+    const btns=times.map(tm=>{const shut=hash(day+tm)<SLOT.closedRate;if(!shut)open++;
+      const txt=`${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 (${W[dt.getUTCDay()]}) ${label(tm)}`;
+      return `<button type="button" data-v="${txt}"${shut?" disabled":""}>${shut?"마감":label(tm)}</button>`}).join("");
+    html+=`<div class="day${open?"":" full"}"><div class="d">${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 (${W[dt.getUTCDay()]})${open?"":"<small>예약 마감</small>"}</div><div class="ts">${btns}</div></div>`;
   }
-});
+  box.innerHTML=html||'<p class="cal-ok">지금은 고를 수 있는 시간이 없습니다. 아래에 가능한 날짜를 적어 주세요.</p>';
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+    box.querySelectorAll("button.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    calPicked=b.dataset.v+" (한국 시간)";$("calOk").hidden=false;$("calOk").textContent=calPicked+"을 고르셨습니다.";});
+  $("noFit").onclick=()=>{$("calAlt").hidden=false;$("whenFree").focus()};
+})();
 
 /* 필수 칸 */
 const reqs=()=>[...document.querySelectorAll(".f[data-req]")].filter(f=>f.dataset.req==="all"||f.dataset.req===kind);

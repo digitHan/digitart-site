@@ -2,6 +2,7 @@
 nav{gap:24px;padding-top:18px;padding-bottom:18px}
 nav .logo{display:flex;align-items:center;gap:12px;letter-spacing:0;font-size:inherit}
 nav .logo svg{width:34px;height:36px;flex:none;display:block}
+nav .logo svg.lg{width:155px;height:44px}
 nav .logo .wm{display:flex;flex-direction:column;line-height:1}
 nav .logo .wm b{font-size:21px;font-weight:800;letter-spacing:.28em}
 nav .logo .wm small{font-size:12px;font-weight:600;letter-spacing:.06em;opacity:.62;margin-top:6px}
@@ -36,5 +37,5 @@ body.mopen .mnav li{transform:none;opacity:1}
 .mnav .msns{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px;color:#9a9c9f}
 @media (max-width:1100px){nav .logo .wm small{display:none}nav .menu a{padding:12px 11px}nav .menu a::after{left:11px;right:11px}}
 @media (max-width:960px){nav .menu{display:none}nav .mb{display:block}}
-@media (max-width:760px){nav{padding-top:12px;padding-bottom:12px}nav .logo svg{width:30px;height:32px}nav .logo .wm b{font-size:18px}nav .ad,nav .ad.on{font-size:15px;padding:11px 15px}nav .mb{width:42px;height:42px}nav .mb i{left:11px;right:11px}nav .mb i:nth-child(1){top:15px}nav .mb i:nth-child(2){top:23px}body.mopen nav .mb i:nth-child(1),body.mopen nav .mb i:nth-child(2){top:19px}.mnav{padding-top:84px}}
+@media (max-width:760px){nav{padding-top:12px;padding-bottom:12px}nav .logo svg{width:30px;height:32px}nav .logo svg.lg{width:127px;height:36px}nav .logo .wm b{font-size:18px}nav .ad,nav .ad.on{font-size:15px;padding:11px 15px}nav .mb{width:42px;height:42px}nav .mb i{left:11px;right:11px}nav .mb i:nth-child(1){top:15px}nav .mb i:nth-child(2){top:23px}body.mopen nav .mb i:nth-child(1),body.mopen nav .mb i:nth-child(2){top:19px}.mnav{padding-top:84px}}
 @media (prefers-reduced-motion:reduce){.mnav,.mnav li,nav .menu a::after{transition:none}}

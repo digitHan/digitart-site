@@ -6,7 +6,16 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>무량판 구조란 무엇이고, 우리 아파트가 무량판인지 어떻게 확인하나</title>
+    <link>https://digitart.kr/notes/flat-slab-apartment-check.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/flat-slab-apartment-check.html</guid>
+    <description>보 없이 기둥이 판을 바로 받치는 무량판 구조의 장단점과 2023년 국토교통부 전수조사 결과, 입주민이 발표 명단과 관리사무소 구조도면, 건축물대장으로 무엇을 확인할 수 있는지 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/flat-slab-apartment-check/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>주차구획 크기 기준은 몇 m인가, 일반형 2.5×5.0부터 차로 너비까지</title>
     <link>https://digitart.kr/notes/parking-stall-dimensions.html</link>

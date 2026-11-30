@@ -145,8 +145,10 @@ body.paper .toggle{color:var(--ink)}
 /* 공간: 루시드스페이스, 룸큐레이터 */
 #scan{padding:160px 0 140px}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:64px}
-.sv{display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .25s}
+.sv{--mx:50%;--my:30%;position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .25s,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.sv::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(255,212,0,.08),transparent 62%);opacity:0;transition:opacity .35s}
 .sv:hover{border-color:rgba(255,212,0,.6)}
+@media (hover:hover){.sv:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(0,0,0,.5)}.sv:hover::before{opacity:1}.sv:hover .k .lg{transform:rotate(-8deg) scale(1.1)}}
 .vis{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .vis .tag{position:absolute;top:18px;font-size:16px;font-weight:700;padding:8px 12px;background:rgba(11,12,14,.72);z-index:2}
 .vis .tag.l{left:18px}.vis .tag.r{right:18px}
@@ -164,16 +166,23 @@ body.paper .toggle{color:var(--ink)}
 .cmp .ai{clip-path:inset(0 0 0 var(--x,50%))}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--accent);transform:translateX(-1px)}
 .cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:54px;height:54px;margin:-27px 0 0 -27px;background:var(--accent);color:#111;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-.sv .tx{display:flex;flex-direction:column;gap:14px;padding:32px 34px 34px;flex:1}
+.sv .tx{position:relative;display:flex;flex-direction:column;gap:14px;padding:32px 34px 34px;flex:1}
 .sv .k{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em}
-.sv .k .lg{height:40px;width:auto;flex:none}
+.sv .k .lg{height:1.15em;width:auto;flex:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 /* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게 */
 .chap h1,.chap h2,.h2,.sv b,.cc b{text-wrap:balance}
 .chap p,.lead,.sv p,.cc span,.tx p{text-wrap:pretty}
 .sv b{font-size:38px;line-height:1.22;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
 .sv p{font-size:19px;line-height:1.6;color:#cfd0d2;word-break:keep-all;margin:0}
 .sv .feat{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
-.sv .feat li{border-top:2px solid var(--accent);padding-top:12px}
+.sv .feat li{--mx:50%;--my:0%;position:relative;overflow:hidden;padding:18px 18px 20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s}
+.sv .feat li::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--accent);transform:scaleX(.22);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sv .feat li::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,212,0,.13),transparent 65%);opacity:0;transition:opacity .3s}
+.sv .feat .ic{display:block;width:30px;height:30px;margin-bottom:12px;color:#fff;opacity:.85;transition:color .3s,opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.sv .feat .ic *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.sv .feat li:hover{transform:translateY(-4px);background:rgba(255,212,0,.05);border-color:rgba(255,212,0,.4)}.sv .feat li:hover::before{transform:scaleX(1)}.sv .feat li:hover::after{opacity:1}.sv .feat li:hover .ic{color:var(--accent);opacity:1;transform:translateY(-2px) scale(1.08)}.sv .feat li:hover .ic *{stroke-dasharray:1;animation:icDraw .9s ease both}}
+@keyframes icDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.sv,.sv .feat li,.sv .k .lg,.sv .feat .ic{transition:none}.sv .feat li:hover .ic *{animation:none}}
 .sv .feat b{display:block;font-size:18px;line-height:1.4;font-weight:800;color:#fff;margin-bottom:5px}
 .sv .feat span{display:block;font-size:16px;line-height:1.55;color:#cfd0d2;word-break:keep-all;text-wrap:balance}
 .sv .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -325,7 +334,7 @@ function exitK(){return tExit<0||simT<tExit?-1:clamp((simT-tExit)/EXIT);}
 function step(){const t=simT;
  const tg=R>=1?1:Math.min(.94,Math.max(R*.94,.62*(1-Math.exp(-t/.8))+.2*(1-Math.exp(-t/6))));
  if(tg>P)P=Math.min(tg,P+DT*RATE);
- if(P>=1&&tFull<0){tFull=t;tExit=t+.35;}
+ if(P>=1&&tFull<0){tFull=t;tExit=Math.max(t+.35,1.5);}
  const spd=mobile?16:22;
  for(let i=0;i<N;i++){const a=flow(fx[i],fy[i],t);fx[i]+=Math.cos(a)*spd*DT;fy[i]+=Math.sin(a)*spd*DT*.8-3*DT;
   if(fx[i]<-W*.08)fx[i]+=W*1.16;else if(fx[i]>W*1.08)fx[i]-=W*1.16;if(fy[i]<-H*.08)fy[i]+=H*1.16;else if(fy[i]>H*1.08)fy[i]-=H*1.16;}
@@ -350,7 +359,7 @@ function render(){const t=simT,k0=exitK();
  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(vig,0,0);
  if(k0>=0){ctx.globalCompositeOperation='destination-out';ctx.imageSmoothingEnabled=true;ctx.drawImage(mask,0,0,cv.width,cv.height);ctx.globalCompositeOperation='source-over';}
  ctx.setTransform(DPR,0,0,DPR,0,0);
- const crisp=tFull<0?0:sstep(tFull-.05,tFull+.18,t)*(1-sstep(tExit,tExit+.22,t));
+ const crisp=sstep(.2,.8,t)*(tExit<0?1:1-sstep(tExit,tExit+.22,t)); /* 처음부터 선명한 로고, 입자는 그 위로 모인다 (11-30) */
  if(crisp>0&&logoImg){ctx.globalAlpha=crisp;ctx.drawImage(logoImg,LR.x,LR.y,LR.w,LR.h);ctx.globalAlpha=1;}
  ctx.globalCompositeOperation='lighter';
  const settle=sstep(.9,1,P),amb=1-.55*sstep(.75,1,P),intro=sstep(0,.5,t);
@@ -372,7 +381,7 @@ function loop(now){if(ended)return;try{
 function still(){layout();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(vig,0,0);ctx.setTransform(DPR,0,0,DPR,0,0);if(logoImg)ctx.drawImage(logoImg,LR.x,LR.y,LR.w,LR.h);box.classList.add('cv');
  (function w(){if(R>=1)return finish();setTimeout(w,100);})();}
 const im=new Image();im.onload=()=>{logoImg=im;try{if(RM)return still();layout();init();pos();requestAnimationFrame(loop);}catch(e){finish();}};im.onerror=()=>finish();
-im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 64 1056 300">'+LOGO+'</svg>');
+im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2112" height="600" viewBox="40 64 1056 300">'+LOGO+'</svg>');
 let rz=0;addEventListener('resize',()=>{if(ended||RM)return;clearTimeout(rz);rz=setTimeout(()=>{if(ended)return;if(tExit>=0)return finish();layout();init();pos();},150);});
 })();
 </script>
@@ -463,10 +472,10 @@ let rz=0;addEventListener('resize',()=>{if(ended||RM)return;clearTimeout(rz);rz=
           <b>가지 않아도<br>걸어 보는 공간</b>
           <p>지어진 공간을 VR로 스캔해 웹 뷰어로 만듭니다.<br>링크 하나만 보내면 누구나 휴대폰으로 안을 걸어 다닙니다.</p>
           <ul class="feat">
-            <li><b>치수 측정</b><span>현장 방문 없이 벽 길이, 층고, 개구부 크기를 참고 치수로 확인합니다.</span></li>
-            <li><b>현황 기록</b><span>철거와 리모델링 전 공간을 3D로 기록해 보관합니다.</span></li>
-            <li><b>전후 비교</b><span>시공 전후를 같은 시점에서 비교하는 뷰어를 제작합니다.</span></li>
-            <li><b>공유와 문의</b><span>링크 하나로 공유하고, 투어 화면에서 바로 문의를 받습니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 22 22 4l6 6-18 18z"/><path pathLength="1" d="M9 17l2 2M12 14l3 3M15 11l2 2M18 8l3 3"/></svg><b>치수 측정</b><span>현장 방문 없이 벽 길이, 층고, 개구부 크기를 참고 치수로 확인합니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M16 4 27 10v12L16 28 5 22V10z"/><path pathLength="1" d="M5 10l11 6 11-6M16 16v12"/></svg><b>현황 기록</b><span>철거와 리모델링 전 공간을 3D로 기록해 보관합니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect pathLength="1" x="4" y="7" width="24" height="18"/><path pathLength="1" d="M16 4v24M10 13l-3 3 3 3M22 13l3 3-3 3"/></svg><b>전후 비교</b><span>시공 전후를 같은 시점에서 비교하는 뷰어를 제작합니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M13 19l6-6"/><path pathLength="1" d="M15 9l2-2a5 5 0 0 1 7 7l-2 2"/><path pathLength="1" d="M17 23l-2 2a5 5 0 0 1-7-7l2-2"/></svg><b>공유와 문의</b><span>링크 하나로 공유하고, 투어 화면에서 바로 문의를 받습니다.</span></li>
           </ul>
           <div class="who"><span>박물관, 전시관</span><span>매장, 쇼룸</span><span>분양, 임대 공간</span><span>공장, 기관 시설 기록</span></div>
           <div class="acts"><a class="pri" href="https://lucidspace.xyz" target="_blank" rel="noopener">루시드스페이스 →</a></div>
@@ -483,6 +492,12 @@ let rz=0;addEventListener('resize',()=>{if(ended||RM)return;clearTimeout(rz);rz=
           <span class="k"><img class="lg" src="img/logo_roomcurator.png" width="213" height="240" alt="">룸큐레이터</span>
           <b>빈 방 사진 한 장이<br>살고 싶은 집으로</b>
           <p>빈 방 사진을 올리면 AI가 가구와 소품을 채운 사진을 만들어 줍니다.<br>매물 사진을 바꾸거나 이사 전에 가구를 미리 놓아 볼 때 씁니다.</p>
+          <ul class="feat">
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="17" r="11"/><path pathLength="1" d="M16 10v7l5 3M13 3h6"/></svg><b>1분 큐레이션</b><span>방 사진, 예산, 원하는 분위기를 넣으면 1분 안에 가구 조합을 만듭니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect pathLength="1" x="4" y="8" width="24" height="17"/><path pathLength="1" d="M4 13h24M20 19h4"/></svg><b>예산 맞춤</b><span>정한 예산 안에서 소파, 테이블, 수납장, 러그를 골라 짭니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5 11V5h6M27 11V5h-6M5 21v6h6M27 21v6h-6"/><rect pathLength="1" x="11" y="13" width="10" height="7"/></svg><b>우리 집 비율</b><span>방 크기를 읽고 그 비율에 맞는 크기의 가구로 채웁니다.</span></li>
+            <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M3 5h4l3 15h15l3-10H9"/><circle pathLength="1" cx="12" cy="25" r="2"/><circle pathLength="1" cx="23" cy="25" r="2"/></svg><b>바로 구매</b><span>사진 속 가구와 비슷한 실제 상품을 쿠팡 링크로 찾아 줍니다.</span></li>
+          </ul>
           <div class="who"><span>부동산 매물 사진</span><span>숙소, 공유 공간</span><span>이사 전 가구 고르기</span><span>인테리어 상담</span></div>
           <div class="acts"><a class="pri" href="https://roomcurator.com" target="_blank" rel="noopener">룸큐레이터 써 보기 →</a><a href="https://blog.naver.com/roomcurator" target="_blank" rel="noopener">블로그 사례 보기 →</a></div>
         </div>
@@ -835,6 +850,8 @@ const ch3=document.querySelector('.chap[data-a=".84"]');
 new MutationObserver(()=>{if(ch3.classList.contains('on'))countUp();else if(!document.body.classList.contains('past'))counted=false;}).observe(ch3,{attributes:true,attributeFilter:['class']});
 
 /* ---------- 들어가 보기: 비교 슬라이더 ---------- */
+/* 공간 카드: 마우스를 따라 빛이 움직인다 */
+document.querySelectorAll('#scan .sv, #scan .feat li').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}));
 const cmp=document.getElementById('cmp');let cd=false;
 function setX(e){const r=cmp.getBoundingClientRect();const x=Math.min(98,Math.max(2,(e.clientX-r.left)/r.width*100));cmp.style.setProperty('--x',x+'%');}
 cmp.addEventListener('pointerdown',e=>{cd=true;setX(e);});

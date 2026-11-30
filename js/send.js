@@ -36,7 +36,7 @@
     const body = {
       form: opts.form, subject: opts.subject, email: opts.email || "", name: opts.name || "",
       fields: (opts.fields || []).filter(([k, v]) => v !== undefined && v !== null && String(v).trim() !== ""),
-      files, hp: opts.hp || "", elapsed: Date.now() - t0, page: location.href
+      files, hp: opts.hp || "", slot: opts.slot || "", elapsed: Date.now() - t0, page: location.href
     };
     if (!ENDPOINT){
       console.info("[시험 모드] 실제로 보내지 않음", body);
@@ -47,9 +47,9 @@
     const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(body) });
     let j = {};
     try { j = await res.json(); } catch(e) {}
-    if (!j.ok) throw new Error(j.err === "file_type" ? "PDF와 사진(JPG, PNG, WEBP, HEIC)만 올릴 수 있습니다." : j.err === "file_size" ? "파일 합계가 10MB를 넘습니다." : "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    if (!j.ok) throw new Error(j.err === "slot_taken" ? "방금 다른 분이 그 시간을 먼저 고르셨습니다. 다른 시간을 골라 주세요." : j.err === "file_type" ? "PDF와 사진(JPG, PNG, WEBP, HEIC)만 올릴 수 있습니다." : j.err === "file_size" ? "파일 합계가 10MB를 넘습니다." : "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
     return j;
   }
 
-  window.DigitSend = { send, checkFiles, MAX_FILES, MAX_TOTAL, isTest: !ENDPOINT };
+  window.DigitSend = { send, checkFiles, MAX_FILES, MAX_TOTAL, isTest: !ENDPOINT, ENDPOINT };
 })();

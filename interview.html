@@ -458,7 +458,7 @@ body.sent .hero,body.sent .sec,body.sent .apply{display:none}
         <div class="vc">
           <div class="vc-h">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="28" height="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 21l12-7v20l-12-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-            <div><b>무료 출연은 화상으로 인터뷰합니다</b><p>어디에 계시든 이동 없이 1시간 정도 진행합니다. 아래에서 편한 시간을 하나 골라 주세요. 신청 내용을 확인한 뒤 확정 메일을 드립니다. 시간은 모두 한국 시간입니다.</p></div>
+            <div><b>무료 출연은 화상으로 인터뷰합니다</b><p>어디에 계시든 이동 없이 1시간 정도 진행합니다. 아래에서 편한 시간을 하나 골라 주세요. 신청하면 그 시간으로 바로 일정이 잡히고, 구글 Meet 링크가 메일로 갑니다. 시간은 모두 한국 시간입니다.</p></div>
           </div>
           <div class="slots" id="slots" role="group" aria-label="화상 인터뷰 시간"></div>
           <p class="cal-ok" id="calOk" hidden></p>
@@ -575,7 +575,7 @@ const SLOT = {
   block: ["2026-12-06/2026-12-12","2026-12-22/2026-12-23","2026-12-24/2026-12-25","2026-12-31/2027-01-01"],
   closedRate: 0.35
 };
-let calPicked = "";
+let calPicked = "", calIso = "";
 (function(){
   const kst = new Date(Date.now()+9*3600e3), d0 = Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
   const iso = t => new Date(t).toISOString().slice(0,10);
@@ -589,14 +589,21 @@ let calPicked = "";
     let open=0;
     const btns=times.map(tm=>{const shut=hash(day+tm)<SLOT.closedRate;if(!shut)open++;
       const txt=`${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 (${W[dt.getUTCDay()]}) ${label(tm)}`;
-      return `<button type="button" data-v="${txt}"${shut?" disabled":""}>${shut?"마감":label(tm)}</button>`}).join("");
+      return `<button type="button" data-v="${txt}" data-iso="${day}T${tm}"${shut?" disabled":""}>${shut?"마감":label(tm)}</button>`}).join("");
     html+=`<div class="day${open?"":" full"}"><div class="d">${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일 (${W[dt.getUTCDay()]})${open?"":"<small>예약 마감</small>"}</div><div class="ts">${btns}</div></div>`;
   }
   box.innerHTML=html||'<p class="cal-ok">지금은 고를 수 있는 시간이 없습니다. 아래에 가능한 날짜를 적어 주세요.</p>';
   box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
     box.querySelectorAll("button.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
-    calPicked=b.dataset.v+" (한국 시간)";$("calOk").hidden=false;$("calOk").textContent=calPicked+"을 고르셨습니다.";});
+    calPicked=b.dataset.v+" (한국 시간)";calIso=b.dataset.iso;$("calOk").hidden=false;$("calOk").textContent=calPicked+"을 고르셨습니다.";});
   $("noFit").onclick=()=>{$("calAlt").hidden=false;$("whenFree").focus()};
+  /* 디지트 캘린더에서 이미 찬 시간은 '마감'으로 바꾼다 (11-30) */
+  window.ivBusy=()=>DigitSend.ENDPOINT&&fetch(DigitSend.ENDPOINT+"?a=busy&t="+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok)return;
+    box.querySelectorAll("button[data-iso]").forEach(b=>{const s=new Date(b.dataset.iso+":00+09:00").getTime(),e=s+36e5;
+      if(j.busy.some(x=>x[0]<e&&x[1]>s)){b.disabled=true;b.textContent="마감";if(b.classList.contains("sel")){b.classList.remove("sel");calPicked=calIso="";$("calOk").hidden=true;}}});
+    box.querySelectorAll(".day").forEach(dv=>{if(!dv.querySelector("button:not([disabled])")&&!dv.classList.contains("full")){dv.classList.add("full");dv.querySelector(".d").insertAdjacentHTML("beforeend","<small>예약 마감</small>");}});
+  }).catch(()=>{});
+  ivBusy();
 })();
 
 /* 필수 칸 */
@@ -653,11 +660,14 @@ fm.addEventListener("submit",async e=>{
   const subject=paid?`[인터뷰 신청] 유료 홍보, ${v("company")}`:`[인터뷰 신청] 무료 포트폴리오, ${v("name")}, ${v("org")}`;
   const go=$("go");go.disabled=true;go.firstChild.textContent="보내는 중";
   try{
-    await DigitSend.send({form:"interview",subject,email:v("email"),name:v("name"),fields,files,hp:$("hp").value});
+    var res=await DigitSend.send({form:"interview",subject,email:v("email"),name:v("name"),fields,files,hp:$("hp").value,slot:paid?"":calIso});
   }catch(err){
+    if(/먼저 고르셨/.test(err.message||"")&&window.ivBusy){ivBusy();$("p4").scrollIntoView({behavior:"smooth",block:"start"});}
     go.disabled=false;go.firstChild.textContent="신청 보내기";msg.textContent=err.message||"보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.";return;
   }
-  $("doneLead").textContent=paid
+  $("doneLead").textContent=res&&res.booked
+    ?`${calPicked}으로 화상 인터뷰 일정을 잡았습니다. 구글 캘린더 초대와 Meet 링크를 적어 주신 메일로 보냈습니다.`
+    :paid
     ?"보내 주신 내용을 확인한 뒤 적어 주신 메일로 일정과 진행 방법을 안내드립니다."
     :"디지트가 보내 주신 작업을 직접 살펴봅니다. 소개하기로 정해지면 적어 주신 메일로 연락드립니다.";
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>나노바나나로 건축 이미지 만들 때 프롬프트는 어떻게 쓰나</title>
+    <link>https://digitart.kr/notes/nanobanana-architecture-prompt.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/nanobanana-architecture-prompt.html</guid>
+    <description>나노바나나에 건축 사진을 처음부터 그리게 할 때 시점, 렌즈, 시간대, 빛, 재료, 주변을 어떤 순서로 적는지, 비율은 무엇을 고를 수 있는지, 사람과 글자를 빼고 틀린 곳을 고치는 문장까지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/nanobanana-architecture-prompt/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>라이노 9 가격은 얼마이고 학생용은 무료인가, 체험판으로 어디까지 되나</title>
+    <link>https://digitart.kr/notes/rhino9-price-student-license.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino9-price-student-license.html</guid>
+    <description>라이노 9 상업용 995달러, 학생용 195달러, 업그레이드 가격과 90일 체험판 조건, 학생 증빙 서류, 라이노 8과의 관계를 맥닐 공식 스토어와 다운로드, 교육 안내 원문으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino9-price-student-license/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>나노바나나 인테리어 프롬프트는 어떤 순서로 쓰나, 평면도에서 실내 이미지까지</title>
+    <link>https://digitart.kr/notes/nanobanana-interior-prompt.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/nanobanana-interior-prompt.html</guid>
+    <description>나노바나나로 실내 이미지를 만들 때 공간, 빛, 재료, 가구, 색, 프레임을 어떤 순서로 적는지, 평면도를 넣어 실내 사진을 만들 때와 같은 방을 다른 스타일로 바꿀 때 무엇을 고정하는지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/nanobanana-interior-prompt/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>무량판 구조란 무엇이고, 우리 아파트가 무량판인지 어떻게 확인하나</title>
     <link>https://digitart.kr/notes/flat-slab-apartment-check.html</link>

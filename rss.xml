@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>라이노 단축키 설정, 별칭(Alias) 만들고 txt로 가져오는 법</title>
+    <link>https://digitart.kr/notes/rhino-alias-shortcuts.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-alias-shortcuts.html</guid>
+    <description>라이노에서 단축키라고 부르는 것은 대부분 별칭입니다. 도구 &gt; 옵션 &gt; 별칭과 키보드의 차이, 매크로 앞의 !, _, ' 뜻, txt 파일 내보내기와 가져오기를 맥닐 공식 도움말과 디지트가 실제로 쓰는 별칭 88줄로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino-alias-shortcuts/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>라이노 독학 순서, 설치부터 첫 모델까지 무엇을 먼저 익히나</title>
+    <link>https://digitart.kr/notes/rhino-self-study-order.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-self-study-order.html</guid>
+    <description>라이노 8을 혼자 배울 때는 단위와 템플릿, 화면과 뷰 조작, 스냅, 개체 유형, 기본 명령, 첫 모델 순서로 갑니다. 맥닐 공식 도움말과 Level 1 교육 자료, 디지트 라이노 강의의 실제 목차로 단계마다 무엇을 익히면 되는지 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino-self-study-order/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>직통계단, 피난계단, 특별피난계단 차이는 무엇이고 몇 층부터 두나</title>
+    <link>https://digitart.kr/notes/evacuation-stair-types.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/evacuation-stair-types.html</guid>
+    <description>직통계단은 거실에서 보행거리 30m 안에, 5층 이상과 지하 2층 이하는 피난계단, 11층(공동주택 16층) 이상과 지하 3층 이하는 특별피난계단입니다. 건축법 시행령 제34조, 제35조와 피난방화규칙 제8조, 제9조 원문으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/evacuation-stair-types/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>나노바나나로 건축 이미지 만들 때 프롬프트는 어떻게 쓰나</title>
     <link>https://digitart.kr/notes/nanobanana-architecture-prompt.html</link>

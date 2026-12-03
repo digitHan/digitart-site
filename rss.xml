@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>가우시안 스플랫이란 무엇이고, 블렌더에서 어떻게 여나</title>
+    <link>https://digitart.kr/notes/blender-gaussian-splat.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/blender-gaussian-splat.html</guid>
+    <description>사진으로 공간을 기록하는 가우시안 스플랫이 사진측량 메시와 무엇이 다른지, 2023년 원 논문이 바꾼 숫자, 방을 찍는 동선과 겹침, 만드는 도구, 블렌더 5.3과 애드온으로 .ply 파일을 여는 방법을 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/blender-gaussian-splat/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>클로드 코드로 라이노 모델링, MCP로 연결하면 어디까지 되나</title>
+    <link>https://digitart.kr/notes/claude-code-rhino.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/claude-code-rhino.html</guid>
+    <description>클로드 코드는 MCP 서버를 거쳐 라이노 8을 직접 움직입니다. 맥닐 공식 플러그인과 공개 프로젝트 RhinoMCP의 연결 구조, 설치 순서, 도구 목록으로 본 범위, 파이썬과 C# 스크립트, 결과가 안 보일 때 점검할 곳을 공식 문서와 GitHub 원문으로 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/claude-code-rhino/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축학과 1학년 과제는 뭘 하고, 과제량은 얼마나 되나</title>
+    <link>https://digitart.kr/notes/architecture-first-year-assignments.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-first-year-assignments.html</guid>
+    <description>5년제 건축학과 1학년 설계 과목이 실제로 무엇을 시키는지 서울시립대, 국민대, 아주대, 명지대 공식 교과 안내와 한국건축학교육인증원 기준으로 정리하고, 주당 수업 시간과 밤샘에 관한 조사 숫자까지 원문 기준으로 모았습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-first-year-assignments/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>라이노 단축키 설정, 별칭(Alias) 만들고 txt로 가져오는 법</title>
     <link>https://digitart.kr/notes/rhino-alias-shortcuts.html</link>

@@ -291,7 +291,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 @keyframes wob{25%{transform:rotate(-7deg) scale(1.06)}55%{transform:rotate(5deg) scale(.98)}80%{transform:rotate(-2deg)}100%{transform:none}}
 @keyframes plop{0%{transform:translateY(-70px) scale(1.8);opacity:0}100%{transform:none;opacity:1}}
 .pile{width:100px;text-align:center}
-.pstack{position:relative;height:96px}
+.pstack{position:relative;height:96px;border-radius:18px;transition:box-shadow .2s,background .2s}
+.pile.ready .pstack{background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 .pstack i{position:absolute;left:50%;bottom:0;width:60px;height:42px;margin-left:-30px;border-radius:10px;border:1px solid rgba(255,255,255,.45);box-shadow:0 6px 12px rgba(0,0,0,.3);animation:plop .4s both}
 .pcount{font-size:16px;color:var(--ink2);margin-top:6px;font-weight:700}
 .skip{width:100%;height:52px;margin-top:10px;border-radius:18px;font-size:17px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.06);border:1px solid var(--line);transition:transform .15s}
@@ -623,8 +624,8 @@ const QS = [
 () => {
   $('#top').classList.remove('hide');
   const n = h('div',{class:'screen'});
-  n.innerHTML = qhead('🍯','끌리는 카드만 취향 병에 담아 주세요','카드가 한 장씩 내려와요. 끌리면 담기, 아니면 그냥 둘래를 눌러요. 모두 8장이에요.') + `<div class="fdeck" id="fdeck"></div><p class="hint">카드를 아래 병 쪽으로 끌어 내려도 담겨요 👇</p><div class="jarrow"><div class="pile"><div class="pstack" id="pst"></div><div class="pcount" id="pc">그냥 둔 카드 0</div></div><div class="jar" id="jar"><div class="jneck"></div><div class="jbody"><div class="jfill" id="jf"></div><div class="jin" id="jin"></div></div><div class="jcount" id="jc">담은 카드 0</div></div></div><button class="cta" id="bKeep">💖 담기</button><button class="skip" id="bSkip">그냥 둘래</button>`;
-  const deck=$('#fdeck',n), jar=$('#jar',n), jin=$('#jin',n), pst=$('#pst',n);
+  n.innerHTML = qhead('🍯','끌리는 카드만 취향 병에 담아 주세요','카드가 한 장씩 내려와요. 끌리면 담기, 아니면 그냥 둘래를 눌러요. 모두 8장이에요.') + `<div class="fdeck" id="fdeck"></div><p class="hint">카드를 병으로 끌면 담기, 왼쪽 더미로 끌면 그냥 둬요 👇</p><div class="jarrow"><div class="pile"><div class="pstack" id="pst"></div><div class="pcount" id="pc">그냥 둔 카드 0</div></div><div class="jar" id="jar"><div class="jneck"></div><div class="jbody"><div class="jfill" id="jf"></div><div class="jin" id="jin"></div></div><div class="jcount" id="jc">담은 카드 0</div></div></div><button class="cta" id="bKeep">💖 담기</button><button class="skip" id="bSkip">그냥 둘래</button>`;
+  const deck=$('#fdeck',n), pile=$('.pile',n), jar=$('#jar',n), jin=$('#jin',n), pst=$('#pst',n);
   let idx=0, busy=false, kept=0, left=0;
   const spawn=()=>{ deck.innerHTML=''; if(idx>=SWIPE.length) return; const c=SWIPE[idx]; const el=h('div',{class:'card fcard',style:`background:${c.g};color:#1d1530`},`<span class="cnum">${idx+1}/${SWIPE.length}</span><div class="big">${c.e}</div><div class="ct">${c.t}</div><div class="cs">${c.s}</div>`); deck.appendChild(el); bind(el); };
   const decide=keep=>{
@@ -632,7 +633,8 @@ const QS = [
     const el=deck.firstChild, c=SWIPE[idx]; A.sw[idx]=keep?1:0;
     const tgt = keep? jar.querySelector('.jbody') : pst; const [tx,ty]=centerOf(tgt), [cx,cy]=centerOf(el);
     el.style.animation='none'; el.style.transition='transform .55s cubic-bezier(.55,-0.25,.7,1), opacity .55s';
-    el.style.transform=`translate(${tx-cx}px,${ty-cy}px) scale(${keep?.12:.22}) rotate(${keep?-14:9}deg)`; el.style.opacity=keep?'.15':'.5';
+    const ox=+(el.dataset.ox||0), oy=+(el.dataset.oy||0);
+    el.style.transform=`translate(${tx-cx+ox}px,${ty-cy+oy}px) scale(${keep?.12:.22}) rotate(${keep?-14:9}deg)`; el.style.opacity=keep?'.15':'.5';
     setTimeout(()=>{
       if(keep){ const sp=h('span',{style:`left:${8+(kept%3)*34}px;bottom:${4+Math.floor(kept/3)*30}px`},c.e); jin.appendChild(sp); kept++; $('#jf',n).style.height=(kept/SWIPE.length*100)+'%'; $('#jc',n).textContent='담은 카드 '+kept; jar.classList.remove('wob'); void jar.offsetWidth; jar.classList.add('wob'); const [x,y]=centerOf(jar); burst(x,y-30,[c.e,'💖','✨'],14); }
       else { const it=h('i',{style:`background:${c.g};bottom:${left*7}px;transform:rotate(${left%2?7:-6}deg)`}); pst.appendChild(it); left++; $('#pc',n).textContent='그냥 둔 카드 '+left; }
@@ -641,10 +643,11 @@ const QS = [
     }, RM?60:540);
   };
   const bind=el=>{
-    let sy=0, dy=0, drag=false;
-    el.addEventListener('pointerdown', e=>{ if(busy) return; drag=true; sy=e.clientY; dy=0; el.style.animation='none'; el.style.transition='none'; el.setPointerCapture(e.pointerId); });
-    el.addEventListener('pointermove', e=>{ if(!drag) return; dy=Math.max(0, e.clientY-sy); el.style.transform=`translateY(${dy}px) scale(${1-Math.min(dy,220)/600})`; jar.classList.toggle('ready', dy>80); });
-    const end=()=>{ if(!drag) return; drag=false; jar.classList.remove('ready'); if(dy>80) decide(true); else { el.style.transition='transform .35s cubic-bezier(.2,.9,.25,1.4)'; el.style.transform=''; } };
+    let sx=0, sy=0, dx=0, dy=0, drag=false, side=null;
+    const pick=x=>{ const [jx]=centerOf(jar), [px]=centerOf(pile); return Math.abs(x-jx)<=Math.abs(x-px)?'keep':'skip'; };
+    el.addEventListener('pointerdown', e=>{ if(busy) return; drag=true; sx=e.clientX; sy=e.clientY; dx=0; dy=0; side=null; el.style.animation='none'; el.style.transition='none'; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e=>{ if(!drag) return; dx=e.clientX-sx; dy=Math.max(0, e.clientY-sy); el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg) scale(${1-Math.min(dy,220)/600})`; el.dataset.ox=dx; el.dataset.oy=dy; side=dy>80?pick(e.clientX):null; jar.classList.toggle('ready', side==='keep'); pile.classList.toggle('ready', side==='skip'); });
+    const end=()=>{ if(!drag) return; drag=false; jar.classList.remove('ready'); pile.classList.remove('ready'); if(side) decide(side==='keep'); else { el.dataset.ox=0; el.dataset.oy=0; el.style.transition='transform .35s cubic-bezier(.2,.9,.25,1.4)'; el.style.transform=''; } };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   };
   $('#bKeep',n).onclick=()=>decide(true); $('#bSkip',n).onclick=()=>decide(false);

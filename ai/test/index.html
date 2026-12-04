@@ -125,15 +125,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes nope{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .picked{font-size:16px;color:var(--ink2);text-align:center;margin:-6px 0 12px}
 /* 영수증 */
-.receipt{position:relative;background:#fbf7ef;color:#2a2233;border-radius:14px 14px 0 0;padding:20px 20px 26px;margin:0 6px 30px;box-shadow:0 26px 50px rgba(0,0,0,.45);transform:rotate(-1.2deg);font-variant-numeric:tabular-nums}
-.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(135deg,#fbf7ef 50%,transparent 50%) 0 0/16px 14px,linear-gradient(-135deg,#fbf7ef 50%,transparent 50%) 0 0/16px 14px}
+.receipt{position:relative;background:#d6cebf;color:#2a2233;border-radius:14px 14px 0 0;padding:20px 20px 26px;margin:0 6px 30px;box-shadow:0 26px 50px rgba(0,0,0,.45);transform:rotate(-1.2deg);font-variant-numeric:tabular-nums}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(135deg,#d6cebf 50%,transparent 50%) 0 0/16px 14px,linear-gradient(-135deg,#d6cebf 50%,transparent 50%) 0 0/16px 14px}
 .rhead{text-align:center;font-weight:900;font-size:19px;letter-spacing:.02em}
 .rsub{text-align:center;font-size:16px;color:#7a6f86;border-bottom:2px dashed #cfc5d8;padding-bottom:10px;margin-bottom:6px}
-.rrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border-bottom:1px dotted #ddd3e3;font-size:17px;color:#2a2233;text-align:left;transition:background .2s}
-.rrow .rb{width:24px;height:24px;border-radius:7px;border:2px solid #b9aec6;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;transition:all .2s;flex:none}
+.rrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border-bottom:1px dotted #b3a898;font-size:17px;color:#2a2233;text-align:left;transition:background .2s}
+.rrow .rb{width:24px;height:24px;border-radius:7px;border:2px solid #9a8e80;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;transition:all .2s;flex:none}
 .rrow.on .rb{background:#ff5c8a;border-color:#ff5c8a;transform:scale(1.15)}
-.rrow.on{background:#ffe9f0}
-.rrow .rp{margin-left:auto;color:#9a8fa8;font-size:16px}
+.rrow.on{background:#e7c4cf}
+.rrow .rp{margin-left:auto;color:#6f6478;font-size:16px}
 .rtotal{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding-top:12px}
 /* 슬라이더 */
 .face{font-size:96px;text-align:center;height:150px;line-height:150px;transition:transform .25s;filter:drop-shadow(0 18px 22px rgba(0,0,0,.4))}
@@ -203,6 +203,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 .slide{position:absolute;inset:0;padding:84px 22px 72px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.25,1)}
 .slide.on{opacity:1;pointer-events:auto;transform:none}
 .slide.scroll{overflow-y:auto;justify-content:flex-start;padding-bottom:30px}
+.slide.scroll>*{flex-shrink:0}
 .slide .kick{font-size:16px;font-weight:800;color:rgba(255,255,255,.8);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .slide h2{font-size:30px;line-height:1.3;letter-spacing:-.04em;margin:0 0 14px;font-weight:900}
 .slide .lede{font-size:18px;color:rgba(255,255,255,.88)}
@@ -245,6 +246,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 .askb{display:inline-block;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff;color:#221a33;font-size:19px;font-weight:800;margin:0 0 10px;box-shadow:0 12px 24px rgba(0,0,0,.35);transform:rotate(-2deg)}
 .askb:nth-of-type(2){transform:rotate(2deg);margin-left:24px}
 .swatches{display:flex;gap:12px;margin:10px 0 16px}
+.pstrip{display:flex;height:54px;border-radius:16px;overflow:hidden;margin:6px 0 12px;box-shadow:0 14px 30px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25)}
+.plist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.prow{display:grid;grid-template-columns:40px 1fr auto;align-items:center;column-gap:12px;width:100%;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-align:left;transition:background .2s,border-color .2s}
+.prow .pdot{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 12px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.2,.9,.25,1.5)}
+.prow .pnm small{display:block;font-size:16px;color:rgba(255,255,255,.65);font-weight:600}
+.prow .pnm b{font-size:17px}
+.prow .phx{font-size:16px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.prow .ptp{grid-column:1/-1;font-size:16px;line-height:1.5;color:rgba(255,255,255,.9);max-height:0;opacity:0;overflow:hidden;transition:max-height .3s,opacity .25s,margin .3s}
+.prow.on{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
+.prow.on .ptp{max-height:90px;opacity:1;margin-top:8px}
+.prow.on .pdot{transform:scale(1.1)}
+.snav{display:none}
+@media (hover:hover) and (min-width:700px){
+.snav{display:grid;place-items:center;position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;font-size:28px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);transition:background .2s,transform .2s,opacity .2s;z-index:12}
+.snav:hover{background:rgba(255,255,255,.22);transform:scale(1.08)}
+.snav.prev{left:calc(50% - 230px - 80px)}.snav.next{left:calc(50% + 230px + 24px)}
+.snav[disabled]{opacity:.25;pointer-events:none}
+.segs i{cursor:pointer;position:relative}.segs i::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+}
 .sw{flex:1;height:150px;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3)}
 .sw b{font-size:19px}.sw span{font-size:16px;opacity:.8;font-variant-numeric:tabular-nums}
 .item{border-radius:26px;padding:20px 18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);box-shadow:0 26px 50px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .2s}
@@ -327,6 +347,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 .plan .pp{font-size:28px;font-weight:900;letter-spacing:-.03em;margin:2px 0 4px}
 .plan p{margin:0 0 10px}
 .endbox .credit{margin:12px 0 0;font-weight:700;color:#fff}
+.sumcard{position:relative;border-radius:24px;padding:18px 16px 14px;margin:4px 0 14px;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sumcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,32,.18),rgba(18,12,32,.82) 46%);pointer-events:none}
+.sumcard>*{position:relative;z-index:1}
+.sumcard .sh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sumcard .se{font-size:44px;line-height:1}
+.sumcard .sn{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.sumcard .ss{font-size:16px;opacity:.85;margin-top:2px}
+.sumrow{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;margin-top:8px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;font:inherit;cursor:pointer;transition:background .2s,transform .2s}
+.sumrow:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.sumrow .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:900;color:#1a1030;background:#ffe066}
+.sumrow .bd{flex:1;min-width:0}
+.sumrow .fm{font-size:15px;font-weight:700;opacity:.8}
+.sumrow .tt{display:block;font-size:18px;font-weight:800;line-height:1.35;margin:1px 0 3px}
+.sumrow .ln{display:block;font-size:15px;line-height:1.45;opacity:.85}
+.sumrow .go{flex:none;align-self:center;font-size:20px;opacity:.6}
+.sumtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sumtags span{font-size:15px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
+.sumtags .cd{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.6)}
+.keep h4{margin-bottom:4px}
+.keep .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.keep .kgrid .cta{height:52px;font-size:16px;border-radius:16px}
+.keep .kgrid .wide{grid-column:1/-1}
+.keep .knote{font-size:15px;margin:10px 0 0;color:rgba(255,255,255,.72)}
+.resume{margin-top:10px;height:52px;font-size:17px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .blob{animation:none}
@@ -459,9 +503,23 @@ const ASK = [
   {a:'🐨',q:'우리 집 식물 왜 죽어?',d:'green',asset:'살려 본 경험',m:'fixer'}
 ];
 const COLORS = [
-  {n:'새벽 남색',c:'#2b3a8c'},{n:'버터 크림',c:'#f7e3a1'},{n:'복숭아 주스',c:'#ff9e8a'},{n:'민트 사탕',c:'#7fe0c3'},{n:'라벤더 연기',c:'#b9a3f0'},
-  {n:'토마토 레드',c:'#e94b3c'},{n:'올리브 숲',c:'#6f8f3a'},{n:'모래 베이지',c:'#d9c2a3'},{n:'체리 핑크',c:'#ff5c8a'},{n:'먹물 검정',c:'#24222b'}
+  {n:'새벽 남색',c:'#2b3a8c',t:'표지 바탕과 제목에 강해요. 넓게 깔면 차분하고 믿음 가는 인상이 돼요.',m:{n:'겨자 노랑',c:'#e8b83a',t:'남색 위 버튼이나 가격 숫자에만 조금. 화면의 10%를 넘기지 않아야 고급스러워요.'}},
+  {n:'버터 크림',c:'#f7e3a1',t:'바탕색으로 쓰기 좋아요. 글자색으로 쓰면 거의 안 읽혀요.',m:{n:'코코아 브라운',c:'#6b4a3a',t:'크림 바탕 위 글자색으로. 검정보다 부드럽고 따뜻해 보여요.'}},
+  {n:'복숭아 주스',c:'#ff9e8a',t:'음식, 생활, 뷰티 쪽에 잘 맞아요. 화면 전체보다 카드나 띠에 써요.',m:{n:'딥 틸',c:'#1f6f6b',t:'복숭아의 반대편 색이라 제목이나 버튼에 두면 또렷하게 튀어요.'}},
+  {n:'민트 사탕',c:'#7fe0c3',t:'깨끗하고 가벼운 인상. 흰 바탕에 민트 글씨는 안 보이니 면으로만 써요.',m:{n:'딥 플럼',c:'#4a2545',t:'민트 옆 글자와 아이콘에. 화면이 너무 가벼워지지 않게 잡아 줘요.'}},
+  {n:'라벤더 연기',c:'#b9a3f0',t:'감성, 취미, 쉼 쪽 상품에 어울려요. 회색과 같이 두면 더 차분해져요.',m:{n:'레몬 셔벗',c:'#f4e285',t:'라벤더의 반대편 노랑. 스티커, 뱃지 같은 작은 포인트에만 써요.'}},
+  {n:'토마토 레드',c:'#e94b3c',t:'눈을 가장 빨리 끄는 색이에요. 구매 버튼이나 할인 표시처럼 한두 곳에만.',m:{n:'짙은 남청',c:'#1d3557',t:'빨강을 받쳐 주는 차가운 바탕. 긴 글의 글자색으로도 좋아요.'}},
+  {n:'올리브 숲',c:'#6f8f3a',t:'자연, 음식, 손으로 만든 것과 잘 맞아요. 채도가 낮아 오래 봐도 편해요.',m:{n:'테라코타',c:'#c8643b',t:'올리브와 같은 흙빛 계열이라 잘 섞여요. 제목이나 버튼에.'}},
+  {n:'모래 베이지',c:'#d9c2a3',t:'어떤 색과도 부딪히지 않는 바탕색. 사진이 주인공인 상품에 좋아요.',m:{n:'에스프레소',c:'#3b2a20',t:'베이지 바탕 위 글자색. 검정보다 덜 딱딱하고 대비도 충분해요.'}},
+  {n:'체리 핑크',c:'#ff5c8a',t:'밝고 발랄한 인상. 넓게 쓰면 어려 보이니 포인트로만 써요.',m:{n:'미드나잇',c:'#1b1a33',t:'핑크를 차분하게 잡아 주는 바탕. 핑크가 더 선명해 보여요.'}},
+  {n:'먹물 검정',c:'#24222b',t:'글자와 바탕 어디든 써요. 순수 검정(#000)보다 덜 딱딱해 보여요.',m:{n:'웜 골드',c:'#c9a227',t:'검정 위 얇은 선, 숫자, 로고에만. 면적이 커지면 촌스러워져요.'}}
 ];
+/* 고른 두 색 + 어울리는 색 2개 + 바탕색 1개로 다섯 가지 색 조합 */
+function palette(cols){
+  const dark = cols.some(c=>lum(c.c,c.c)<.3);
+  const base = dark? {n:'종이 아이보리',c:'#f3ede2',t:'바탕에 넓게. 글이 많은 페이지도 눈이 편해요.'} : {n:'차콜',c:'#2f2d35',t:'글자색과 진한 바탕에. 순수 검정 대신 쓰면 부드러워요.'};
+  return [ {...base,r:'바탕',w:40}, {...cols[0],r:'메인',w:25}, {...cols[1],r:'서브',w:15}, {...cols[0].m,r:'포인트',w:10}, {...cols[1].m,r:'포인트',w:10} ];
+}
 
 /* 돈 되는 아이템 30 */
 const FORMS = {web:['🌐','웹페이지'],tool:['🧮','앱처럼 쓰는 도구'],ebook:['📘','전자책'],tpl:['🗒️','템플릿'],course:['🎓','강의'],auto:['🤖','자동화'],service:['🤝','대행 서비스']};
@@ -607,15 +665,16 @@ function start(){
         <span class="fl" style="left:14%;top:112px;animation-delay:-2.5s">📚</span><span class="fl" style="left:44%;top:104px;animation-delay:-.5s;font-size:60px">👀</span>
         <span class="fl" style="left:74%;top:112px;animation-delay:-1.5s">🌿</span>
       </div>
-      <h1>3분이면<br><em>내 취향이 들켜요</em> 👀</h1>
+      <h1>3분이면<br><em>심층 취향을</em><br><em>찾아드려요</em>&nbsp;👀</h1>
       <p>카드를 담고 막대를 밀며 답해 주세요. 끌리는 것과 못 참는 것을 엮어 취향 카드와 <b>돈 되는 아이템 3개</b>를 뽑아 드려요.</p>
       <div class="chips"><span class="chip">🍯 취향 담기</span><span class="chip">⚡ 이거 vs 저거</span><span class="chip">🧾 영수증</span><span class="chip">💢 못 참음</span><span class="chip">🎨 색 섞기</span></div>
       <button class="cta" id="go">시작하기 ✨</button>
+      ${savedResult()? `<button class="cta ghost resume" id="resume" type="button">🔖 지난 결과 다시 보기 (${savedResult().n})</button>`:''}
       <div class="lock">🔒 답은 이 화면 밖으로 나가지 않아요</div>
     </div>
     ${friend? `<div class="friendban">🤝 친구가 취향 비교 링크를 보냈어요. 끝까지 하면 둘이 얼마나 겹치는지 보여 드려요.</div>`:''}`;
   show(n);
-  setTimeout(()=>{ const hero=$('#hero'); if(hero) tilt(hero,6); const g=$('#go'); if(g) g.onclick=e=>{ burst(e.clientX||200,e.clientY||500,['✨','💖','🎉','⭐'],16); setTimeout(next,250); }; }, RM?0:320);
+  setTimeout(()=>{ const hero=$('#hero'); if(hero) tilt(hero,6); const rs=$('#resume'); if(rs) rs.onclick=()=>{ const o=savedResult(); if(!o||!openSaved(o.a)) toast('저장된 결과를 열지 못했어요'); }; const g=$('#go'); if(g) g.onclick=e=>{ burst(e.clientX||200,e.clientY||500,['✨','💖','🎉','⭐'],16); setTimeout(next,250); }; }, RM?0:320);
 }
 
 /* 문항 화면들 */
@@ -711,13 +770,14 @@ const QS = [
   const n = h('div',{class:'screen'});
   n.innerHTML = qhead('🗓️','약속 없는 주말 하루, 하고 싶은 순서대로 줄 세워 주세요','항목을 끌어 옮기거나 ▲▼를 눌러요. 맨 위가 1등.') + `<ul class="rank" id="rank"></ul><button class="cta" id="ok">이 순서예요</button>`;
   const ul=$('#rank',n); const medals=['🥇','🥈','🥉','4','5'];
+  const flip=(moved)=>{ const old={}; [...ul.children].forEach(li=>old[li.dataset.id]=li.getBoundingClientRect().top); render(); if(RM) return; [...ul.children].forEach(li=>{ const o=old[li.dataset.id]; if(o===undefined) return; const d=o-li.getBoundingClientRect().top; if(!d) return; li.style.transition='none'; li.style.transform=`translateY(${d}px)${li.dataset.id==moved?' scale(1.04)':''}`; li.style.zIndex=li.dataset.id==moved?6:''; }); void ul.offsetWidth; requestAnimationFrame(()=>[...ul.children].forEach(li=>{ li.style.transition='transform .38s cubic-bezier(.2,.9,.25,1.15)'; li.style.transform=''; setTimeout(()=>{ li.style.zIndex=''; },400); })); };
   const render=()=>{ ul.innerHTML=''; A.rk.forEach((id,pos)=>{ const w=WEEKEND[id]; const li=h('li',{class:'ri','data-id':id},`<span class="medal">${medals[pos]}</span><span class="re">${w.e}</span><span>${w.t}</span><span class="handle"><button data-u="${pos}" aria-label="위로">▲</button><button data-d="${pos}" aria-label="아래로">▼</button></span><span class="grip">⠿</span>`); ul.appendChild(li); }); };
   render();
-  ul.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; let p, q; if(b.dataset.u!==undefined){ p=+b.dataset.u; q=p-1; } else { p=+b.dataset.d; q=p+1; } if(q<0||q>=A.rk.length) return; [A.rk[p],A.rk[q]]=[A.rk[q],A.rk[p]]; render(); if(q===0){ const [x,y]=centerOf(ul.children[0]); burst(x,y,['🥇','✨'],8); } updateCapsule(); });
+  ul.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; let p, q; if(b.dataset.u!==undefined){ p=+b.dataset.u; q=p-1; } else { p=+b.dataset.d; q=p+1; } if(q<0||q>=A.rk.length) return; const mv=A.rk[p]; [A.rk[p],A.rk[q]]=[A.rk[q],A.rk[p]]; flip(mv); if(q===0){ const [x,y]=centerOf(ul.children[0]); burst(x,y,['🥇','✨'],8); } updateCapsule(); });
   let dragEl=null, sy=0, startIdx=0, H=76;
   ul.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; const li=e.target.closest('.ri'); if(!li) return; dragEl=li; sy=e.clientY; startIdx=[...ul.children].indexOf(li); li.classList.add('drag'); li.setPointerCapture(e.pointerId); });
   ul.addEventListener('pointermove', e=>{ if(!dragEl) return; const dy=e.clientY-sy; dragEl.style.transform=`translateY(${dy}px) scale(1.03)`; const target=Math.max(0,Math.min(A.rk.length-1, startIdx+Math.round(dy/H))); [...ul.children].forEach((li,i)=>{ if(li===dragEl) return; let s=0; if(startIdx<target && i>startIdx && i<=target) s=-H; if(startIdx>target && i<startIdx && i>=target) s=H; li.style.transform=s?`translateY(${s}px)`:''; }); dragEl.dataset.t=target; });
-  const end=()=>{ if(!dragEl) return; const t=+(dragEl.dataset.t??startIdx); const id=A.rk.splice(startIdx,1)[0]; A.rk.splice(t,0,id); dragEl=null; render(); if(t===0){ const [x,y]=centerOf(ul.children[0]); burst(x,y,['🥇','🎉','✨'],12); } updateCapsule(); };
+  const end=()=>{ if(!dragEl) return; const t=+(dragEl.dataset.t??startIdx); const id=A.rk.splice(startIdx,1)[0]; A.rk.splice(t,0,id); dragEl.classList.remove('drag'); dragEl=null; flip(id); if(t===0){ const [x,y]=centerOf(ul.children[0]); burst(x,y,['🥇','🎉','✨'],12); } updateCapsule(); };
   ul.addEventListener('pointerup', end); ul.addEventListener('pointercancel', end);
   $('#ok',n).onclick=next; return n;
 },
@@ -866,26 +926,34 @@ function story(){
   S.push(()=>`<div class="kick">🔑 내 취향 키워드 3</div><div>${P.kws.map(k=>`<div class="kw"><span class="ke">${k.e}</span><div><div class="kt">${k.t}</div><div class="kb">${k.why}</div></div><span class="kn" data-count="${k.n}">0</span></div>`).join('')}</div><div class="why">오른쪽 숫자는 그 방향으로 쌓인 점수예요.</div>`);
   S.push(()=>{ const lt=MODE[P.lm].v, ht=P.pm? MODE[P.pm].v : null; return `<div class="kick">🧲 끌림과 질색의 공통점</div><div class="vsbox"><div class="vsb l"><div class="t">💖 담은 것</div><div class="e">${P.liked.slice(0,3).map(x=>x.e).join(' ')||'🤔'}</div><div class="d">${lt}</div></div><div class="vsb h"><div class="t">🙅 그냥 둔 것</div><div class="e">${P.passed.slice(0,3).map(x=>x.e).join(' ')||'🌈'}</div><div class="d">${ht||'거의 다 담으셔서 비교할 카드가 적어요'}</div></div></div><h2 style="font-size:25px">둘을 가르는 기준은<br>"${P.pv.cr}" 하나예요.</h2><p class="lede">${ht? `${lt}에는 시간이 녹고, ${ht}에는 손이 잘 안 가요. 제일 못 참는 것으로 ${josa(P.pv.t,'을/를')} 고르셨으니, 상품을 만들 때도 이 기준이 먼저 걸릴 거예요.` : `끌리는 게 많아도 ${josa(P.pv.t,'은/는')} 못 참는다고 고르셨어요. 넓게 담되 이 기준 하나는 지키는 쪽이에요.`}</p><div class="why">근거로 쓴 답: <b>담은 카드 ${P.liked.length}장, 그냥 둔 카드 ${P.passed.length}장, 못 참음 "${P.pv.t}"</b></div>`; });
   S.push(()=>`<div class="kick">💬 남들이 나한테 자꾸 묻는 것</div>${P.asks.map(x=>`<div><span class="askb">${x.a} ${x.q}</span></div>`).join('')}<h2 style="font-size:25px;margin-top:10px">이 질문이 자주 온다면<br>내 머릿속엔 이미<br>${josa(P.ask.asset,'이/가')} 있어요.</h2><p class="lede">친구들이 공짜로 묻는 그 답을 정리해 두면, 모르는 사람에게는 돈 내고 볼 이유가 돼요.</p><div class="why">근거로 쓴 답: <b>${P.asks.map(x=>'"'+x.q+'"').join(', ')}</b></div>`);
-  S.push(()=>`<div class="kick">🎨 내 취향 색 조합</div><div class="swatches"><div class="sw" style="background:${c1};color:${lum(c1,c1)<.55?'#fff':'#1a1030'}"><b>${P.cols[0].n}</b><span>${c1.toUpperCase()}</span></div><div class="sw" style="background:${c2};color:${lum(c2,c2)<.55?'#fff':'#1a1030'}"><b>${P.cols[1].n}</b><span>${c2.toUpperCase()}</span></div></div><div style="height:90px;border-radius:24px;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 20px 40px rgba(0,0,0,.4);margin-bottom:16px"></div><p class="lede">${josa(P.cols[0].n,'과/와')} ${josa(P.cols[1].n,'을/를')} 같이 고른 사람. 이 두 색은 나중에 만들 상품의 표지와 화면 색으로 그대로 써요.</p><div class="why">근거로 쓴 답: <b>끌리는 색 "${P.cols[0].n}", "${P.cols[1].n}"</b></div>`);
+  S.push(()=>{ const pl=palette(P.cols); return `<div class="kick">🎨 내 취향 색 조합</div><div class="pstrip">${pl.map(c=>`<i style="flex:${c.w};background:${c.c}"></i>`).join('')}</div><div class="plist">${pl.map((c,k)=>`<button class="prow${k===1?' on':''}" type="button"><span class="pdot" style="background:${c.c}"></span><span class="pnm"><small>${c.r} ${c.w}%</small><b>${c.n}</b></span><span class="phx">${c.c.toUpperCase()}</span><span class="ptp">💡 ${c.t}</span></button>`).join('')}</div><p class="lede" style="font-size:17px">고르신 ${josa(P.cols[0].n,'과/와')} ${P.cols[1].n}에 어울리는 색을 더해 다섯 가지로 짰어요. 색에 마우스를 올리거나 누르면 쓰는 법이 나와요.</p><div class="why">근거로 쓴 답: <b>끌리는 색 "${P.cols[0].n}", "${P.cols[1].n}"</b></div>`; });
   const SC = new Set();
   P.items.forEach((it,i)=>{ SC.add(S.length); S.push(()=>{ const x=it.more, y=whyFor(it); return `<div class="kick">💰 돈 되는 방향 ${i+1}/3</div><div class="item" data-tilt><div class="badge">${FORMS[it.f][0]} ${FORMS[it.f][1]}</div><h3>${it.t}</h3><p class="one">${it.w}</p></div><div class="isec"><h4>🎯 왜 나한테 맞냐면</h4><p>${y.s}</p><div class="src">근거로 쓴 답: ${y.w.join(', ')}</div></div><div class="isec"><h4>🛠️ 실제로 만드는 것</h4><ul>${x.mk.map(m=>`<li>${m}</li>`).join('')}</ul></div><div class="isec"><h4>🙋 누가 살까, 어디서 만날까</h4><p><b>${it.who}</b></p><p>만나는 곳: ${x.meet}</p></div><div class="isec"><h4>📅 첫 7일</h4><ol class="days"><li><b>1~2일</b><span>${x.d7[0]}</span></li><li><b>3~4일</b><span>${x.d7[1]}</span></li><li><b>5~7일</b><span>${x.d7[2]}</span></li></ol></div><div class="isec"><h4>🤖 AI는 여기에 씁니다</h4><ul>${x.ai.map(m=>`<li>${m}</li>`).join('')}</ul><div class="prompt"><span>이렇게 요청해 보세요</span>${x.pr}</div></div><div class="isec we"><h4>🤝 저희가 대신 만들어 드릴 수 있는 것</h4><p>${x.we}. 표지와 화면 색은 고르신 ${josa(P.cols[0].n,'과/와')} ${P.cols[1].n}에서 시작해요.</p></div>`; }); });
   if(fp){ const sim = similarity(P.S, fp.S); const share = sharedKw(P, fp); S.push(()=>`<div class="kick">🤝 친구와 취향 비교</div><div class="vsbox"><div class="vsb l"><div class="t">나</div><div class="e">${MODE[P.m1].e}</div><div class="d">${P.name}</div></div><div class="vsb h" style="background:rgba(143,155,255,.2);border-color:rgba(143,155,255,.5)"><div class="t">친구</div><div class="e">${MODE[fp.m1].e}</div><div class="d">${fp.name}</div></div></div><div class="stat"><span class="n" data-count="${sim}">0</span><span class="l">% 겹쳐요</span></div><div class="meter"><i data-w="${sim}"></i></div><p class="lede">${share.length? '둘 다 가진 방향: <b>'+share.join(', ')+'</b>' : '겹치는 방향이 적어요. 같이 만든다면 맡을 일이 서로 겹치지 않아요.'}</p><div class="why">둘이 고른 답의 점수 방향을 비교한 값이에요.</div>`); }
-  S.push(()=>`<div class="kick">🎁 여기까지가 무료 진단</div><h2 style="font-size:26px">${P.name}의 취향 카드</h2><div class="btnrow"><button class="cta" id="save">🖼️ 이미지 저장</button><button class="cta ghost" id="cmp">🤝 친구랑 비교</button></div><input class="linkbox" id="lb" readonly aria-label="비교 링크"><div class="endbox"><h4>🔍 다음 단계 ${REPORT_NAME}, 둘 중 골라요</h4><div class="plan"><div class="pn">📄 PDF 전자책</div><div class="pp">${REPORT_PRICE_PDF}</div><p>${REPORT_DESC_PDF}</p><button class="soon" disabled>준비 중이에요</button></div><div class="plan rec"><span class="rtag">추천</span><div class="pn">🎥 PDF 전자책 + 화상 컨설팅</div><div class="pp">${REPORT_PRICE_CALL}</div><p>${REPORT_DESC_CALL}</p><button class="soon" disabled>준비 중이에요</button></div><p class="credit">💡 ${REPORT_CREDIT}</p></div><div class="endbox"><h4>📌 오늘 뽑힌 아이템</h4>${P.items.map((it,i)=>`<p style="margin:0 0 6px"><b>${i+1}. ${it.t}</b> <span style="opacity:.75">${FORMS[it.f][1]}</span></p>`).join('')}</div><button class="cta ghost" id="again" style="height:52px;font-size:17px">🔄 처음부터 다시</button><p class="disc">고르신 답으로 만든 취향 카드예요. 성격 검사가 아니에요.</p>`);
+  S.push(()=>`<div class="kick">🎁 여기까지가 무료 진단</div><h2 style="font-size:26px;margin-bottom:12px">오늘 뽑힌 아이템 3</h2><div class="sumcard" style="background:linear-gradient(150deg,${c1},${c2})"><div class="sh"><span class="se">${MODE[P.m1].e}</span><div><div class="sn">${P.name}</div><div class="ss">${MODE[P.m1].v}에 마음이 가는 ${DOM[P.d1].n} 취향</div></div></div>${P.items.map((it,i)=>`<button class="sumrow" type="button" data-jump="${[...SC][i]}"><span class="no">${i+1}</span><span class="bd"><span class="fm">${FORMS[it.f][0]} ${FORMS[it.f][1]}</span><span class="tt">${it.t}</span><span class="ln">${it.w}</span></span><span class="go">›</span></button>`).join('')}<div class="sumtags">${P.kws.map(k=>`<span>${k.e} ${k.t}</span>`).join('')}<span><i class="cd" style="background:${c1}"></i>${P.cols[0].n}</span><span><i class="cd" style="background:${c2}"></i>${P.cols[1].n}</span></div></div><div class="endbox keep"><h4>💾 내 결과 간직하기</h4><p style="margin:0">회원가입 없이 저장돼요. 링크만 있으면 언제든 이 결과 그대로 다시 열려요.</p><div class="kgrid"><button class="cta wide" id="mylink" type="button">🔗 내 결과 링크 복사</button><button class="cta ghost" id="save" type="button">🖼️ 이미지 저장</button><button class="cta ghost" id="cmp" type="button">🤝 친구랑 비교</button>${navigator.share?'<button class="cta ghost wide" id="shr" type="button">📤 카톡이나 메시지로 보내기</button>':''}</div><input class="linkbox" id="lb" readonly aria-label="결과 링크"><p class="knote">✅ 이 브라우저에도 자동으로 저장했어요. 다음에 들어오면 첫 화면에 '지난 결과 다시 보기'가 떠요.</p></div><div class="endbox"><h4>🔍 다음 단계 ${REPORT_NAME}, 둘 중 골라요</h4><div class="plan"><div class="pn">📄 PDF 전자책</div><div class="pp">${REPORT_PRICE_PDF}</div><p>${REPORT_DESC_PDF}</p><button class="soon" disabled>준비 중이에요</button></div><div class="plan rec"><span class="rtag">추천</span><div class="pn">🎥 PDF 전자책 + 화상 컨설팅</div><div class="pp">${REPORT_PRICE_CALL}</div><p>${REPORT_DESC_CALL}</p><button class="soon" disabled>준비 중이에요</button></div><p class="credit">💡 ${REPORT_CREDIT}</p></div><button class="cta ghost" id="again" style="height:52px;font-size:17px">🔄 처음부터 다시</button><p class="disc">고르신 답으로 만든 취향 카드예요. 성격 검사가 아니에요.</p>`);
 
   const st = h('div',{class:'story',id:'story'});
-  st.innerHTML = `<div class="frame" id="frame"><div class="segs">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="shead"><span>${SERVICE_NAME}</span></div>${S.map((f,i)=>`<section class="slide${i===S.length-1?' scroll':''}${SC.has(i)?' scroll long':''}" data-i="${i}" style="background:${slideBg(i,c1,c2)}">${f()}</section>`).join('')}<div class="tapnote" id="tn">탭해서 넘기기 👉</div></div>`;
+  st.innerHTML = `<div class="frame" id="frame"><div class="segs">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="shead"><span>${SERVICE_NAME}</span></div>${S.map((f,i)=>`<section class="slide${i===S.length-1?' scroll':''}${SC.has(i)?' scroll long':''}" data-i="${i}" style="background:${slideBg(i,c1,c2)}">${f()}</section>`).join('')}<div class="tapnote" id="tn">탭해서 넘기기 👉</div></div><button class="snav prev" id="sprev" type="button" aria-label="이전 카드">‹</button><button class="snav next" id="snext" type="button" aria-label="다음 카드">›</button>`;
   document.body.appendChild(st);
   slides=[...st.querySelectorAll('.slide')]; cur=0; go(0);
   $('#frame').addEventListener('click', e=>{
+    const pr=e.target.closest('.prow'); if(pr){ pr.parentNode.querySelectorAll('.prow').forEach(x=>x.classList.toggle('on',x===pr)); return; }
+    const sj=e.target.closest('.sumrow'); if(sj){ go(+sj.dataset.jump); return; }
+    const sg=e.target.closest('.segs i'); if(sg){ go([...sg.parentNode.children].indexOf(sg)); return; }
     if(e.target.closest('button,input,a')) return; const fl=e.target.closest('.flip'); if(fl && !fl.classList.contains('go')) return;
     const r=$('#frame').getBoundingClientRect();
     if(cur===slides.length-1 && e.clientX-r.left > r.width*0.3) return;
     if(e.clientX-r.left < r.width*0.3) go(cur-1); else go(cur+1);
   });
+  $('#sprev').onclick=()=>go(cur-1); $('#snext').onclick=()=>go(cur+1);
+  $('#frame').addEventListener('mouseover', e=>{ const pr=e.target.closest('.prow'); if(pr && matchMedia('(hover:hover)').matches) pr.parentNode.querySelectorAll('.prow').forEach(x=>x.classList.toggle('on',x===pr)); });
   document.addEventListener('keydown', e=>{ if(!$('#story')) return; if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
   $('#flip').addEventListener('click', ()=>flipName());
   $('#save').onclick = saveImage;
   $('#cmp').onclick = copyLink;
+  $('#mylink').onclick = copyMine;
+  if($('#shr')) $('#shr').onclick = shareMine;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({a:encodeAnswers(A), n:P.name, t:Date.now()})); }catch(e){}
   $('#again').onclick = ()=>{ location.hash=''; location.reload(); };
   st.querySelectorAll('[data-tilt]').forEach(el=>tilt(el,10));
 }
@@ -898,6 +966,7 @@ function go(i){
   s.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count, 1300));
   s.querySelectorAll('[data-w]').forEach(el=>{ el.style.width='0'; setTimeout(()=>el.style.width=el.dataset.w+'%',60); });
   if(s.querySelector('#flip')) setTimeout(flipName, RM?0:900);
+  if($('#sprev')){ $('#sprev').disabled = i===0; $('#snext').disabled = i===slides.length-1; }
   $('#tn').style.display = i===slides.length-1? 'none':''; $('#tn').classList.toggle('solid', s.classList.contains('long')); $('#tn').textContent = s.classList.contains('long')? '아래로 내려 읽고, 탭해서 넘기기 👉' : '탭해서 넘기기 👉';
   if(i>0 && !RM && !s.querySelector('#flip')){ const r=$('#frame').getBoundingClientRect(); if(i===1) burst(r.left+r.width/2, r.top+140, ['👀','✨'],8); }
 }
@@ -918,6 +987,17 @@ function sharedKw(p,q){ const out=[]; const td=x=>topOf(x.S.dom).slice(0,3).map(
 
 /* 공유 */
 function shareUrl(){ return location.href.split('#')[0] + '#f=' + encodeAnswers(A); }
+const SAVE_KEY = 'naeil_last_result';
+function myUrl(){ return location.href.split('#')[0] + '#r=' + encodeAnswers(A); }
+function copyMine(){
+  const url = myUrl(); const lb=$('#lb'); lb.value=url; lb.style.display='block';
+  const ok=()=>toast('내 결과 링크를 복사했어요. 메모장이나 카톡 나에게 보내기에 붙여 두세요 🔗');
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(ok,()=>{ lb.select(); toast('링크를 길게 눌러 복사해 주세요'); }); }
+  else { lb.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('링크를 길게 눌러 복사해 주세요'); } }
+}
+function shareMine(){ navigator.share({title:SERVICE_NAME+' 내 취향 결과', text:P.name+' 취향과 돈 되는 아이템 3개', url:myUrl()}).catch(()=>{}); }
+function savedResult(){ try{ const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(o&&o.a){ decodeAnswers(o.a); return o; } }catch(e){} return null; }
+function openSaved(code){ try{ const o=decodeAnswers(code); Object.assign(A,o); $('#top').classList.add('hide'); story(); return true; }catch(e){ return false; } }
 function copyLink(){
   const url = shareUrl(); const lb=$('#lb'); lb.value=url; lb.style.display='block';
   const ok=()=>toast('비교 링크를 복사했어요. 친구에게 보내 보세요 🤝');
@@ -965,7 +1045,7 @@ function saveImage(e){
   if(e){ const [x,y]=centerOf(e.currentTarget); burst(x,y,['🖼️','✨','💾'],12); }
 }
 
-start();
+(function boot(){ const m = location.hash.match(/^#r=([^&]+)/); if(m && openSaved(m[1])) return; start(); })();
 </script>
 </body>
 </html>

@@ -19,10 +19,11 @@ const REPORT_NAME  = "AX 설계";
 <meta property="og:title" content="내일짓기, AI 풀서비스 | 디지트">
 <meta property="og:description" content="질문 10개로 지금 가진 경험과 시간에 맞는 AI 활용법과 돈 버는 방향을 찾고, 제작과 운영까지 돕는 디지트의 AI 풀서비스.">
 <meta property="og:url" content="https://digitart.kr/ai/">
-<meta property="og:image" content="https://digitart.kr/img/25_og_share_1200.jpg">
+<meta property="og:image" content="https://digitart.kr/ai/og_naeil_1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitart.kr/ai/og_naeil_1200.jpg">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -124,6 +125,9 @@ ul.ck li::before{content:""; position:absolute; left:2px; top:11px; width:14px; 
 .plan .ph{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--line)}
 .plan .pn{font-size:28px; font-weight:800}
 .plan .pt{font-size:17px; color:var(--mute); margin-top:2px}
+.mtag{display:inline-block; margin-left:10px; font-size:16px; font-weight:800; color:#111; background:var(--acc); border-radius:999px; padding:3px 12px; vertical-align:5px}
+.mnote{margin-top:22px; padding:18px 22px; border-radius:14px; border:1px solid rgba(255,212,0,.45); background:var(--acc-soft); font-size:19px; line-height:1.6; color:var(--ink); max-width:880px}
+.mnote b{color:var(--acc)}
 .plan .pp{font-size:30px; font-weight:800; color:var(--acc); white-space:nowrap; text-align:right}
 .plan .pp small{display:block; font-size:16px; color:var(--mute); font-weight:600}
 .pl{list-style:none; padding:0; margin:18px 0 0; flex:1}
@@ -290,7 +294,7 @@ body{padding-top:88px}
       <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3h10l5 5v15H6z" fill="none" stroke="#ffd400" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 13h7M10 17h7" stroke="#ffd400" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <h3>{{rep}}</h3>
       <div class="pr">39,000원<small>부터</small></div>
-      <p>PDF 전자책과 PDF 전자책 + 화상 컨설팅 중 선택, 30일 안 제작 계약 시 차감</p>
+      <p>내 답으로 따로 만드는 맞춤 PDF 전자책, 화상 컨설팅 더하기 선택, 30일 안 제작 계약 시 차감</p>
     </div>
     <div class="farrow"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="#5a5d62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="fstep">
@@ -347,9 +351,10 @@ body{padding-top:88px}
 <section><div class="wrap">
   <div class="sh"><span class="n">2</span><h2>{{rep|으로로}} 아이템 하나와 첫 30일을 정합니다</h2></div>
   <p class="sub">무료 진단에서 찾은 방향으로 아이템 하나를 정하고, 내 일에 AI를 들이는 방법과 첫 30일 실행 계획을 짭니다. 1순위와 안 될 이유는 디지트가 직접 확인합니다. PDF 전자책과 PDF 전자책 + 화상 컨설팅 중 고르시면 됩니다.</p>
+  <p class="mnote"><b>PDF 전자책은 한 분마다 따로 만듭니다.</b> 무료 진단 답과 심화 질문 20개 답을 넣어 그분의 하루 일과, 쓰는 도구, 가진 재료, 한 주 시간에 맞춘 내용으로 채웁니다. 아이템 비교, 30일 실행표, AI 요청 문장 20개까지 모두 그 답을 바탕으로 씁니다.</p>
   <div class="plans">
     <div class="plan">
-      <div class="ph"><div><div class="pn">PDF 전자책</div><div class="pt">리포트와 자료를 받아 혼자 진행</div></div><div class="pp">39,000원<small>첫 달 20건까지</small></div></div>
+      <div class="ph"><div><div class="pn">PDF 전자책<span class="mtag">1인 맞춤</span></div><div class="pt">내 답으로 따로 만든 리포트를 받아 혼자 진행</div></div><div class="pp">39,000원<small>첫 달 20건까지</small></div></div>
       <ul class="pl">
         <li><b>심화 질문 20개</b><span>웹에서 약 20분. 하루 일과, 지금 쓰는 도구, 가진 재료를 묻습니다</span></li>
         <li><b>{{rep}} 리포트 PDF 20~25쪽</b><span>아이템 3개 비교 뒤 1개 확정과 안 될 이유, 만들 것 설계서, 30일 실행표</span></li>

@@ -14,10 +14,11 @@
 <meta property="og:title" content="취향 저격 무료 진단 | 내일짓기">
 <meta property="og:description" content="질문에 답하며 내 취향을 담으면, 지금 시작할 AI 활용법과 돈 되는 방향 세 가지를 바로 보여 주는 무료 진단.">
 <meta property="og:url" content="https://digitart.kr/ai/test/">
-<meta property="og:image" content="https://digitart.kr/img/25_og_share_1200.jpg">
+<meta property="og:image" content="https://digitart.kr/ai/test/og_naeil_test_1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitart.kr/ai/test/og_naeil_test_1200.jpg">
 <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <style>
 :root{
@@ -358,6 +359,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 .plan.rec{background:rgba(255,224,102,.1);border-color:rgba(255,224,102,.7)}
 .plan .rtag{position:absolute;top:12px;right:12px;font-size:16px;font-weight:800;color:#1a1030;background:#ffe066;border-radius:99px;padding:1px 10px}
 .plan .pn{font-size:18px;font-weight:800}
+.mtag{display:inline-block;margin-left:6px;font-size:15px;font-weight:800;color:#1a1030;background:#9ef0c9;border-radius:99px;padding:1px 9px;vertical-align:2px}
 .plan .pp{font-size:28px;font-weight:900;letter-spacing:-.03em;margin:2px 0 4px}
 .plan p{margin:0 0 10px}
 .endbox .credit{margin:12px 0 0;font-weight:700;color:#fff}
@@ -410,8 +412,8 @@ const SERVICE_NAME = '내일짓기';
 const REPORT_NAME = 'AX 설계';
 const REPORT_PRICE_PDF = '39,000원';
 const REPORT_PRICE_CALL = '99,000원';
-const REPORT_DESC_PDF = '이 아이템으로 내 일에 AI 들이는 방법과 30일 계획을 PDF로 받아요.';
-const REPORT_DESC_CALL = 'PDF 전자책을 받고, 디지트와 화상 60분 동안 계획을 같이 확정해요.';
+const REPORT_DESC_PDF = '오늘 진단 답과 심화 질문 20개 답을 넣어, 내 일과 시간과 가진 재료에 맞춘 AI 활용법과 30일 계획을 한 사람 몫으로 따로 만들어 드려요.';
+const REPORT_DESC_CALL = '나만의 맞춤 PDF 전자책을 받고, 디지트와 화상 60분 동안 계획을 같이 확정해요.';
 const REPORT_CREDIT = '30일 안 제작 계약 시 낸 금액 차감';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -647,10 +649,41 @@ const A = {sw:[],vs:[],sv:[],it:50,mn:[],rk:[0,1,2,3,4],pv:-1,ak:[],cl:[],hr:5};
 let step = -1;
 const TOTAL = 10;
 let friend = null;
+
+/* 결과 링크: 답을 숫자로 촘촘히 담아 20자 안팎으로 만든다(앞에 '1'). 예전 긴 링크(eyJ...)도 그대로 읽는다 */
+const B62='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const FACT=[24,6,2,1,1];
+function encodeAnswers(o){
+  const P=[]; const put=(v,r)=>{ v=Math.max(0,Math.min(r-1,v|0)); P.push([v,r]); };
+  const list=(a,max,n)=>{ a=(a||[]).slice(0,max); put(a.length,max+1); a.forEach(x=>put(x,n)); };
+  for(let i=0;i<8;i++) put(o.sw[i]==null?2:o.sw[i],3);
+  for(let i=0;i<4;i++) put(o.vs[i]==null?2:o.vs[i],3);
+  list(o.sv,4,12); put(o.it,101); list(o.mn,3,10);
+  const rest=[0,1,2,3,4]; let lc=0; (o.rk||[0,1,2,3,4]).slice(0,5).forEach((x,i)=>{ const j=rest.indexOf(x); lc+=(j<0?0:j)*FACT[i]; if(j>=0) rest.splice(j,1); }); put(lc,120);
+  put((o.pv==null?-1:o.pv)+1,7); list(o.ak,2,8); list(o.cl,2,10); put(o.hr,16);
+  if(o.dk==null) put(0,2); else { put(1,2); P.push([o.dk>>>0,4294967296]); }
+  let n=0n; for(let i=P.length-1;i>=0;i--) n=n*BigInt(P[i][1])+BigInt(P[i][0]);
+  let t=''; do{ t=B62[Number(n%62n)]+t; n/=62n; }while(n>0n);
+  return '1'+t;
+}
+function decodeAnswers(t){
+  if(/^1[0-9a-zA-Z]+$/.test(t)){
+    let n=0n; for(const ch of t.slice(1)){ const k=B62.indexOf(ch); if(k<0) throw 0; n=n*62n+BigInt(k); }
+    const get=r=>{ const v=Number(n%BigInt(r)); n/=BigInt(r); return v; };
+    const list=(max,r)=>{ const L=get(max+1), a=[]; for(let i=0;i<L;i++) a.push(get(r)); return a; };
+    const o={sw:[],vs:[]};
+    for(let i=0;i<8;i++){ const v=get(3); if(v<2) o.sw[i]=v; }
+    for(let i=0;i<4;i++){ const v=get(3); if(v<2) o.vs[i]=v; }
+    o.sv=list(4,12); o.it=get(101); o.mn=list(3,10);
+    let lc=get(120); const rest=[0,1,2,3,4]; o.rk=FACT.map(f=>{ const j=Math.floor(lc/f); lc%=f; return rest.splice(Math.min(j,rest.length-1),1)[0]; });
+    o.pv=get(7)-1; o.ak=list(2,8); o.cl=list(2,10); o.hr=get(16)||5;
+    if(get(2)) o.dk=Number(n%4294967296n);
+    return o;
+  }
+   t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const o = JSON.parse(decodeURIComponent(escape(atob(t)))); if(!Array.isArray(o.sw)||!Array.isArray(o.rk)) throw 0; return o;
+}
 try{ const m = location.hash.match(/[#&]f=([^&]+)/); if(m) friend = decodeAnswers(m[1]); }catch(e){ friend = null; }
 
-function encodeAnswers(o){ const s = JSON.stringify(o); return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function decodeAnswers(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const o = JSON.parse(decodeURIComponent(escape(atob(t)))); if(!Array.isArray(o.sw)||!Array.isArray(o.rk)) throw 0; return o; }
 
 /* 이펙트 */
 function burst(x, y, emojis, n=12){
@@ -1020,7 +1053,7 @@ function story(){
   const SC = new Set();
   P.items.forEach((it,i)=>{ SC.add(S.length); S.push(()=>{ const x=it.more, y=whyFor(it); return `<div class="kick">💰 돈 되는 방향 ${i+1}/3</div><div class="item" data-tilt><div class="badge">${FORMS[it.f][0]} ${FORMS[it.f][1]}</div><h3>${it.t}</h3><p class="one">${it.w}</p></div><div class="isec"><h4>🎯 왜 나한테 맞냐면</h4><p>${y.s}</p><ul class="hooks">${hooksFor(it).map(k=>`<li><span class="hq">📌 ${k.q}</span><span class="hu">→ ${k.u}</span></li>`).join('')}</ul></div><div class="isec"><h4>🛠️ 실제로 만드는 것</h4><ul>${x.mk.map(m=>`<li>${m}</li>`).join('')}</ul></div><div class="isec"><h4>🙋 누가 살까, 어디서 만날까</h4><p><b>${it.who}</b></p><p>만나는 곳: ${x.meet}</p></div>${(()=>{ const wf=weekFor(it); return `<div class="isec"><h4>🗓️ 내 첫 주 시간표 (한 주 ${A.hr}시간)</h4><ol class="wk">${wf.ses.map(s=>`<li class="${s.we?'we2':''}"><span class="wd">${s.d}<small>${s.t}, ${fmtMin(s.m)}</small></span><span>${s.k}</span></li>`).join('')}</ol><p class="wknote">${josa(VS[0][wf.night?'a':'b'].t,'을/를')} 고르셔서 ${wf.night?'밤':'아침'} 시간에 잡았어요.${wf.left.length?' 시간이 모자라 남은 일('+wf.left.join(', ')+')은 둘째 주로 넘겨요.':''}</p></div>`; })()}<div class="isec"><h4>🤖 AI는 여기에 씁니다</h4><ul>${x.ai.map(m=>`<li>${m}</li>`).join('')}</ul><div class="prompt"><span>이렇게 요청해 보세요</span>${x.pr}</div></div><div class="isec"><h4>✍️ 첫 판매 글 초안</h4><div class="sales"><b>${it.t}</b>${salesFor(it)}</div><button class="cpy" type="button" data-copy="${i}">📋 글 복사</button></div><div class="isec we"><h4>🤝 저희가 대신 만들어 드릴 수 있는 것</h4><p>${x.we}. 표지와 화면 색은 고르신 ${josa(P.cols[0].n,'과/와')} ${P.cols[1].n}에서 시작해요.</p></div>`; }); });
   if(fp){ const sim = similarity(P.S, fp.S); const share = sharedKw(P, fp); S.push(()=>`<div class="kick">🤝 친구와 취향 비교</div><div class="vsbox"><div class="vsb l"><div class="t">나</div><div class="e">${MODE[P.m1].e}</div><div class="d">${P.name}</div></div><div class="vsb h" style="background:rgba(143,155,255,.2);border-color:rgba(143,155,255,.5)"><div class="t">친구</div><div class="e">${MODE[fp.m1].e}</div><div class="d">${fp.name}</div></div></div><div class="stat"><span class="n" data-count="${sim}">0</span><span class="l">% 겹쳐요</span></div><div class="meter"><i data-w="${sim}"></i></div><p class="lede">${share.length? '둘 다 가진 방향: <b>'+share.join(', ')+'</b>' : '겹치는 방향이 적어요. 같이 만든다면 맡을 일이 서로 겹치지 않아요.'}</p><div class="why">둘이 고른 답의 점수 방향을 비교한 값이에요.</div>`); }
-  S.push(()=>`<div class="kick">🎁 여기까지가 무료 진단</div><h2 style="font-size:26px;margin-bottom:12px">오늘 뽑힌 아이템 3</h2><div class="sumcard" style="background:linear-gradient(150deg,${c1},${c2})"><div class="sh"><span class="se">${MODE[P.m1].e}</span><div><div class="sn">${P.name}</div><div class="ss">${MODE[P.m1].v}에 마음이 가는 ${DOM[P.d1].n} 취향</div></div></div>${P.items.map((it,i)=>`<button class="sumrow" type="button" data-jump="${[...SC][i]}"><span class="no">${i+1}</span><span class="bd"><span class="fm">${FORMS[it.f][0]} ${FORMS[it.f][1]}</span><span class="tt">${it.t}</span><span class="ln">${it.w}</span></span><span class="go">›</span></button>`).join('')}<div class="sumtags">${P.kws.map(k=>`<span>${k.e} ${k.t}</span>`).join('')}<span><i class="cd" style="background:${c1}"></i>${P.cols[0].n}</span><span><i class="cd" style="background:${c2}"></i>${P.cols[1].n}</span></div></div><div class="endbox keep"><h4>💾 내 결과 간직하기</h4><p style="margin:0">회원가입 없이 저장돼요. 링크만 있으면 언제든 이 결과 그대로 다시 열려요.</p><div class="kgrid"><button class="cta wide" id="mylink" type="button">🔗 내 결과 링크 복사</button><button class="cta ghost" id="save" type="button">🖼️ 이미지 저장</button><button class="cta ghost" id="cmp" type="button">🤝 친구랑 비교</button>${navigator.share?'<button class="cta ghost wide" id="shr" type="button">📤 카톡이나 메시지로 보내기</button>':''}</div><input class="linkbox" id="lb" readonly aria-label="결과 링크"><p class="knote">✅ 이 브라우저에도 자동으로 저장했어요. 다음에 들어오면 첫 화면에 '지난 결과 다시 보기'가 떠요.</p></div><div class="endbox"><h4>🔍 다음 단계 ${REPORT_NAME}, 둘 중 골라요</h4><div class="plan"><div class="pn">📄 PDF 전자책</div><div class="pp">${REPORT_PRICE_PDF}</div><p>${REPORT_DESC_PDF}</p><button class="soon" disabled>준비 중이에요</button></div><div class="plan rec"><span class="rtag">추천</span><div class="pn">🎥 PDF 전자책 + 화상 컨설팅</div><div class="pp">${REPORT_PRICE_CALL}</div><p>${REPORT_DESC_CALL}</p><button class="soon" disabled>준비 중이에요</button></div><p class="credit">💡 ${REPORT_CREDIT}</p></div><button class="cta ghost" id="again" style="height:52px;font-size:17px">🔄 처음부터 다시</button><p class="disc">고르신 답으로 만든 취향 카드예요. 성격 검사가 아니에요.</p>`);
+  S.push(()=>`<div class="kick">🎁 여기까지가 무료 진단</div><h2 style="font-size:26px;margin-bottom:12px">오늘 뽑힌 아이템 3</h2><div class="sumcard" style="background:linear-gradient(150deg,${c1},${c2})"><div class="sh"><span class="se">${MODE[P.m1].e}</span><div><div class="sn">${P.name}</div><div class="ss">${MODE[P.m1].v}에 마음이 가는 ${DOM[P.d1].n} 취향</div></div></div>${P.items.map((it,i)=>`<button class="sumrow" type="button" data-jump="${[...SC][i]}"><span class="no">${i+1}</span><span class="bd"><span class="fm">${FORMS[it.f][0]} ${FORMS[it.f][1]}</span><span class="tt">${it.t}</span><span class="ln">${it.w}</span></span><span class="go">›</span></button>`).join('')}<div class="sumtags">${P.kws.map(k=>`<span>${k.e} ${k.t}</span>`).join('')}<span><i class="cd" style="background:${c1}"></i>${P.cols[0].n}</span><span><i class="cd" style="background:${c2}"></i>${P.cols[1].n}</span></div></div><div class="endbox keep"><h4>💾 내 결과 간직하기</h4><p style="margin:0">회원가입 없이 저장돼요. 링크만 있으면 언제든 이 결과 그대로 다시 열려요.</p><div class="kgrid"><button class="cta wide" id="mylink" type="button">🔗 내 결과 링크 복사</button><button class="cta ghost" id="save" type="button">🖼️ 이미지 저장</button><button class="cta ghost" id="cmp" type="button">🤝 친구랑 비교</button>${navigator.share?'<button class="cta ghost wide" id="shr" type="button">📤 카톡이나 메시지로 보내기</button>':''}</div><input class="linkbox" id="lb" readonly aria-label="결과 링크"><p class="knote">✅ 이 브라우저에도 자동으로 저장했어요. 다음에 들어오면 첫 화면에 '지난 결과 다시 보기'가 떠요.</p></div><div class="endbox"><h4>🔍 다음 단계 ${REPORT_NAME}, 둘 중 골라요</h4><div class="plan"><div class="pn">📄 PDF 전자책<span class="mtag">나만의 맞춤</span></div><div class="pp">${REPORT_PRICE_PDF}</div><p>${REPORT_DESC_PDF}</p><button class="soon" disabled>준비 중이에요</button></div><div class="plan rec"><span class="rtag">추천</span><div class="pn">🎥 PDF 전자책 + 화상 컨설팅</div><div class="pp">${REPORT_PRICE_CALL}</div><p>${REPORT_DESC_CALL}</p><button class="soon" disabled>준비 중이에요</button></div><p class="credit">💡 ${REPORT_CREDIT}</p></div><button class="cta ghost" id="again" style="height:52px;font-size:17px">🔄 처음부터 다시</button><p class="disc">고르신 답으로 만든 취향 카드예요. 성격 검사가 아니에요.</p>`);
 
   const st = h('div',{class:'story',id:'story'});
   st.innerHTML = `<div class="frame" id="frame"><div class="segs">${S.map(()=>'<i><b></b></i>').join('')}</div><div class="shead"><span>${SERVICE_NAME}</span></div>${S.map((f,i)=>`<section class="slide${i===S.length-1?' scroll':''}${SC.has(i)?' scroll long':''}" data-i="${i}" style="background:${slideBg(i,c1,c2)}">${f()}</section>`).join('')}<div class="tapnote" id="tn">탭해서 넘기기 👉</div></div><button class="snav prev" id="sprev" type="button" aria-label="이전 카드">‹</button><button class="snav next" id="snext" type="button" aria-label="다음 카드">›</button>`;

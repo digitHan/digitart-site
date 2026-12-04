@@ -352,7 +352,7 @@ const REPORT_NAME = 'AX 설계';
 const REPORT_PRICE_PDF = '39,000원';
 const REPORT_PRICE_CALL = '99,000원';
 const REPORT_DESC_PDF = '이 아이템으로 내 일에 AI 들이는 방법과 30일 계획을 PDF로 받아요.';
-const REPORT_DESC_CALL = 'PDF 전자책에 더해 디지트와 화상 60분으로 계획을 확정해요.';
+const REPORT_DESC_CALL = 'PDF 전자책을 받고, 디지트와 화상 60분 동안 계획을 같이 확정해요.';
 const REPORT_CREDIT = '30일 안 제작 계약 시 낸 금액 차감';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -607,7 +607,7 @@ function start(){
         <span class="fl" style="left:74%;top:112px;animation-delay:-1.5s">🌿</span>
       </div>
       <h1>3분이면<br><em>내 취향이 들켜요</em> 👀</h1>
-      <p>고르고, 담고, 끌어 보세요. 끌리는 것과 못 참는 것을 엮어서 나만 아는 취향 카드와 <b>돈 되는 아이템 3개</b>를 뽑아 드려요.</p>
+      <p>카드를 담고 막대를 밀며 답해 주세요. 끌리는 것과 못 참는 것을 엮어 취향 카드와 <b>돈 되는 아이템 3개</b>를 뽑아 드려요.</p>
       <div class="chips"><span class="chip">🍯 취향 담기</span><span class="chip">⚡ 이거 vs 저거</span><span class="chip">🧾 영수증</span><span class="chip">💢 못 참음</span><span class="chip">🎨 색 섞기</span></div>
       <button class="cta" id="go">시작하기 ✨</button>
       <div class="lock">🔒 답은 이 화면 밖으로 나가지 않아요</div>
@@ -623,7 +623,7 @@ const QS = [
 () => {
   $('#top').classList.remove('hide');
   const n = h('div',{class:'screen'});
-  n.innerHTML = qhead('🍯','끌리는 카드만 취향 병에 담아 주세요','카드가 한 장씩 떨어져요. 끌리면 담기, 아니면 그냥 둘래. 모두 8장이에요.') + `<div class="fdeck" id="fdeck"></div><p class="hint">카드를 아래 병 쪽으로 끌어 내려도 담겨요 👇</p><div class="jarrow"><div class="pile"><div class="pstack" id="pst"></div><div class="pcount" id="pc">그냥 둔 카드 0</div></div><div class="jar" id="jar"><div class="jneck"></div><div class="jbody"><div class="jfill" id="jf"></div><div class="jin" id="jin"></div></div><div class="jcount" id="jc">담은 카드 0</div></div></div><button class="cta" id="bKeep">💖 담기</button><button class="skip" id="bSkip">그냥 둘래</button>`;
+  n.innerHTML = qhead('🍯','끌리는 카드만 취향 병에 담아 주세요','카드가 한 장씩 내려와요. 끌리면 담기, 아니면 그냥 둘래를 눌러요. 모두 8장이에요.') + `<div class="fdeck" id="fdeck"></div><p class="hint">카드를 아래 병 쪽으로 끌어 내려도 담겨요 👇</p><div class="jarrow"><div class="pile"><div class="pstack" id="pst"></div><div class="pcount" id="pc">그냥 둔 카드 0</div></div><div class="jar" id="jar"><div class="jneck"></div><div class="jbody"><div class="jfill" id="jf"></div><div class="jin" id="jin"></div></div><div class="jcount" id="jc">담은 카드 0</div></div></div><button class="cta" id="bKeep">💖 담기</button><button class="skip" id="bSkip">그냥 둘래</button>`;
   const deck=$('#fdeck',n), jar=$('#jar',n), jin=$('#jin',n), pst=$('#pst',n);
   let idx=0, busy=false, kept=0, left=0;
   const spawn=()=>{ deck.innerHTML=''; if(idx>=SWIPE.length) return; const c=SWIPE[idx]; const el=h('div',{class:'card fcard',style:`background:${c.g};color:#1d1530`},`<span class="cnum">${idx+1}/${SWIPE.length}</span><div class="big">${c.e}</div><div class="ct">${c.t}</div><div class="cs">${c.s}</div>`); deck.appendChild(el); bind(el); };
@@ -656,7 +656,7 @@ const QS = [
   let r = 0;
   const draw = () => {
     const v = VS[r];
-    n.innerHTML = qhead('⚡','이거 vs 저거, 더 나다운 쪽은?','둘 중 하나를 바로 눌러 주세요. 고민하면 지는 거예요. 4판 연속.') + `<div class="timer"><i></i></div><div class="vswrap"><button class="vs press" data-k="0" style="background:linear-gradient(135deg,#ffd1e0,#ff8fb1);color:#2a1030"><span class="e">${v.a.e}</span><span>${v.a.t}<small>${v.a.s}</small></span></button><div class="vsmid"><b>VS</b></div><button class="vs press" data-k="1" style="background:linear-gradient(135deg,#d6dcff,#8f9bff);color:#141a40"><span class="e">${v.b.e}</span><span>${v.b.t}<small>${v.b.s}</small></span></button></div><div class="dots">${VS.map((_,i)=>`<i class="${i===r?'on':''}"></i>`).join('')}</div>`;
+    n.innerHTML = qhead('⚡','이거 vs 저거, 더 나다운 쪽은?','둘 중 하나를 바로 눌러 주세요. 고민하면 지는 거예요. 모두 4판이에요.') + `<div class="timer"><i></i></div><div class="vswrap"><button class="vs press" data-k="0" style="background:linear-gradient(135deg,#ffd1e0,#ff8fb1);color:#2a1030"><span class="e">${v.a.e}</span><span>${v.a.t}<small>${v.a.s}</small></span></button><div class="vsmid"><b>VS</b></div><button class="vs press" data-k="1" style="background:linear-gradient(135deg,#d6dcff,#8f9bff);color:#141a40"><span class="e">${v.b.e}</span><span>${v.b.t}<small>${v.b.s}</small></span></button></div><div class="dots">${VS.map((_,i)=>`<i class="${i===r?'on':''}"></i>`).join('')}</div>`;
     n.querySelectorAll('.vs').forEach(b=>b.onclick=e=>{
       if(n.dataset.lock) return; n.dataset.lock=1;
       const k=+b.dataset.k; A.vs[r]=k;
@@ -693,7 +693,7 @@ const QS = [
 /* 5 돈 나간 곳 영수증 */
 () => {
   const n = h('div',{class:'screen'});
-  n.innerHTML = qhead('🧾','지난 한 달, 내 돈이 자주 나간 곳에 체크해 주세요','영수증 줄을 누르면 도장이 쾅 찍혀요. 여러 개 가능, 3개까지.') + `<div class="receipt"><div class="rhead">내 지출 영수증</div><div class="rsub">지난 한 달</div><div class="rguide">👇 해당하는 줄을 눌러 주세요</div>${MONEY.map((m,i)=>`<button class="rrow" data-i="${i}"><span class="rb">✓</span><span>${m.e} ${m.t}</span><span class="rstamp">나갔음</span></button>`).join('')}<div class="rtotal"><span>체크한 곳</span><span id="rt">0곳</span></div></div><button class="cta" id="ok" disabled>다 체크했어요</button>`;
+  n.innerHTML = qhead('🧾','지난 한 달, 내 돈이 자주 나간 곳에 체크해 주세요','영수증 줄을 누르면 도장이 쾅 찍혀요. 3개까지 고를 수 있어요.') + `<div class="receipt"><div class="rhead">내 지출 영수증</div><div class="rsub">지난 한 달</div><div class="rguide">👇 해당하는 줄을 눌러 주세요</div>${MONEY.map((m,i)=>`<button class="rrow" data-i="${i}"><span class="rb">✓</span><span>${m.e} ${m.t}</span><span class="rstamp">나갔음</span></button>`).join('')}<div class="rtotal"><span>체크한 곳</span><span id="rt">0곳</span></div></div><button class="cta" id="ok" disabled>다 체크했어요</button>`;
   n.querySelectorAll('.rrow').forEach(t=>t.onclick=()=>{
     const i=+t.dataset.i; const at=A.mn.indexOf(i);
     if(at>=0){ A.mn.splice(at,1); t.classList.remove('on'); }
@@ -706,7 +706,7 @@ const QS = [
 /* 6 주말 순위 드래그 */
 () => {
   const n = h('div',{class:'screen'});
-  n.innerHTML = qhead('🗓️','자유로운 주말 하루, 하고 싶은 순서대로 줄 세워 주세요','항목을 끌어 옮기거나 ▲▼를 눌러요. 맨 위가 1등.') + `<ul class="rank" id="rank"></ul><button class="cta" id="ok">이 순서예요</button>`;
+  n.innerHTML = qhead('🗓️','약속 없는 주말 하루, 하고 싶은 순서대로 줄 세워 주세요','항목을 끌어 옮기거나 ▲▼를 눌러요. 맨 위가 1등.') + `<ul class="rank" id="rank"></ul><button class="cta" id="ok">이 순서예요</button>`;
   const ul=$('#rank',n); const medals=['🥇','🥈','🥉','4','5'];
   const render=()=>{ ul.innerHTML=''; A.rk.forEach((id,pos)=>{ const w=WEEKEND[id]; const li=h('li',{class:'ri','data-id':id},`<span class="medal">${medals[pos]}</span><span class="re">${w.e}</span><span>${w.t}</span><span class="handle"><button data-u="${pos}" aria-label="위로">▲</button><button data-d="${pos}" aria-label="아래로">▼</button></span><span class="grip">⠿</span>`); ul.appendChild(li); }); };
   render();
@@ -811,12 +811,12 @@ function profile(a){
 /* 아이템마다 '왜 나한테' 문장: 고른 답 중 이 아이템의 분야, 방식과 이어진 것만 엮는다 */
 function strHash(t){ let x=2166136261; for(let i=0;i<t.length;i++){ x^=t.charCodeAt(i); x=Math.imul(x,16777619); } return x>>>0; }
 const MODE_WHY = {
-  maker:['손으로 먼저 만들어 보는 쪽에 점수가 몰려서, 계획서보다 시제품 하나로 시작하는 이 아이템이 맞아요.','직접 만들어 봐야 직성이 풀리는 편이라, 첫 결과물이 손에 잡히는 이 아이템과 잘 맞아요.'],
-  curator:['좋은 걸 골라 건네는 눈이 점수로 드러나서, 고르는 기준 자체가 상품이 되는 아이템이에요.','남보다 먼저 좋은 걸 알아보는 쪽이라, 고른 이유를 보여 주는 이 아이템이 잘 맞아요.'],
+  maker:['손으로 먼저 만들어 보는 쪽에 점수가 몰려서, 계획서보다 시제품 하나로 시작하는 이 아이템이 맞아요.','직접 만들어 봐야 직성이 풀리는 편이라, 결과물이 손에 잡히는 이 아이템부터 권해요.'],
+  curator:['좋은 걸 골라 건네는 쪽 점수가 높아서, 고르는 기준이 그대로 상품이 되는 아이템이에요.','좋은 걸 먼저 찾아 두는 쪽이라, 고른 이유를 보여 주는 이 아이템이 어울려요.'],
   organizer:['흩어진 걸 한눈에 묶는 쪽 점수가 높아서, 정리된 한 장이 곧 상품인 이 아이템과 결이 같아요.','정리해야 마음이 놓이는 편이라, 표와 순서로 승부하는 이 아이템이 손에 익을 거예요.'],
   archiver:['쌓아 두고 다시 꺼내 보는 습관이 답에 보여서, 기록이 그대로 재료가 되는 아이템이에요.','이미 모아 둔 게 많은 쪽이라, 처음부터 만들기보다 꺼내서 엮으면 되는 아이템이에요.'],
-  teacher:['아는 걸 쉽게 풀어 주는 쪽 점수가 높아서, 설명이 곧 상품이 되는 이 아이템과 맞아요.','친구에게 하던 설명을 그대로 옮기면 되는 아이템이라 시작이 가벼워요.'],
-  fixer:['어긋난 걸 바로잡는 쪽 점수가 높아서, 남의 불편을 고쳐 주는 이 아이템과 잘 맞아요.','문제가 먼저 보이는 편이라, 실패를 고치는 과정을 보여 주는 이 아이템이 강점이 돼요.']
+  teacher:['아는 걸 쉽게 풀어 주는 쪽 점수가 높아서, 설명을 파는 이 아이템과 맞아요.','친구에게 하던 설명을 그대로 옮기면 되는 아이템이라 시작이 가벼워요.'],
+  fixer:['어긋난 걸 바로잡는 쪽 점수가 높아서, 남의 불편을 고쳐 주는 이 아이템과 잘 맞아요.','문제가 먼저 보이는 편이라, 실패를 고치는 과정을 보여 주는 이 아이템에서 그 눈이 바로 쓰여요.']
 };
 function whyFor(it){
   const R = rng(seedOf(A) ^ strHash(it.t)); const S = P.S; const F = [];
@@ -857,16 +857,16 @@ function story(){
   const [c1,c2] = P.cols.map(c=>c.c);
   const fp = friend ? profile(friend) : null;
   const S = [];
-  S.push(()=>`<div class="kick">🔮 취향 캡슐 완성</div><h2>방금 3분 동안<br>이만큼 고르셨어요</h2><div class="stat"><span class="n" data-count="${answerCount()}">0</span><span class="l">개의 답</span></div><div class="stat"><span class="n" data-count="${P.liked.length}">0</span><span class="l">장 담음 💖</span></div><div class="stat"><span class="n" data-count="${P.passed.length}">0</span><span class="l">장 그냥 둠 🙅</span></div><div class="why">이 답들만 엮어서 다음 장부터 보여 드려요. 탭하면 넘어가요.</div>`);
+  S.push(()=>`<div class="kick">🔮 취향 캡슐 완성</div><h2>방금 3분 동안<br>이만큼 고르셨어요</h2><div class="stat"><span class="n" data-count="${answerCount()}">0</span><span class="l">개의 답</span></div><div class="stat"><span class="n" data-count="${P.liked.length}">0</span><span class="l">장 담음 💖</span></div><div class="stat"><span class="n" data-count="${P.passed.length}">0</span><span class="l">장 그냥 둠 🙅</span></div><div class="why">다음 장부터는 이 답만 가지고 풀어 드려요. 탭하면 넘어가요.</div>`);
   S.push(()=>`<div class="kick">👀 어떻게 알았지</div><div class="stickers">${P.q.e.map(x=>`<span>${x}</span>`).join('')}</div><div class="quote">${P.q.s.replace(P.q.hl, `<span class="hl">${P.q.hl}</span>`)}</div><div class="why">근거로 쓴 답: <b>${P.q.w.join(', ')}</b></div>`);
   S.push(()=>`<div class="kick">🏷️ 내 취향 이름</div><div class="flip" id="flip"><div class="flipin"><div class="face2 front">탭해서 뒤집기 🔄</div><div class="face2 back" style="background:linear-gradient(150deg,${c1},${c2})"><div class="shine"></div><div class="ne">${MODE[P.m1].e}</div><div class="nm" style="color:${lum(c1,c2)<0.55?'#fff':'#1a1030'}">${P.name}</div><div class="ns" style="color:${lum(c1,c2)<0.55?'#fff':'#1a1030'}">${MODE[P.m1].v}에 마음이 가는<br>${DOM[P.d1].n} 취향</div></div></div></div><div class="why">이름 근거: <b>${DOM[P.d1].n}</b> 쪽 답 ${P.S.dom[P.d1]}점, <b>${MODE[P.m1].n}</b> 쪽 답 ${P.S.mode[P.m1]}점이 가장 높았어요.</div>`);
   S.push(()=>`<div class="kick">🔑 내 취향 키워드 3</div><div>${P.kws.map(k=>`<div class="kw"><span class="ke">${k.e}</span><div><div class="kt">${k.t}</div><div class="kb">${k.why}</div></div><span class="kn" data-count="${k.n}">0</span></div>`).join('')}</div><div class="why">오른쪽 숫자는 그 방향으로 쌓인 점수예요.</div>`);
-  S.push(()=>{ const lt=MODE[P.lm].v, ht=P.pm? MODE[P.pm].v : null; return `<div class="kick">🧲 끌림과 질색의 공통점</div><div class="vsbox"><div class="vsb l"><div class="t">💖 담은 것</div><div class="e">${P.liked.slice(0,3).map(x=>x.e).join(' ')||'🤔'}</div><div class="d">${lt}</div></div><div class="vsb h"><div class="t">🙅 그냥 둔 것</div><div class="e">${P.passed.slice(0,3).map(x=>x.e).join(' ')||'🌈'}</div><div class="d">${ht||'그냥 둔 카드가 거의 없을 만큼 호기심이 넓어요'}</div></div></div><h2 style="font-size:25px">둘을 가르는 기준은 결국<br>"${P.pv.cr}" 하나예요.</h2><p class="lede">${ht? `${lt}에는 시간이 녹고, ${ht}에는 손이 잘 안 가요. 그리고 ${josa(P.pv.t,'을/를')} 못 참는 걸 보면, 고르는 기준이 아주 또렷한 편이에요.` : `끌리는 게 많아도 ${josa(P.pv.t,'은/는')} 못 참는 걸 보면, 넓게 보되 기준은 단단한 편이에요.`}</p><div class="why">근거로 쓴 답: <b>담은 카드 ${P.liked.length}장, 그냥 둔 카드 ${P.passed.length}장, 못 참음 "${P.pv.t}"</b></div>`; });
+  S.push(()=>{ const lt=MODE[P.lm].v, ht=P.pm? MODE[P.pm].v : null; return `<div class="kick">🧲 끌림과 질색의 공통점</div><div class="vsbox"><div class="vsb l"><div class="t">💖 담은 것</div><div class="e">${P.liked.slice(0,3).map(x=>x.e).join(' ')||'🤔'}</div><div class="d">${lt}</div></div><div class="vsb h"><div class="t">🙅 그냥 둔 것</div><div class="e">${P.passed.slice(0,3).map(x=>x.e).join(' ')||'🌈'}</div><div class="d">${ht||'거의 다 담으셔서 비교할 카드가 적어요'}</div></div></div><h2 style="font-size:25px">둘을 가르는 기준은<br>"${P.pv.cr}" 하나예요.</h2><p class="lede">${ht? `${lt}에는 시간이 녹고, ${ht}에는 손이 잘 안 가요. 제일 못 참는 것으로 ${josa(P.pv.t,'을/를')} 고르셨으니, 상품을 만들 때도 이 기준이 먼저 걸릴 거예요.` : `끌리는 게 많아도 ${josa(P.pv.t,'은/는')} 못 참는다고 고르셨어요. 넓게 담되 이 기준 하나는 지키는 쪽이에요.`}</p><div class="why">근거로 쓴 답: <b>담은 카드 ${P.liked.length}장, 그냥 둔 카드 ${P.passed.length}장, 못 참음 "${P.pv.t}"</b></div>`; });
   S.push(()=>`<div class="kick">💬 남들이 나한테 자꾸 묻는 것</div>${P.asks.map(x=>`<div><span class="askb">${x.a} ${x.q}</span></div>`).join('')}<h2 style="font-size:25px;margin-top:10px">이 질문이 자주 온다면<br>내 머릿속엔 이미<br>${josa(P.ask.asset,'이/가')} 있어요.</h2><p class="lede">친구들이 공짜로 묻는 그 답을 정리해 두면, 모르는 사람에게는 돈 내고 볼 이유가 돼요.</p><div class="why">근거로 쓴 답: <b>${P.asks.map(x=>'"'+x.q+'"').join(', ')}</b></div>`);
-  S.push(()=>`<div class="kick">🎨 내 취향 색 조합</div><div class="swatches"><div class="sw" style="background:${c1};color:${lum(c1,c1)<.55?'#fff':'#1a1030'}"><b>${P.cols[0].n}</b><span>${c1.toUpperCase()}</span></div><div class="sw" style="background:${c2};color:${lum(c2,c2)<.55?'#fff':'#1a1030'}"><b>${P.cols[1].n}</b><span>${c2.toUpperCase()}</span></div></div><div style="height:90px;border-radius:24px;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 20px 40px rgba(0,0,0,.4);margin-bottom:16px"></div><p class="lede">${josa(P.cols[0].n,'과/와')} ${josa(P.cols[1].n,'을/를')} 같이 고른 사람. 이 두 색은 나중에 만들 상품의 표지와 화면 색으로 그대로 씁니다.</p><div class="why">근거로 쓴 답: <b>끌리는 색 "${P.cols[0].n}", "${P.cols[1].n}"</b></div>`);
+  S.push(()=>`<div class="kick">🎨 내 취향 색 조합</div><div class="swatches"><div class="sw" style="background:${c1};color:${lum(c1,c1)<.55?'#fff':'#1a1030'}"><b>${P.cols[0].n}</b><span>${c1.toUpperCase()}</span></div><div class="sw" style="background:${c2};color:${lum(c2,c2)<.55?'#fff':'#1a1030'}"><b>${P.cols[1].n}</b><span>${c2.toUpperCase()}</span></div></div><div style="height:90px;border-radius:24px;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 20px 40px rgba(0,0,0,.4);margin-bottom:16px"></div><p class="lede">${josa(P.cols[0].n,'과/와')} ${josa(P.cols[1].n,'을/를')} 같이 고른 사람. 이 두 색은 나중에 만들 상품의 표지와 화면 색으로 그대로 써요.</p><div class="why">근거로 쓴 답: <b>끌리는 색 "${P.cols[0].n}", "${P.cols[1].n}"</b></div>`);
   const SC = new Set();
   P.items.forEach((it,i)=>{ SC.add(S.length); S.push(()=>{ const x=it.more, y=whyFor(it); return `<div class="kick">💰 돈 되는 방향 ${i+1}/3</div><div class="item" data-tilt><div class="badge">${FORMS[it.f][0]} ${FORMS[it.f][1]}</div><h3>${it.t}</h3><p class="one">${it.w}</p></div><div class="isec"><h4>🎯 왜 나한테 맞냐면</h4><p>${y.s}</p><div class="src">근거로 쓴 답: ${y.w.join(', ')}</div></div><div class="isec"><h4>🛠️ 실제로 만드는 것</h4><ul>${x.mk.map(m=>`<li>${m}</li>`).join('')}</ul></div><div class="isec"><h4>🙋 누가 살까, 어디서 만날까</h4><p><b>${it.who}</b></p><p>만나는 곳: ${x.meet}</p></div><div class="isec"><h4>📅 첫 7일</h4><ol class="days"><li><b>1~2일</b><span>${x.d7[0]}</span></li><li><b>3~4일</b><span>${x.d7[1]}</span></li><li><b>5~7일</b><span>${x.d7[2]}</span></li></ol></div><div class="isec"><h4>🤖 AI는 여기에 씁니다</h4><ul>${x.ai.map(m=>`<li>${m}</li>`).join('')}</ul><div class="prompt"><span>이렇게 요청해 보세요</span>${x.pr}</div></div><div class="isec we"><h4>🤝 저희가 대신 만들어 드릴 수 있는 것</h4><p>${x.we}. 표지와 화면 색은 고르신 ${josa(P.cols[0].n,'과/와')} ${P.cols[1].n}에서 시작해요.</p></div>`; }); });
-  if(fp){ const sim = similarity(P.S, fp.S); const share = sharedKw(P, fp); S.push(()=>`<div class="kick">🤝 친구와 취향 비교</div><div class="vsbox"><div class="vsb l"><div class="t">나</div><div class="e">${MODE[P.m1].e}</div><div class="d">${P.name}</div></div><div class="vsb h" style="background:rgba(143,155,255,.2);border-color:rgba(143,155,255,.5)"><div class="t">친구</div><div class="e">${MODE[fp.m1].e}</div><div class="d">${fp.name}</div></div></div><div class="stat"><span class="n" data-count="${sim}">0</span><span class="l">% 겹쳐요</span></div><div class="meter"><i data-w="${sim}"></i></div><p class="lede">${share.length? '둘 다 가진 방향: <b>'+share.join(', ')+'</b>' : '겹치는 방향이 적어서, 같이 만들면 서로 빈 곳을 채워 주는 조합이에요.'}</p><div class="why">둘이 고른 답의 점수 방향을 비교한 값이에요.</div>`); }
+  if(fp){ const sim = similarity(P.S, fp.S); const share = sharedKw(P, fp); S.push(()=>`<div class="kick">🤝 친구와 취향 비교</div><div class="vsbox"><div class="vsb l"><div class="t">나</div><div class="e">${MODE[P.m1].e}</div><div class="d">${P.name}</div></div><div class="vsb h" style="background:rgba(143,155,255,.2);border-color:rgba(143,155,255,.5)"><div class="t">친구</div><div class="e">${MODE[fp.m1].e}</div><div class="d">${fp.name}</div></div></div><div class="stat"><span class="n" data-count="${sim}">0</span><span class="l">% 겹쳐요</span></div><div class="meter"><i data-w="${sim}"></i></div><p class="lede">${share.length? '둘 다 가진 방향: <b>'+share.join(', ')+'</b>' : '겹치는 방향이 적어요. 같이 만든다면 맡을 일이 서로 겹치지 않아요.'}</p><div class="why">둘이 고른 답의 점수 방향을 비교한 값이에요.</div>`); }
   S.push(()=>`<div class="kick">🎁 여기까지가 무료 진단</div><h2 style="font-size:26px">${P.name}의 취향 카드</h2><div class="btnrow"><button class="cta" id="save">🖼️ 이미지 저장</button><button class="cta ghost" id="cmp">🤝 친구랑 비교</button></div><input class="linkbox" id="lb" readonly aria-label="비교 링크"><div class="endbox"><h4>🔍 다음 단계 ${REPORT_NAME}, 둘 중 골라요</h4><div class="plan"><div class="pn">📄 PDF 전자책</div><div class="pp">${REPORT_PRICE_PDF}</div><p>${REPORT_DESC_PDF}</p><button class="soon" disabled>준비 중이에요</button></div><div class="plan rec"><span class="rtag">추천</span><div class="pn">🎥 PDF 전자책 + 화상 컨설팅</div><div class="pp">${REPORT_PRICE_CALL}</div><p>${REPORT_DESC_CALL}</p><button class="soon" disabled>준비 중이에요</button></div><p class="credit">💡 ${REPORT_CREDIT}</p></div><div class="endbox"><h4>📌 오늘 뽑힌 아이템</h4>${P.items.map((it,i)=>`<p style="margin:0 0 6px"><b>${i+1}. ${it.t}</b> <span style="opacity:.75">${FORMS[it.f][1]}</span></p>`).join('')}</div><button class="cta ghost" id="again" style="height:52px;font-size:17px">🔄 처음부터 다시</button><p class="disc">고르신 답으로 만든 취향 카드예요. 성격 검사가 아니에요.</p>`);
 
   const st = h('div',{class:'story',id:'story'});

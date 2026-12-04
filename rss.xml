@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나</title>
+    <link>https://digitart.kr/notes/architecture-diagram-types.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-diagram-types.html</guid>
+    <description>대지 분석, 환경, 매스 변형, 버블, 조닝, 동선, 단면, 구조, 분해 액소노메트릭, 시퀀스까지 건축 다이어그램 12가지가 무엇을 보여 주고 어느 단계에서 쓰는지, 흔한 실수와 AI 초안을 고칠 곳까지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-diagram-types/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법</title>
+    <link>https://digitart.kr/notes/grasshopper-first-launch.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/grasshopper-first-launch.html</guid>
+    <description>그래스호퍼는 라이노 6부터 라이노에 기본으로 들어 있어 따로 설치하지 않습니다. Grasshopper 명령으로 여는 법, 컴포넌트 탭, 아이콘 대신 이름으로 보는 Draw Icons 설정, Shift와 Ctrl로 와이어를 잇고 끊는 법, 독학 순서를 맥닐 공식 문서와 포럼 원문으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/grasshopper-first-launch/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 스케치 그리는 법, 어떤 순서로 연습하고 AI로 어떻게 투시도로 바꾸나</title>
+    <link>https://digitart.kr/notes/architecture-sketch-practice.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-sketch-practice.html</guid>
+    <description>건축 스케치를 선 긋기, 1점 투시, 2점 투시, 사진 위 따라 그리기, 재료와 빛 순서로 연습하는 법과 스케치 앱 고르는 기준, 손 스케치를 나노바나나에 넣어 렌더 이미지로 바꾸는 흐름을 투시도법 교재와 공식 문서로 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-sketch-practice/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>가우시안 스플랫이란 무엇이고, 블렌더에서 어떻게 여나</title>
     <link>https://digitart.kr/notes/blender-gaussian-splat.html</link>

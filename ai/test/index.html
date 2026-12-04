@@ -1077,7 +1077,7 @@ function story(){
   $('#cmp').onclick = copyLink;
   $('#mylink').onclick = copyMine;
   if($('#shr')) $('#shr').onclick = shareMine;
-  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({a:encodeAnswers(A), n:P.name, t:Date.now()})); }catch(e){}
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({a:encodeAnswers(A), n:P.name, it:P.items.map(i=>i.t), t:Date.now()})); }catch(e){}
   $('#again').onclick = ()=>{ location.hash=''; location.reload(); };
   st.querySelectorAll('[data-tilt]').forEach(el=>tilt(el,10));
 }

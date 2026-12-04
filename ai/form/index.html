@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>심화 질문지 | 내일짓기</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<meta name="description" content="내일짓기 맞춤 PDF를 만들기 위한 심화 질문지.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="심화 질문지 | 내일짓기">
+<meta property="og:description" content="내일짓기 맞춤 PDF를 만들기 위한 심화 질문지.">
+<meta property="og:url" content="https://digitart.kr/ai/form/">
+<meta property="og:image" content="https://digitart.kr/ai/og_naeil_1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitart.kr/ai/og_naeil_1200.jpg">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<style>
+:root{
+  --bg1:#14101f; --ink:#fbf8ff; --ink2:#cfc6e6; --ink3:#9d93b8;
+  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.14); --line:rgba(255,255,255,.16);
+  --accent:#ff8fb1; --accent2:#8f9bff; --ok:#7be0c3; --warn:#ff8a8a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg1);color:var(--ink);overflow-x:hidden}
+body{font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+button,input,textarea{font:inherit;color:inherit}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1200px 800px at 50% -10%,#2a2150 0%,var(--bg1) 60%);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.4}
+.blob.b1{width:420px;height:420px;background:#ff8fb1;left:-160px;top:6%}
+.blob.b2{width:380px;height:380px;background:#7f8cff;right:-160px;top:46%}
+#app{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 16px 60px}
+/* 진행 막대 */
+.bar{position:sticky;top:0;z-index:5;margin:0 -16px;padding:12px 16px 10px;background:rgba(20,16,31,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:var(--ink2)}
+.bar .row b{color:var(--ink);font-size:16px}
+.track{margin-top:8px;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8fb1,#8f9bff);transition:width .5s cubic-bezier(.2,.9,.2,1)}
+/* 머리 */
+.hero{padding:30px 0 6px}
+.kick{display:inline-block;font-size:15px;font-weight:800;color:#1a1030;background:#9ef0c9;border-radius:99px;padding:3px 12px}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.035em;margin:14px 0 10px;font-weight:900}
+.lead{color:var(--ink2);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts span{font-size:15px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--glass2)}
+/* 카드 */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-top:14px}
+.card.found{background:linear-gradient(150deg,rgba(255,143,177,.22),rgba(143,155,255,.22))}
+.card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--ink2);font-size:16px}
+.sec{margin:34px 0 4px;display:flex;align-items:baseline;gap:10px}
+.sec .n{font-size:15px;font-weight:900;color:#1a1030;background:#ffe066;border-radius:8px;padding:1px 8px}
+.sec h2{margin:0;font-size:22px;letter-spacing:-.03em}
+.q{scroll-margin-top:90px}
+.q .t{display:flex;gap:8px;font-size:18px;font-weight:800;line-height:1.4;margin:0 0 4px}
+.q .t i{font-style:normal;flex:none;color:var(--accent)}
+.q .h{font-size:15px;color:var(--ink3);margin:0 0 10px}
+.q.miss{border-color:var(--warn);box-shadow:0 0 0 2px rgba(255,138,138,.35)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:10px 15px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px;font-weight:600;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .1s}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:linear-gradient(150deg,rgba(255,143,177,.35),rgba(143,155,255,.35));border-color:#fff;color:#fff}
+.opt[aria-pressed="true"]::before{content:"✓ ";font-weight:900}
+.opts.col .opt{width:100%}
+input[type=text],input[type=email],input[type=url],textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:16px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--accent2)}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+::placeholder{color:#7f7699}
+.sub{margin-top:10px}
+.lbl{display:block;font-size:15px;font-weight:700;color:var(--ink2);margin:12px 0 6px}
+.cnt{font-size:14px;color:var(--ink3);text-align:right;margin-top:4px}
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.agree .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink2);display:grid;place-items:center;font-weight:900;margin-top:1px}
+.agree.on .box{background:var(--ok);border-color:var(--ok);color:#1a1030}
+.agree.on .box::after{content:"✓"}
+.go{display:block;width:100%;height:58px;margin-top:18px;border-radius:18px;border:0;font-size:18px;font-weight:900;color:#1a1030;background:linear-gradient(90deg,#ffd166,#ff8fb1);cursor:pointer;box-shadow:0 14px 30px rgba(255,143,177,.25)}
+.go[disabled]{opacity:.5;cursor:default}
+.ghost{display:block;width:100%;height:50px;margin-top:10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);text-decoration:none;text-align:center;line-height:48px}
+.note{font-size:15px;color:var(--ink3);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:9;background:#fff;color:#1a1030;font-weight:700;font-size:15px;padding:12px 18px;border-radius:14px;transition:all .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.done{text-align:center;padding:60px 0 20px}
+.done .big{font-size:60px}
+.done h1{margin-top:10px}
+.copybox{white-space:pre-wrap;text-align:left;font-size:14px;line-height:1.6;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:280px;overflow:auto;margin-top:14px;color:var(--ink2)}
+.hide{display:none!important}
+.q .t span,h1,.sec h2,.card h3{text-wrap:balance}
+.lead,.q .h,.note,.card p,.agree span{text-wrap:pretty}
+@media (min-width:600px){ h1{font-size:34px} }
+</style>
+</head>
+<body>
+<div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div></div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* 받는 곳: 구글 시트 Apps Script 웹 앱 주소를 넣으면 답이 시트로 들어간다. 비어 있으면 '답 복사' 화면으로 대신 끝난다 */
+const SUBMIT_URL = '';
+const DRAFT_KEY = 'naeil_deep_draft';
+const RESULT_KEY = 'naeil_last_result';
+const TEST_URL = '../test/';
+
+/* 질문: s 하나 고르기, m 여러 개 고르기, t 직접 쓰기. req 필수 */
+const SECS = [
+ {e:'🎯', h:'목표와 지금 상황', q:[
+  {id:'q1', t:'1년 안에, 한 달에 얼마쯤 더 벌고 싶으세요?', k:'s', req:1, o:['10만 원 미만','10~50만 원','50~100만 원','100~300만 원','300만 원 이상','아직 모르겠어요']},
+  {id:'q2', t:'첫 결과는 언제쯤 보고 싶으세요?', h:'첫 판매나 첫 손님이 생기는 때를 말해요.', k:'s', req:1, o:['1달 안','3달 안','6달 안','천천히 1년 안']},
+  {id:'q3', t:'지금 하는 일은 어떻게 하실 생각이세요?', k:'s', req:1, o:['지금 일을 계속하면서','지금 일을 조금 줄이고 싶어요','이걸 본업으로 키우고 싶어요','지금은 일을 쉬고 있어요','학생이에요']},
+  {id:'q4', t:'PDF에서 가장 깊게 다룰 아이템을 골라 주세요', h:'무료 진단에서 나온 아이템이에요. 고른 하나로 목차와 30일 계획을 짭니다.', k:'s', req:1, o:[], items:1}
+ ]},
+ {e:'🗓️', h:'하루와 시간', q:[
+  {id:'q5', t:'평일 하루는 어떤 모양에 가까우세요?', k:'s', req:1, o:['출퇴근하는 직장인','재택, 프리랜서','가게를 운영해요','학생','아이를 돌보는 중','교대 근무']},
+  {id:'q6', t:'이 일에 비워 둘 수 있는 때를 모두 골라 주세요', k:'m', req:1, o:['출근 전 아침','점심시간','퇴근 뒤 저녁','밤 11시 넘어서','토요일','일요일']},
+  {id:'q7', t:'한 번 앉으면 얼마나 집중할 수 있으세요?', k:'s', req:1, o:['30분 이하','1시간쯤','2시간쯤','반나절 이상']}
+ ]},
+ {e:'🧺', h:'이미 가진 재료', q:[
+  {id:'q8', t:'가장 큰 SNS 계정의 팔로워는 몇 명쯤이에요?', k:'s', req:1, o:['계정 없음','1천 명 미만','1천~1만 명','1만~5만 명','5만 명 이상']},
+  {id:'q9', t:'쌓아 둔 자료를 모두 골라 주세요', h:'PDF에서 이 자료로 첫 상품을 만드는 순서를 짭니다.', k:'m', req:1, o:['직접 찍은 사진','쓴 글, 블로그','강의나 발표 자료','작업물, 포트폴리오','고객 후기, 상담 기록','엑셀이나 노션 정리','아직 없어요']},
+  {id:'q10', t:'가장 자신 있는 것 하나를 한 줄로 적어 주세요', k:'t', req:1, ph:'예) 라이노로 건축 모델링을 쉽게 알려 주기', max:80},
+  {id:'q11', t:'남의 문제를 해결해 준 최근 일 하나를 적어 주세요', h:'누가, 무엇 때문에 막혔고, 어떻게 풀어 줬는지 두세 줄이면 돼요.', k:'t', req:1, ph:'예) 후배 졸업전시 모델이 자꾸 깨졌는데, 정리 순서를 알려 줬더니 하루 만에 끝냈어요.', max:300, area:1},
+  {id:'q12', t:'보여 줄 작업물이 있으면 링크를 붙여 주세요 (선택)', k:'t', req:0, ph:'예) 인스타, 블로그, 포트폴리오 주소', max:300, url:1}
+ ]},
+ {e:'🤖', h:'AI 써 본 경험', q:[
+  {id:'q13', t:'써 본 AI를 모두 골라 주세요', k:'m', req:1, o:['ChatGPT','Claude','Gemini','뤼튼','퍼플렉시티','이미지 AI','영상 AI','아직 없어요']},
+  {id:'q14', t:'AI는 얼마나 자주 쓰세요?', k:'s', req:1, o:['거의 안 써요','한 달에 몇 번','한 주에 몇 번','거의 매일']},
+  {id:'q15', t:'AI로 해 본 일 하나, 하다가 막힌 일 하나를 적어 주세요', h:'막힌 일은 PDF의 AI 요청 문장 20개를 고를 때 씁니다. 없으면 "없음"이라고 적어 주세요.', k:'t', req:1, ph:'예) 해 본 일: 블로그 글 초안 쓰기 / 막힌 일: 내 말투로 바꾸는 게 잘 안 됨', max:300, area:1}
+ ]},
+ {e:'🤝', h:'팔 상대', q:[
+  {id:'q16', t:'누구에게 팔거나 보여 주고 싶으세요?', k:'s', req:1, o:['나 같은 개인','같은 일을 하는 사람','가게, 소상공인','회사, 기관','학생, 취업 준비생']},
+  {id:'q17', t:'그 사람들은 주로 어디에서 막혀 있나요?', h:'두 개까지 골라 주세요.', k:'m', req:1, max:2, o:['방법을 몰라서','알지만 귀찮아서','계산, 기록, 관리가 번거로워서','찾고 고르기가 어려워서','손이 모자라서','잘 모르겠어요']},
+  {id:'q18', t:'요즘 눈여겨본 것을 골라 주세요', h:'이름까지 적어 주시면 PDF에서 비교 대상으로 씁니다.', k:'m', req:1, o:['유튜브 채널','인스타 계정','전자책','온라인 강의','템플릿','앱, 서비스','딱히 없어요'], extra:{ph:'이름 (선택) 예) ○○ 채널, ○○ 전자책', max:120}}
+ ]},
+ {e:'🚫', h:'빼야 할 것', q:[
+  {id:'q19', t:'돈을 준다 해도 하기 싫은 일을 모두 골라 주세요', h:'고른 일이 들어가는 아이템과 방법은 PDF에서 뺍니다.', k:'m', req:1, o:['얼굴 나오는 촬영','목소리 녹음','매일 게시하기','모르는 사람에게 먼저 연락','전화 응대','정산, 세금 정리','긴 글 쓰기','딱히 없어요']},
+  {id:'q20', t:'오래 하면 지치는 일을 모두 골라 주세요', h:'30일 계획에 쉬는 기준을 넣을 때 씁니다.', k:'m', req:1, o:['같은 설명 반복하기','사람 많이 만나기','마감에 쫓기기','수정 요청 받기','혼자 오래 작업하기','숫자 들여다보기','딱히 없어요']}
+ ]}
+];
+const QS = SECS.flatMap(s=>s.q);
+const NONE = ['아직 없어요','딱히 없어요','계정 없음'];
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D = {a:{}, ex:{}, info:{name:'',email:'',plan:''}, code:'', agree:false};
+let R = null; /* 진단 결과 {a,n,it} */
+
+function load(){
+  try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d&&d.a) D=Object.assign(D,d); }catch(e){}
+  try{ const r=JSON.parse(localStorage.getItem(RESULT_KEY)||'null'); if(r&&r.a) R=r; }catch(e){}
+  if(R && !D.code) D.code=R.a;
+}
+function save(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(D)); }catch(e){} }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2400); }
+
+function itemOpts(){
+  if(R && D.code===R.a && R.it && R.it.length) return R.it.map((t,i)=>`${i+1}. ${t}`).concat(['저희가 골라 주세요']);
+  return ['1번 아이템','2번 아이템','3번 아이템','저희가 골라 주세요'];
+}
+function answered(q){
+  const v=D.a[q.id];
+  if(q.k==='t') return !!(v&&v.trim());
+  return Array.isArray(v)? v.length>0 : !!v;
+}
+function infoOk(){ return D.info.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.info.email.trim()) && D.info.plan; }
+function progress(){
+  const req=QS.filter(q=>q.req), n=req.filter(answered).length + (infoOk()?1:0);
+  const tot=req.length+1;
+  $('#pc').textContent=`${QS.filter(answered).length} / 20`;
+  $('#fill').style.width=(n/tot*100)+'%';
+  $('#send').disabled = false;
+}
+
+function resultCard(){
+  if(R && D.code===R.a) return `<div class="card found"><h3>✅ 무료 진단 결과를 이어서 쓸게요</h3><p><b style="color:#fff">${esc(R.n||'내 취향 결과')}</b></p>${R.it&&R.it.length?`<p style="margin-top:6px">${R.it.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>')}</p>`:''}<p class="note">진단에서 고른 카드와 한 주 시간은 다시 묻지 않아요.</p></div>`;
+  if(D.code) return `<div class="card found"><h3>✅ 붙여 주신 결과 링크로 이어서 쓸게요</h3><p>링크 속 진단 답을 PDF에 함께 씁니다.</p><button class="ghost" type="button" id="relink">다른 링크로 바꾸기</button></div>`;
+  return `<div class="card"><h3>🔎 무료 진단 결과를 찾지 못했어요</h3><p>다른 폰이나 브라우저에서 진단하셨다면 결과 링크를 붙여 주세요. 링크가 없으면 3분 진단을 먼저 하고 오시면 자동으로 이어져요.</p><input type="text" id="paste" class="sub" placeholder="결과 링크 붙여 넣기" autocomplete="off"><a class="ghost" href="${TEST_URL}" target="_blank" rel="noopener">3분 진단 하러 가기</a><p class="note">진단 없이도 PDF는 만들 수 있어요. 다만 진단 답이 있어야 더 내게 맞게 나와요.</p></div>`;
+}
+
+function qHtml(q, no){
+  const v=D.a[q.id];
+  let body='';
+  if(q.k==='t'){
+    const val=esc(v||'');
+    body = q.area? `<textarea data-q="${q.id}" maxlength="${q.max}" placeholder="${esc(q.ph)}">${val}</textarea><div class="cnt"><span data-c="${q.id}">${(v||'').length}</span> / ${q.max}</div>`
+                 : `<input type="${q.url?'url':'text'}" data-q="${q.id}" maxlength="${q.max}" placeholder="${esc(q.ph)}" value="${val}">`;
+  } else {
+    const opts = q.items? itemOpts() : q.o;
+    const sel = Array.isArray(v)? v : (v? [v]:[]);
+    body = `<div class="opts${q.items?' col':''}">${opts.map(o=>`<button type="button" class="opt" data-o="${q.id}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>`;
+    if(q.extra) body += `<input type="text" class="sub" data-x="${q.id}" maxlength="${q.extra.max}" placeholder="${esc(q.extra.ph)}" value="${esc(D.ex[q.id]||'')}">`;
+  }
+  return `<div class="card q" id="${q.id}"><p class="t"><i>${no}</i><span>${esc(q.t)}</span></p>${q.h?`<p class="h">${esc(q.h)}</p>`:'<div style="height:6px"></div>'}${body}</div>`;
+}
+
+function render(){
+  let no=0;
+  $('#app').innerHTML = `
+  <div class="bar"><div class="row"><span>심화 질문지</span><b id="pc">0 / 20</b></div><div class="track"><div class="fill" id="fill"></div></div></div>
+  <div class="hero">
+    <span class="kick">결제해 주셔서 고맙습니다</span>
+    <h1>나만의 맞춤 PDF를 만들<br>마지막 질문 20개예요</h1>
+    <p class="lead">대부분 누르기만 하면 되고, 직접 쓰는 칸은 3개뿐이에요. 적어 주신 답으로 한 분 몫의 PDF를 따로 만듭니다.</p>
+    <div class="facts"><span>⏱ 10분 안팎</span><span>💾 쓰는 중에 자동 저장</span><span>📮 제출 뒤 5영업일 안에 이메일로</span></div>
+  </div>
+  <div id="rc">${resultCard()}</div>
+  <div class="sec"><span class="n">0</span><h2>📮 받으실 분</h2></div>
+  <div class="card q" id="info">
+    <label class="lbl" for="iname" style="margin-top:0">결제할 때 쓴 이름</label><input type="text" id="iname" maxlength="30" placeholder="예) 홍길동" value="${esc(D.info.name)}" autocomplete="name">
+    <label class="lbl" for="imail">PDF를 받을 이메일</label><input type="email" id="imail" maxlength="80" placeholder="예) name@example.com" value="${esc(D.info.email)}" autocomplete="email">
+    <span class="lbl">결제하신 상품</span><div class="opts col">${['PDF 전자책 (39,000원)','PDF 전자책 + 화상 컨설팅 (99,000원)'].map(o=>`<button type="button" class="opt" data-plan="${esc(o)}" aria-pressed="${D.info.plan===o}">${esc(o)}</button>`).join('')}</div>
+  </div>
+  ${SECS.map((s,si)=>`<div class="sec"><span class="n">${si+1}</span><h2>${s.e} ${esc(s.h)}</h2></div>${s.q.map(q=>qHtml(q,++no)).join('')}`).join('')}
+  <div class="sec"><span class="n">✓</span><h2>보내기 전에</h2></div>
+  <div class="card q" id="agreeq">
+    <div class="agree${D.agree?' on':''}" id="agree" role="checkbox" aria-checked="${D.agree}" tabindex="0"><span class="box"></span><span style="font-size:16px;color:var(--ink2)">답은 이 PDF를 만들고 한 번 고치는 데에만 씁니다. PDF를 보낸 날부터 30일이 지나면 지웁니다. 초안을 만들 때 AI를 쓰며, 이때 답이 해외 서버를 거칠 수 있습니다. 이 내용에 동의합니다.</span></div>
+  </div>
+  <button class="go" id="send" type="button">📮 답 보내기</button>
+  <p class="note">화상 컨설팅을 고르신 분은 PDF와 함께 화상 날짜 잡는 방법을 보내 드려요.</p>
+  `;
+  bind(); progress();
+}
+
+function bind(){
+  const app=$('#app');
+  app.addEventListener('click', e=>{
+    const b=e.target.closest('.opt');
+    if(b && b.dataset.plan){ D.info.plan=b.dataset.plan; app.querySelectorAll('[data-plan]').forEach(x=>x.setAttribute('aria-pressed', x===b)); clr('info'); save(); progress(); return; }
+    if(b && b.dataset.o){
+      const q=QS.find(x=>x.id===b.dataset.o), v=b.dataset.v;
+      if(q.k==='s'){ D.a[q.id]=v; }
+      else {
+        let a=(D.a[q.id]||[]).slice();
+        if(a.includes(v)) a=a.filter(x=>x!==v);
+        else if(NONE.includes(v)) a=[v];
+        else { a=a.filter(x=>!NONE.includes(x)); if(q.max && a.length>=q.max){ toast(`${q.max}개까지 고를 수 있어요`); return; } a.push(v); }
+        D.a[q.id]=a;
+      }
+      const sel=Array.isArray(D.a[q.id])?D.a[q.id]:[D.a[q.id]];
+      app.querySelectorAll(`[data-o="${q.id}"]`).forEach(x=>x.setAttribute('aria-pressed', sel.includes(x.dataset.v)));
+      clr(q.id); save(); progress(); return;
+    }
+    if(e.target.closest('#agree')){ D.agree=!D.agree; const g=$('#agree'); g.classList.toggle('on',D.agree); g.setAttribute('aria-checked',D.agree); clr('agreeq'); save(); return; }
+    if(e.target.closest('#relink')){ D.code=''; save(); $('#rc').innerHTML=resultCard(); bindPaste(); return; }
+    if(e.target.closest('#send')){ submit(); return; }
+  });
+  app.addEventListener('input', e=>{
+    const t=e.target;
+    if(t.dataset.q){ D.a[t.dataset.q]=t.value; const c=app.querySelector(`[data-c="${t.dataset.q}"]`); if(c) c.textContent=t.value.length; if(t.value.trim()) clr(t.dataset.q); }
+    else if(t.dataset.x){ D.ex[t.dataset.x]=t.value; }
+    else if(t.id==='iname'){ D.info.name=t.value; }
+    else if(t.id==='imail'){ D.info.email=t.value; }
+    else return;
+    save(); progress();
+  });
+  $('#agree').addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); $('#agree').click(); } });
+  bindPaste();
+}
+function bindPaste(){
+  const p=$('#paste'); if(!p) return;
+  p.addEventListener('input', ()=>{
+    const m=p.value.match(/[#&][rf]=([^&\s]+)/);
+    if(m){ D.code=decodeURIComponent(m[1]); save(); $('#rc').innerHTML=resultCard(); toast('결과 링크를 이어 붙였어요'); rerenderQ4(); }
+    else if(p.value.trim().length>8) toast('결과 링크가 맞는지 확인해 주세요. 주소에 #r= 이 들어 있어요');
+  });
+}
+function rerenderQ4(){
+  const q=QS.find(x=>x.id==='q4'); const el=$('#q4'); if(!el) return;
+  if(D.a.q4 && !itemOpts().includes(D.a.q4)) delete D.a.q4;
+  const tmp=document.createElement('div'); tmp.innerHTML=qHtml(q,4); el.replaceWith(tmp.firstElementChild); progress();
+}
+function clr(id){ const el=document.getElementById(id); if(el) el.classList.remove('miss'); }
+
+function check(){
+  const miss=[];
+  if(!infoOk()) miss.push('info');
+  QS.forEach(q=>{ if(q.req && !answered(q)) miss.push(q.id); });
+  if(!D.agree) miss.push('agreeq');
+  document.querySelectorAll('.q').forEach(x=>x.classList.toggle('miss', miss.includes(x.id)));
+  return miss;
+}
+function payload(){
+  const out={보낸때:new Date().toLocaleString('ko-KR'), 이름:D.info.name.trim(), 이메일:D.info.email.trim(), 상품:D.info.plan, 진단결과코드:D.code||'없음', 진단이름:(R&&D.code===R.a&&R.n)||''};
+  let no=0;
+  QS.forEach(q=>{ no++; let v=D.a[q.id]; v=Array.isArray(v)? v.join(', ') : (v||''); if(q.extra&&D.ex[q.id]) v+= (v?' / ':'')+'이름: '+D.ex[q.id].trim(); out[`${no}. ${q.t}`]=String(v).trim(); });
+  return out;
+}
+function asText(o){ return Object.entries(o).map(([k,v])=>`${k}\n${v||'-'}`).join('\n\n'); }
+
+async function submit(){
+  const miss=check();
+  if(miss.length){
+    const el=document.getElementById(miss[0]); el.scrollIntoView({behavior:'smooth',block:'start'});
+    toast(miss[0]==='info'? '이름, 이메일, 상품을 먼저 채워 주세요' : miss[0]==='agreeq'? '보내기 전에 동의에 체크해 주세요' : `아직 답하지 않은 질문이 ${miss.length}개 있어요`);
+    return;
+  }
+  const o=payload(), btn=$('#send');
+  if(!SUBMIT_URL){ done(o,false); return; }
+  btn.disabled=true; btn.textContent='보내는 중이에요...';
+  try{
+    await fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+    done(o,true);
+  }catch(e){
+    btn.disabled=false; btn.textContent='📮 답 보내기';
+    toast('인터넷 연결을 확인하고 다시 눌러 주세요. 쓴 답은 그대로 저장돼 있어요');
+  }
+}
+function done(o, sent){
+  window.scrollTo(0,0);
+  $('#app').innerHTML = `<div class="done"><div class="big">${sent?'💌':'📝'}</div><h1>${sent?'답을 잘 받았어요':'답을 다 채우셨어요'}</h1>
+  <p class="lead">${sent? `${esc(o.이메일)} 으로 5영업일 안에 나만의 맞춤 PDF를 보내 드릴게요.` : '아직 받는 곳이 연결되지 않은 미리보기 화면이에요. 아래 답을 복사해 두세요.'}</p>
+  ${sent?'':`<div class="copybox" id="cb">${esc(asText(o))}</div><button class="go" type="button" id="cp">📋 답 복사</button>`}
+  <a class="ghost" href="../">내일짓기 소개로 돌아가기</a></div>`;
+  const cp=$('#cp'); if(cp) cp.onclick=()=>{ const t=asText(o); (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('답을 복사했어요'),()=>toast('글을 길게 눌러 복사해 주세요')); };
+}
+
+load(); render();
+/* 진단을 새 탭에서 하고 돌아오면 자동으로 이어 붙이기 */
+window.addEventListener('focus', ()=>{ if(D.code) return; try{ const r=JSON.parse(localStorage.getItem(RESULT_KEY)||'null'); if(r&&r.a){ R=r; D.code=r.a; save(); $('#rc').innerHTML=resultCard(); rerenderQ4(); toast('방금 한 진단 결과를 이어 붙였어요'); } }catch(e){} });
+</script>
+</body>
+</html>

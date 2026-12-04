@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나 | 디지트</title>
+<meta name="description" content="대지 분석, 환경, 매스 변형, 버블, 조닝, 동선, 단면, 구조, 분해 액소노메트릭, 시퀀스까지 건축 다이어그램 12가지가 무엇을 보여 주고 어느 단계에서 쓰는지, 흔한 실수와 AI 초안을 고칠 곳까지 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/architecture-diagram-types.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나 | 디지트">
+<meta property="og:description" content="대지 분석, 환경, 매스 변형, 버블, 조닝, 동선, 단면, 구조, 분해 액소노메트릭, 시퀀스까지 건축 다이어그램 12가지가 무엇을 보여 주고 어느 단계에서 쓰는지, 흔한 실수와 AI 초안을 고칠 곳까지 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/architecture-diagram-types.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/architecture-diagram-types/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나", "description": "대지 분석, 환경, 매스 변형, 버블, 조닝, 동선, 단면, 구조, 분해 액소노메트릭, 시퀀스까지 건축 다이어그램 12가지가 무엇을 보여 주고 어느 단계에서 쓰는지, 흔한 실수와 AI 초안을 고칠 곳까지 정리했습니다.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://digitart.kr/notes/img/architecture-diagram-types/og.jpg", "url": "https://digitart.kr/notes/architecture-diagram-types.html", "mainEntityOfPage": "https://digitart.kr/notes/architecture-diagram-types.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나", "item": "https://digitart.kr/notes/architecture-diagram-types.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "건축 다이어그램은 몇 장을 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 개수는 없습니다. 이 글의 12가지 가운데 내 설계의 결정을 설명하는 데 필요한 것만 고르고, 단계마다 한두 장씩이면 흐름이 끊기지 않습니다."}}, {"@type": "Question", "name": "조닝과 버블 다이어그램은 꼭 둘 다 그려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "버블은 평면 전의 관계, 조닝은 평면 위의 영역이라 답하는 질문이 다릅니다. 공공과 사적 영역의 구분이 중요한 프로그램이라면 둘 다 넣는 편이 설명이 쉽습니다."}}, {"@type": "Question", "name": "분해 액소노메트릭은 어떤 프로그램으로 그리나요?", "acceptedAnswer": {"@type": "Answer", "text": "라이노나 스케치업에서 층과 부재를 레이어로 나눈 뒤 같은 거리만큼 위로 옮기고, 평행 투영 뷰로 선을 뽑아 정리하는 방식이 일반적입니다."}}, {"@type": "Question", "name": "AI로 만든 다이어그램을 패널에 그대로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "분위기를 보여 주는 이미지로는 쓸 수 있지만, 방위, 축척, 숫자, 글자는 반드시 확인하고 다시 넣어야 합니다. 형태가 내 모델과 다르면 설계를 잘못 설명하는 그림이 됩니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.05 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>건축 다이어그램은 쓰는 단계로 나누면 <strong>대지 분석 3가지, 컨셉 3가지, 계획 4가지, 발표 2가지</strong>, 모두 12가지로 정리됩니다.</li><li>버블, 조닝, 동선은 같은 평면을 다르게 읽는 그림이라 <mark>한 장에 겹치지 않고 따로</mark> 그립니다.</li><li>AI로 뽑은 초안은 분위기는 빨리 나오지만 축척, 방위, 표고, 치수 같은 <strong>읽을 숫자는 손으로</strong> 다시 넣어야 합니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/architecture-diagram-types/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">건축 다이어그램 종류는 몇 가지인가</a></li><li><a href="#s2">대지 분석 단계에서는 무엇을 그리나</a></li><li><a href="#s3">컨셉과 매스는 어떤 다이어그램으로 설명하나</a></li><li><a href="#s4">조닝, 동선, 버블 다이어그램은 어떻게 다른가</a></li><li><a href="#s5">단면과 구조 다이어그램은 무엇을 보여 주나</a></li><li><a href="#s6">발표 패널에는 어떤 다이어그램을 넣나</a></li><li><a href="#s7">AI로 건축 다이어그램 초안을 만들 때 손으로 고칠 곳</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">건축 다이어그램 종류는 몇 가지인가</h2>
+<p>설계 수업과 공모전 패널에서 자주 쓰는 건축 다이어그램은 <strong>12가지</strong>로 묶으면 대부분 정리됩니다. 기준은 그림의 모양이 아니라 쓰는 시점입니다. 대지를 읽을 때, 컨셉과 매스를 정할 때, 평면과 단면을 짤 때, 마지막 발표 패널을 만들 때 필요한 그림이 다릅니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>종류</th>
+<th>보여 주는 것</th>
+<th>주로 쓰는 단계</th>
+<th>흔한 실수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">대지 분석</td>
+<td>경사, 접근로, 주변 건물</td>
+<td class="nw">대지 분석</td>
+<td>북쪽 화살표와 축척이 없음</td>
+</tr>
+<tr>
+<td class="nw">2</td>
+<td>환경⁠(일조, 바람, 시선)</td>
+<td>해 경로, 바람 방향, 열린 조망</td>
+<td class="nw">대지 분석</td>
+<td>세 가지를 한 장에 겹침</td>
+</tr>
+<tr>
+<td class="nw">3</td>
+<td>형상과 <span class="nw">배경⁠(Figure‑ground)</span></td>
+<td>채워진 곳과 비어 있는 곳</td>
+<td class="nw">대지 분석</td>
+<td>내 건물 경계를 흐리게 칠함</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td>매스 변형⁠(프로세스)</td>
+<td>상자가 지금 모양이 된 순서</td>
+<td class="nw">컨셉</td>
+<td>한 단계에 동작을 두세 개 넣음</td>
+</tr>
+<tr>
+<td class="nw">5</td>
+<td class="nw">볼륨 비교</td>
+<td>같은 면적의 대안 2~4개</td>
+<td class="nw">컨셉</td>
+<td>대안마다 면적이 다름</td>
+</tr>
+<tr>
+<td class="nw">6</td>
+<td class="nw">프로그램 버블</td>
+<td>실끼리 붙어야 하는 관계</td>
+<td class="nw">컨셉</td>
+<td>버블에 벌써 벽을 그림</td>
+</tr>
+<tr>
+<td class="nw">7</td>
+<td class="nw">조닝</td>
+<td>공공, 반공공, 직원 영역</td>
+<td class="nw">계획</td>
+<td class="nw">색이 너무 많음</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">동선</td>
+<td>사람과 물건이 움직이는 길</td>
+<td class="nw">계획</td>
+<td>화살표 종류를 구분하지 않음</td>
+</tr>
+<tr>
+<td class="nw">9</td>
+<td class="nw">단면 다이어그램</td>
+<td>층별 용도와 높이, 빛</td>
+<td class="nw">계획</td>
+<td class="nw">층고 숫자가 빠짐</td>
+</tr>
+<tr>
+<td class="nw">10</td>
+<td class="nw">구조</td>
+<td>기둥, 보, 하중이 내려가는 길</td>
+<td class="nw">계획</td>
+<td>마감까지 그려 뼈대가 안 보임</td>
+</tr>
+<tr>
+<td class="nw">11</td>
+<td class="nw">분해 액소노메트릭</td>
+<td>층과 부재를 띄워 쌓은 구성</td>
+<td class="nw">발표</td>
+<td class="nw">띄운 간격이 제각각</td>
+</tr>
+<tr>
+<td class="nw">12</td>
+<td class="nw">시퀀스</td>
+<td>걸으며 바뀌는 장면 순서</td>
+<td class="nw">발표</td>
+<td>장면마다 시점 높이가 다름</td>
+</tr>
+</tbody>
+</table></div>
+<p>전자책 「다이어그램 100」⁠은 이 범위를 더 잘게 나눠 <strong>10개 파트, 키워드 100개</strong>로 정리했습니다. 위 표는 그중 학생 패널에 자주 들어가는 것만 추린 목록입니다.</p>
+<h2 id="s2">대지 분석 단계에서는 무엇을 그리나</h2>
+<p>설계를 시작하기 전에 그리는 다이어그램은 대지가 무엇을 허락하고 무엇을 막는지 보여 줍니다. 이 단계 그림은 나중에 매스와 배치를 설명하는 근거로 다시 쓰이기 때문에, 숫자가 남아 있어야 합니다.</p>
+<p><strong>1. 대지 분석 다이어그램.</strong> 등고선, 접근 도로, 주변 건물 높이를 한 장에 놓습니다. 「다이어그램 100」⁠의 첫 키워드인 지형적 경사도 분석은 그리는 순서를 <mark>등고선, 경사 구간, 매스, 단면</mark> 순으로 적었고, 1m 등고선을 깔고 5m마다 굵게 그립니다. 흔한 실수는 북쪽 화살표와 축척을 빼먹는 것입니다. 이 둘이 없으면 다음 단계 그림과 맞대 볼 수가 없습니다.</p>
+<p><strong>2. 환경 다이어그램⁠(일조, 바람, 시선).</strong> 해가 지나는 길과 그림자, 계절별 바람, 열리는 조망과 막히는 시선을 그립니다. 세 가지를 한 장에 다 넣으면 화살표가 엉켜 무엇도 읽히지 않습니다. 같은 대지 위에 하나씩 따로 얹고 나란히 붙이는 편이 낫습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/architecture-diagram-types/fig_environment.jpg" target="_blank" rel="noopener"><img src="img/architecture-diagram-types/fig_environment.jpg" alt="같은 대지에 일조, 바람, 시선을 한 장씩 얹었습니다. 북쪽 화살표와 대지 경계는 세 장 모두 같은 자리에 둡니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 대지에 일조, 바람, 시선을 한 장씩 얹었습니다. 북쪽 화살표와 대지 경계는 세 장 모두 같은 자리에 둡니다.</figcaption></figure>
+<p><strong>3. 형상과 <span class="nw">배경⁠(Figure‑ground)</span>.</strong> 건물을 검게, 비어 있는 땅을 희게 칠해 도시의 결을 봅니다. 잠바티스타 놀리⁠(Giambattista Nolli)⁠가 1748년에 펴낸 로마 지도는 사유 건물을 진하게 칠하면서도 <span class="nw">판테온⁠(Pantheon)</span> 같은 공공 건물의 실내는 거리, 광장과 같은 흰색으로 남겼습니다. 공공에 열린 곳까지 '⁠비어 있는 땅'⁠으로 읽은 셈입니다. 흔한 실수는 내 대지 경계를 주변과 같은 굵기로 그려 어디가 내 땅인지 안 보이게 하는 것입니다.</p>
+<h2 id="s3">컨셉과 매스는 어떤 다이어그램으로 설명하나</h2>
+<p>컨셉 단계 그림은 "⁠왜 이 모양인가"⁠에 답합니다. 크리틱에서 자주 받는 질문이기도 합니다.</p>
+<p><strong>4. 매스 변형⁠(프로세스) 다이어그램.</strong> 대지 경계와 높이 한도로 만든 상자에서 출발해 깎고, 파고, 들어 올리는 과정을 단계별로 보여 줍니다. 규칙은 하나입니다. <u class="nw">한 단계에 동작 하나</u>. 두세 가지를 한 칸에 몰면 어느 결정이 어느 이유에서 나왔는지 설명이 끊깁니다. 단계마다 시점과 축척을 고정하고, 바뀐 면만 색으로 칠합니다.</p>
+<figure class="fig dia"><a class="dz" href="img/architecture-diagram-types/fig_mass_steps.jpg" target="_blank" rel="noopener"><img src="img/architecture-diagram-types/fig_mass_steps.jpg" alt="매스 변형 네 단계입니다. 노랑은 그 단계에서 바뀐 면, 점선은 덜어 낸 자리입니다." loading="lazy" width="2400" height="1350"></a><figcaption>매스 변형 네 단계입니다. 노랑은 그 단계에서 바뀐 면, 점선은 덜어 낸 자리입니다.</figcaption></figure>
+<p><strong>5. 볼륨 비교 다이어그램.</strong> <mark class="nw">같은 면적 조건</mark>으로 대안 매스 2~4개를 나란히 놓고 하나를 고른 이유를 보여 줍니다. 흔한 실수는 대안마다 연면적이 달라 비교가 불공정해지는 것입니다. 각 대안 아래에 연면적과 높이를 같은 단위로 적어 두면 질문이 줄어듭니다.</p>
+<p><strong>6. 프로그램 버블 다이어그램.</strong> 실 이름을 원에 넣고, 꼭 붙어야 하는 관계는 굵은 선, 가까우면 좋은 관계는 점선으로 잇습니다. 원의 크기는 대략의 면적을 뜻합니다. 버블은 평면이 생기기 전에 그리는 그림이라, 버블 단계에서 벽과 문을 그리기 시작하면 관계를 따지기도 전에 배치가 굳어 버립니다.</p>
+<blockquote class="call">
+<p>버블은 관계를, 조닝은 영역을, 동선은 움직임을 보여 줍니다. 셋은 같은 평면을 세 번 다르게 읽는 그림입니다.</p>
+</blockquote>
+<h2 id="s4">조닝, 동선, 버블 다이어그램은 어떻게 다른가</h2>
+<p>세 그림이 가장 자주 섞입니다. 같은 작은 도서관 하나로 그려 보면 차이가 분명합니다.</p>
+<figure class="fig dia"><a class="dz" href="img/architecture-diagram-types/fig_same_plan.jpg" target="_blank" rel="noopener"><img src="img/architecture-diagram-types/fig_same_plan.jpg" alt="같은 도서관을 버블, 조닝, 동선으로 따로 그렸습니다. 버블은 평면 없이, 조닝과 동선은 평면 위에 그립니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 도서관을 버블, 조닝, 동선으로 따로 그렸습니다. 버블은 평면 없이, 조닝과 동선은 평면 위에 그립니다.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>버블</th>
+<th>조닝</th>
+<th>동선</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">답하는 질문</td>
+<td>무엇이 무엇 옆에 붙어야 하나</td>
+<td>어디까지가 누구의 영역인가</td>
+<td>누가 어느 문으로 들어와 어디로 가나</td>
+</tr>
+<tr>
+<td class="nw">바탕</td>
+<td class="nw">평면 없음</td>
+<td class="nw">평면 위</td>
+<td class="nw">평면 위</td>
+</tr>
+<tr>
+<td class="nw">주로 쓰는 표현</td>
+<td>원, 굵은 선, 점선</td>
+<td class="nw">면 색, 빗금</td>
+<td class="nw">화살표 종류, 굵기</td>
+</tr>
+<tr>
+<td class="nw">그리는 때</td>
+<td class="nw">컨셉</td>
+<td class="nw">계획</td>
+<td class="nw">계획, 발표</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>7. 조닝 다이어그램.</strong> 공공, 조용한 공공, 직원 전용처럼 영역을 면 색으로 칠합니다. 색은 세 가지 안팎이 읽기 좋습니다. 루이스 <span class="nw">칸⁠(Louis Kahn)⁠이</span> 1957년에 의뢰받은 펜실베이니아 대학의 리처즈 의학 연구소⁠(Richards Medical Research Laboratories)⁠는 연구실을 섬기는 설비 공간과 연구실 자체를 나눈 '⁠주 공간과 종 공간⁠(served and servant)' 개념으로 설명되는 건물입니다. 공기를 빨아들이고 내보내는 환기 굴뚝을 담은 탑을 연구실 탑과 따로 세워 무리 지어 놓았습니다. 조닝 다이어그램이 영역을 칠하는 그림이라면, 이 건물은 그 구분을 매스로 지은 사례입니다.</p>
+<p><strong>8. 동선 다이어그램.</strong> 이용자, 직원, 물품처럼 움직이는 주체마다 화살표를 다르게 그립니다. <mark>화살표 한 종류로 다 그리면</mark> 출입구를 왜 둘로 나눴는지 설명할 수 없습니다. 굵기나 색, 실선과 점선 가운데 하나만 바꿔도 충분합니다.</p>
+<h2 id="s5">단면과 구조 다이어그램은 무엇을 보여 주나</h2>
+<p>평면만으로 설명되지 않는 것은 단면과 구조 그림이 맡습니다.</p>
+<p><strong>9. 단면 다이어그램.</strong> 층별 용도, 층고, 빛이 들어오는 깊이, 공기가 위로 빠지는 길을 한 단면에 그립니다. 「다이어그램 100」⁠의 54 태양 차양 키워드는 하지와 동지의 태양 고도로 처마 깊이 D를 정하는 단면을 그리고, 그리는 순서를 벽과 창, 처마, 태양선, 치수 순으로 적었습니다. 흔한 실수는 층고 숫자를 빼고 선만 남기는 것입니다. 단면 다이어그램에 <mark class="nw">높이 숫자 하나</mark>만 있어도 설득력이 크게 달라집니다.</p>
+<p><strong>10. 구조 다이어그램.</strong> 마감을 지우고 기둥, 보, 슬래브, 하중이 내려가는 길만 남깁니다. 르 <span class="nw">코르뷔지에⁠(Le Corbusier)⁠가</span> 1914년에 내놓은 <span class="nw">돔이노⁠(Dom‑ino)⁠는</span> 바닥판 3장, 기둥 6개, 계단으로 이루어진 구조 체계로, 르 코르뷔지에 재단은 그가 이 방식을 사보아 주택과 위니테 다비타시옹까지 썼다고 설명합니다. 뼈대만 남긴 그림이 건물 전체의 논리를 대신 말해 준 예입니다.</p>
+<h2 id="s6">발표 패널에는 어떤 다이어그램을 넣나</h2>
+<p>발표 단계 그림은 앞 단계에서 정한 내용을 한눈에 보이게 다시 그리는 일입니다.</p>
+<p><strong>11. 분해 액소노메트릭⁠(Exploded axonometric).</strong> 기초, 기둥, 바닥판, 지붕을 위아래로 띄워 쌓은 그림입니다. 오귀스트 <span class="nw">슈아지⁠(Auguste Choisy)⁠는</span> 1899년에 펴낸 두 권짜리 「건축사⁠(Histoire de l'architecture)」⁠에서 평면, 단면, 입면을 한 장에 합친 축측 그림⁠(액소노메트릭)⁠을 썼습니다. 분해 액소를 그릴 때는 <mark class="nw">층 사이 간격을 같게</mark> 두고, 점선으로 원래 자리를 이어 줍니다. 강조할 층은 하나만 고릅니다.</p>
+<figure class="fig dia"><a class="dz" href="img/architecture-diagram-types/fig_exploded.jpg" target="_blank" rel="noopener"><img src="img/architecture-diagram-types/fig_exploded.jpg" alt="분해 액소노메트릭은 층을 같은 간격으로 띄우고, 보여 줄 층 하나만 색을 칠합니다." loading="lazy" width="2400" height="1350"></a><figcaption>분해 액소노메트릭은 층을 같은 간격으로 띄우고, 보여 줄 층 하나만 색을 칠합니다.</figcaption></figure>
+<p><strong>12. 시퀀스 다이어그램.</strong> 걸으면서 바뀌는 장면을 순서대로 늘어놓습니다. 고든 <span class="nw">컬렌⁠(Gordon Cullen)⁠은</span> 1961년 책 「<span class="nw">타운스케이프⁠(Townscape)</span>」⁠에서 이를 '⁠연속 <span class="nw">시각⁠(serial vision)'⁠이라</span> 불렀습니다. 프랭크 로이드 라이트⁠(Frank Lloyd Wright)⁠의 뉴욕 구겐하임 미술관은 1959년 10월 21일에 문을 열었는데, 관람객이 <u>나선 경사로를 따라 걸으며</u> 작품을 보는 건물이라 시퀀스 다이어그램으로 설명하기 좋은 사례입니다. 장면마다 <mark class="nw">눈높이와 화각을 같게</mark> 맞춰야 바뀐 것이 공간이라는 점이 드러납니다.</p>
+<div class="stats"><div><b>12가지</b><span>학생 패널에 자주 쓰는 다이어그램</span></div><div><b>4단계</b><span>대지 분석, 컨셉, 계획, 발표</span></div><div><b>100개</b><span>「다이어그램 100」 키워드</span></div></div>
+
+<h2 id="s7">AI로 건축 다이어그램 초안을 만들 때 손으로 고칠 곳</h2>
+<p>이미지 생성 AI에 '⁠건축 다이어그램'⁠을 주문하면 분위기 있는 그림은 금방 나옵니다. 문제는 그 그림에 <mark>읽을 수 있는 숫자가 없거나 틀릴 수 있다는 점</mark>입니다. 같은 경사지를 네 가지 스타일로 그린 「다이어그램 100」 12쪽을 보면 차이가 보입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/architecture-diagram-types/fig_p012.jpg" target="_blank" rel="noopener"><img src="img/architecture-diagram-types/fig_p012.jpg" alt="같은 경사지라도 2D Blueprint에는 축척, 방위, 층별 FL이 있고, 네온 스타일 그림에는 읽을 숫자가 없습니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 경사지라도 2D Blueprint에는 축척, 방위, 층별 FL이 있고, 네온 스타일 그림에는 읽을 숫자가 없습니다.</figcaption></figure>
+<p>도면풍 그림에는 축척 막대, 북쪽 표시, 층마다의 바닥 높이 FL +7, +11, +16이 적혀 있습니다. 반면 네온 빛으로 땅속까지 투시한 그림은 첫인상은 강하지만 숫자가 하나도 없습니다. AI 초안이 두 번째 그림처럼 숫자 없이 나왔다면, 다음을 손으로 다시 넣거나 고칩니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 곳</th>
+<th>AI 초안에서 생길 수 있는 문제</th>
+<th>손으로 고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">방위와 축척</td>
+<td>북쪽 화살표가 없거나 대지와 맞지 않음</td>
+<td>도면에서 방위와 축척 막대를 옮겨 그림</td>
+</tr>
+<tr>
+<td class="nw">숫자와 글자</td>
+<td>표고, 치수, 실 이름이 뭉개지거나 엉뚱한 글자</td>
+<td>글자는 모두 지우고 직접 다시 입력</td>
+</tr>
+<tr>
+<td class="nw">화살표</td>
+<td>바람, 동선 화살표 방향이 근거 없이 그려짐</td>
+<td>대지 분석 자료로 방향을 다시 정함</td>
+</tr>
+<tr>
+<td class="nw">형태</td>
+<td>층수, 창, 기둥 개수가 내 모델과 다름</td>
+<td>내 모델 캡처를 바탕에 깔고 따라 그림</td>
+</tr>
+<tr>
+<td class="nw">색</td>
+<td>의미 없는 색이 많음</td>
+<td>강조색 하나만 남기고 회색으로 정리</td>
+</tr>
+</tbody>
+</table></div>
+<p>AI 초안은 톤과 구도를 정하는 밑그림으로 쓰고, 근거가 되는 정보는 내 도면과 모델에서 가져온다고 정해 두면 실수가 줄어듭니다. 디지트는 「다이어그램 100」 2판에서 2D Blueprint와 Iconic Solid 그림 200장을 직접 그린 벡터로 바꾸고 라벨을 한국어로 정리했습니다. 패널의 근거 그림은 결국 선 하나, 숫자 하나를 사람이 확인한 그림이어야 하기 때문입니다.</p>
+<blockquote class="call">
+<p>분위기 그림 한 장 옆에는 숫자가 적힌 근거 그림 한 장을 짝으로 둡니다.</p>
+</blockquote>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>건축 다이어그램은 몇 장을 넣어야 하나요?</strong>
+정해진 개수는 없습니다. 이 글의 12가지 가운데 내 설계의 결정을 설명하는 데 필요한 것만 고르고, 단계마다 한두 장씩이면 흐름이 끊기지 않습니다.</p>
+<p><strong>조닝과 버블 다이어그램은 꼭 둘 다 그려야 하나요?</strong>
+버블은 평면 전의 관계, 조닝은 평면 위의 영역이라 답하는 질문이 다릅니다. 공공과 사적 영역의 구분이 중요한 프로그램이라면 둘 다 넣는 편이 설명이 쉽습니다.</p>
+<p><strong>분해 액소노메트릭은 어떤 프로그램으로 그리나요?</strong>
+라이노나 스케치업에서 층과 부재를 레이어로 나눈 뒤 같은 거리만큼 위로 옮기고, 평행 투영 뷰로 선을 뽑아 정리하는 방식이 일반적입니다.</p>
+<p><strong>AI로 만든 다이어그램을 패널에 그대로 써도 되나요?</strong>
+분위기를 보여 주는 이미지로는 쓸 수 있지만, 방위, 축척, 숫자, 글자는 반드시 확인하고 다시 넣어야 합니다. 형태가 내 모델과 다르면 설계를 잘못 설명하는 그림이 됩니다.</p>
+<p>이 글의 키워드 번호와 쪽 번호는 「다이어그램 100」 2판 1쇄⁠(2026년 10월 2일 발행), 사례의 연도와 내용은 2026년 11월 29일에 확인한 건축가 재단, 미술관, 대학 자료 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/diagram-100.html"><img src="../ebooks/img/diagram-100/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[건축설계 백과사전] 다이어그램 100 2판</b><p>대지 분석부터 미래 기술까지 건축 다이어그램 키워드 100개를 정의, 4가지 스타일 도해와 그리는 순서, 실제 프로젝트 200건, 국문과 영문 포트폴리오 문장으로 521쪽에 정리한 설계 학생용 전자책입니다.</p><a class="gbtn" href="../ebooks/diagram-100.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="architecture-sketch-practice.html"><img src="img/architecture-sketch-practice/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>건축 스케치 그리는 법, 어떤 순서로 연습하고 AI로 어떻게 투시도로 바꾸나</span></a><a href="claude-code-rhino.html"><img src="img/claude-code-rhino/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>클로드 코드로 라이노 모델링, MCP로 연결하면 어디까지 되나</span></a><a href="nanobanana-interior-prompt.html"><img src="img/nanobanana-interior-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>나노바나나 인테리어 프롬프트는 어떤 순서로 쓰나, 평면도에서 실내 이미지까지</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

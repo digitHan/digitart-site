@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법 | 디지트</title>
+<meta name="description" content="그래스호퍼는 라이노 6부터 라이노에 기본으로 들어 있어 따로 설치하지 않습니다. Grasshopper 명령으로 여는 법, 컴포넌트 탭, 아이콘 대신 이름으로 보는 Draw Icons 설정, Shift와 Ctrl로 와이어를 잇고 끊는 법, 독학 순서를 맥닐 공식 문서와 포럼 원문으로 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/grasshopper-first-launch.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-05T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-05T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법 | 디지트">
+<meta property="og:description" content="그래스호퍼는 라이노 6부터 라이노에 기본으로 들어 있어 따로 설치하지 않습니다. Grasshopper 명령으로 여는 법, 컴포넌트 탭, 아이콘 대신 이름으로 보는 Draw Icons 설정, Shift와 Ctrl로 와이어를 잇고 끊는 법, 독학 순서를 맥닐 공식 문서와 포럼 원문으로 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/grasshopper-first-launch.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/grasshopper-first-launch/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법", "description": "그래스호퍼는 라이노 6부터 라이노에 기본으로 들어 있어 따로 설치하지 않습니다. Grasshopper 명령으로 여는 법, 컴포넌트 탭, 아이콘 대신 이름으로 보는 Draw Icons 설정, Shift와 Ctrl로 와이어를 잇고 끊는 법, 독학 순서를 맥닐 공식 문서와 포럼 원문으로 정리했습니다.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://digitart.kr/notes/img/grasshopper-first-launch/og.jpg", "url": "https://digitart.kr/notes/grasshopper-first-launch.html", "mainEntityOfPage": "https://digitart.kr/notes/grasshopper-first-launch.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법", "item": "https://digitart.kr/notes/grasshopper-first-launch.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "그래스호퍼는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "라이노가 있으면 추가 비용이 없습니다. 맥닐 그래스호퍼 소개 페이지는 모든 라이노에 그래스호퍼가 들어 있고 추가 라이선스나 구독이 필요 없다고 적었습니다. 라이노 자체의 가격과 학생용 라이선스는 라이노 9 가격 노트에 정리했습니다."}}, {"@type": "Question", "name": "라이노 8에서 Grasshopper를 쳤는데 창이 안 뜨면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "명령 이름 앞에 하이픈을 붙인 -Grasshopper를 쓰면 창을 직접 불러낼 수 있습니다. 라이노 8 도움말은 이 명령에 Show, Hide, Toggle 같은 옵션이 있고, Show는 그래스호퍼 창을 열며 플러그인이 아직 로드되지 않았으면 로드한다고 적었습니다. 명령행에서 -Grasshopper를 치고 Show를 고릅니다."}}, {"@type": "Question", "name": "검색으로는 나오는데 탭에서는 컴포넌트가 안 보입니다.", "acceptedAnswer": {"@type": "Answer", "text": "자주 쓰지 않는 컴포넌트는 탭에 바로 펼쳐지지 않고 패널 아래 드롭다운 안에 들어가 있습니다. View 메뉴의 Obscure Components를 켜면 이런 컴포넌트까지 탭에 펼쳐 보입니다. 놓인 컴포넌트의 탭 위치는 Ctrl과 Alt를 누른 채 눌러 확인합니다."}}, {"@type": "Question", "name": "와이어 여러 개를 한 번에 끊을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력 단자를 오른쪽 클릭해 Disconnect All을 고르면 그 단자로 들어오는 와이어가 모두 끊깁니다. 와이어를 끊지 않고 다른 단자로 통째로 옮기려면 Ctrl과 Shift를 함께 누른 채 끕니다."}}, {"@type": "Question", "name": "라이노 9에서도 같은 방법인가요?", "acceptedAnswer": {"@type": "Answer", "text": "라이노 9 새 기능 페이지는 그래스호퍼 1과 그래스호퍼 2를 나눠 소개합니다. 맥닐은 그래스호퍼 2를 처음부터 다시 쓴 버전이라고 소개하고, 루텐이 10년 넘게 다시 설계했다고 적었습니다. 이 글의 메뉴와 키 설명은 그래스호퍼 1 기준입니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="tools/index.html">설계 도구</a></div>
+  <div class="kicker"><i></i>설계 도구</div>
+  <h1>그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.05 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>그래스호퍼는 <mark>라이노 6부터 라이노에 기본으로 들어 있어</mark> 라이노 7, 8에서는 따로 설치하지 않습니다. 명령행에 <strong>Grasshopper</strong>를 치거나 도구 메뉴에서 엽니다.</li><li>컴포넌트가 그림만 보여 헷갈리면 그래스호퍼 창의 <strong>Display &gt; Draw Icons</strong> 체크를 끕니다. 그러면 아이콘 대신 이름이 보입니다.</li><li>와이어는 출력에서 입력으로 끌어 잇고, Shift를 누르면 기존 연결을 남긴 채 더하고, <mark>Ctrl을 누른 채 같은 길을 다시 그으면 끊깁니다</mark>.</li></ul></div>
+  <figure class="fig cover"><img src="img/grasshopper-first-launch/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">그래스호퍼는 따로 설치해야 하나</a></li><li><a href="#s2">그래스호퍼 실행 명령은 무엇인가</a></li><li><a href="#s3">처음 보는 화면, 캔버스와 컴포넌트 탭</a></li><li><a href="#s4">컴포넌트 이름 표시, 아이콘 대신 이름으로 보려면</a></li><li><a href="#s5">와이어 연결과 끊는 법, Shift와 Ctrl</a></li><li><a href="#s6">그래스호퍼 독학 순서</a></li><li><a href="#s7">처음 켰을 때 막히면 이 순서로 본다</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">그래스호퍼는 따로 설치해야 하나</h2>
+<p>라이노 7이나 8을 쓰고 있다면 그래스호퍼를 따로 설치하지 않습니다. <span class="nw">맥닐⁠(McNeel)⁠은</span> 라이노 6 새 기능 페이지에 "Rhino 6 includes Grasshopper"⁠라고 적고, 그래스호퍼가 라이노 6와 함께 설치되며 업데이트도 라이노 서비스 릴리스로 받는다고 안내했습니다. 지금의 맥닐 그래스호퍼 소개 페이지도 <mark>모든 라이노에 그래스호퍼가 들어 있고 추가 라이선스나 구독이 필요 없다</mark>고 적었습니다.</p>
+<p>라이노 7과 8의 공식 도움말은 둘 다 Grasshopper 명령을 도구 메뉴와 표준 도구모음에 올려 두었습니다. 디지트 작업 PC에서도 라이노 8 설치 폴더 안 Plug‑ins\Grasshopper에 그래스호퍼 <span class="nw">본체⁠(Grasshopper.dll)⁠와</span> 기본 컴포넌트 파일이 들어 있고, 라이노 9 설치 폴더에도 같은 자리에 그래스호퍼가 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>라이노 버전</th>
+<th>그래스호퍼</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">라이노 6</td>
+<td class="nw">기본 포함</td>
+<td>맥닐 라이노 6 새 기능 페이지</td>
+</tr>
+<tr>
+<td class="nw">라이노 7</td>
+<td class="nw">기본 포함</td>
+<td>라이노 7 도움말, 도구 &gt; Grasshopper</td>
+</tr>
+<tr>
+<td class="nw">라이노 8</td>
+<td class="nw">기본 포함</td>
+<td>라이노 8 도움말, 도구 &gt; Grasshopper</td>
+</tr>
+</tbody>
+</table></div>
+<p>그래스호퍼 공식 사이트의 다운로드 페이지에는 지금도 "Latest Grasshopper for Rhino 5.0 (Windows only)"⁠라는 옛 설치 파일이 따로 올라 있습니다. 윈도우용 라이노 5까지는 그래스호퍼를 따로 받아 깔았기 때문에, 옛 글에는 다운로드 안내가 아직 남아 있습니다. 처음 켰을 때 막히는 지점은 설치가 아니라 화면 설정과 와이어 다루기입니다. <span class="nw">레이디버그⁠(Ladybug)</span> 같은 플러그인을 더 깔아야 할 때는 그래스호퍼 플러그인 설치 노트를 봅니다.</p>
+<h2 id="s2">그래스호퍼 실행 명령은 무엇인가</h2>
+<p>라이노 명령행에 Grasshopper를 치고 Enter를 누릅니다. 한국어 라이노 8 도움말은 이 명령이 "Grasshopper® 플러그인 창을 엽니다"⁠라고 설명하고, 메뉴 위치를 <mark>도구 &gt; Grasshopper</mark>, 도구모음 위치를 표준과 Grasshopper로 적었습니다.</p>
+<p>그래스호퍼는 라이노 뷰포트 안이 아니라 별도 창으로 뜹니다. 화면이 하나뿐이라면 왼쪽에 라이노, 오른쪽에 그래스호퍼 창을 나란히 두는 편이 작업하기 편합니다. 그래스호퍼에서 만든 형상은 라이노 뷰포트에 미리보기로 나타나기 때문입니다.</p>
+<p>같은 도움말 페이지에는 비슷한 이름의 명령이 몇 개 더 있습니다. 처음에는 Grasshopper 하나만 쓰면 됩니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasshopper</td>
+<td>그래스호퍼 창을 연다</td>
+</tr>
+<tr>
+<td>GrasshopperPlayer</td>
+<td>창을 띄우지 않고 .gh 파일을 불러와 실행한다</td>
+</tr>
+<tr>
+<td>GrasshopperPluginList</td>
+<td>지금 연 파일에 쓰인 플러그인을 보여 준다</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-first-launch/fig_launch.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-first-launch/fig_launch.jpg" alt="라이노 명령행에 Grasshopper를 치거나 도구 메뉴에서 열면 그래스호퍼가 라이노 옆에 별도 창으로 뜹니다." loading="lazy" width="2400" height="1350"></a><figcaption>라이노 명령행에 Grasshopper를 치거나 도구 메뉴에서 열면 그래스호퍼가 라이노 옆에 별도 창으로 뜹니다.</figcaption></figure>
+<h2 id="s3">처음 보는 화면, 캔버스와 컴포넌트 탭</h2>
+<p>그래스호퍼 창은 위쪽 컴포넌트 탭과 아래쪽 넓은 <span class="nw">캔버스⁠(Canvas)⁠로</span> 나뉩니다. 탭에서 컴포넌트를 골라 캔버스에 놓고, 컴포넌트끼리 와이어로 이어 형상을 만드는 구조입니다.</p>
+<p>디지트 작업 PC의 라이노 8 그래스호퍼 기본 컴포넌트 파일에 적힌 분류 이름은 Params, Maths, Sets, Vector, Curve, Surface, Mesh, Intersect, Transform, Display이고, 이 이름이 그대로 탭 이름이 됩니다. 라이노 8에서는 여기에 Rhino 탭이 하나 더 생겼습니다. 맥닐 공식 가이드는 라이노 8의 그래스호퍼 1에 "Rhino라는 새 도구모음"⁠이 생겼고 레이어, 선 종류, 재질 같은 하위 분류로 나뉜다고 설명합니다. 라이노에 함께 들어 있는 캥거루⁠(Kangaroo2)⁠도 같은 폴더에 깔려 Kangaroo2라는 자기 탭을 씁니다.</p>
+<p>탭 아이콘을 하나씩 뒤지는 것보다 빠른 길이 있습니다. <mark>캔버스 빈 곳을 두 번 누르면 검색 창</mark>이 뜨고, 컴포넌트 이름을 치면 바로 놓을 수 있습니다. 맥닐 개발자 문서에도 이 창이 "⁠더블클릭 컴포넌트 검색 창"⁠이라는 이름으로 나옵니다. 반대로 캔버스에 놓인 컴포넌트가 어느 탭에 있는지 궁금하면 Ctrl과 Alt를 누른 채 그 컴포넌트를 누릅니다. 2018년 10월 맥닐 포럼에서 같은 이름의 기본 컴포넌트와 플러그인 컴포넌트를 구분하는 방법을 묻는 글에 사용자 답변으로 나온 방법이고, 같은 해 1월 다른 글에도 같은 답이 달렸습니다.</p>
+<blockquote class="call">
+<p>탭 줄이 통째로 사라졌다면 그래스호퍼 View 메뉴의 Component Tabs를 다시 켭니다.</p>
+</blockquote>
+<p>라이노 8 그래스호퍼의 View 메뉴에는 탭 줄을 보이고 숨기는 Component Tabs, 캔버스 위 도구 줄을 켜고 끄는 Canvas Toolbar, 자주 쓰지 않는 컴포넌트까지 탭에 펼쳐 보이는 Obscure Components가 있습니다. 메뉴 설명대로라면 이런 컴포넌트는 평소에 패널 아래 드롭다운에서만 보입니다. 화면이 처음과 달라 보이면 이 세 개부터 봅니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-first-launch/fig_canvas_tabs.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-first-launch/fig_canvas_tabs.jpg" alt="그래스호퍼 창은 위의 컴포넌트 탭과 아래의 캔버스로 나뉘고, 캔버스 빈 곳을 두 번 누르면 검색 창이 뜹니다." loading="lazy" width="2400" height="1350"></a><figcaption>그래스호퍼 창은 위의 컴포넌트 탭과 아래의 캔버스로 나뉘고, 캔버스 빈 곳을 두 번 누르면 검색 창이 뜹니다.</figcaption></figure>
+<h2 id="s4">컴포넌트 이름 표시, 아이콘 대신 이름으로 보려면</h2>
+<p>컴포넌트가 작은 그림으로만 보이면 그래스호퍼 창의 <strong>Display</strong> 메뉴에서 <strong>Draw Icons</strong> 체크를 끕니다. 라이노 8 그래스호퍼에 들어 있는 메뉴 설명은 "Draw component icons instead of names", 곧 이름 대신 아이콘을 그린다는 뜻입니다. 이 체크를 끄면 캔버스의 컴포넌트가 이름 글자로 바뀝니다.</p>
+<p>같은 Display 메뉴의 <strong>Draw Full Names</strong>는 한 단계 더 나갑니다. 메뉴 설명은 "Draw full names instead of abbreviations"⁠이고, 입력과 출력 단자의 A, B 같은 줄임 글자까지 전체 이름으로 바꿉니다. 처음 배울 때는 두 설정을 함께 바꿔 두면 단자마다 무엇을 넣어야 하는지 바로 읽힙니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>설정</th>
+<th>켜면</th>
+<th>처음 배울 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display &gt; Draw Icons</td>
+<td>컴포넌트를 아이콘으로</td>
+<td class="nw">끄기</td>
+</tr>
+<tr>
+<td>Display &gt; Draw Full Names</td>
+<td>단자까지 전체 이름으로</td>
+<td class="nw">켜기</td>
+</tr>
+<tr>
+<td>컴포넌트 오른쪽 클릭 메뉴</td>
+<td class="nw">그 컴포넌트만 따로</td>
+<td class="nw">필요할 때만</td>
+</tr>
+</tbody>
+</table></div>
+<p>컴포넌트 하나만 다르게 보이게 할 수도 있습니다. 컴포넌트를 오른쪽 클릭하면 Use application setting, Always draw icon, Always draw name 세 가지 중에서 고를 수 있습니다. 화면 전체는 아이콘으로 두고 헷갈리는 몇 개만 이름으로 보이게 하는 식입니다.</p>
+<p>그래스호퍼 개발자 데이비드 <span class="nw">루텐⁠(David Rutten)⁠은</span> 2018년 2월 맥닐 포럼에서 이름 표시의 장점을 이렇게 적었습니다. "It is easy to search for text, not easy to search for icons." 글자는 검색할 수 있지만 아이콘은 검색할 수 없다는 말입니다. 강의 화면이나 남의 파일 캡처를 보고 따라 할 때 이름 표시가 편한 이유이기도 합니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-first-launch/fig_icon_name.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-first-launch/fig_icon_name.jpg" alt="Display 메뉴의 Draw Icons를 끄면 아이콘이 이름으로, Draw Full Names를 켜면 단자 글자까지 전체 이름으로 바뀝니다." loading="lazy" width="2400" height="1350"></a><figcaption>Display 메뉴의 Draw Icons를 끄면 아이콘이 이름으로, Draw Full Names를 켜면 단자 글자까지 전체 이름으로 바뀝니다.</figcaption></figure>
+<h2 id="s5">와이어 연결과 끊는 법, Shift와 Ctrl</h2>
+<p>와이어는 한 컴포넌트의 오른쪽 출력 단자에서 다른 컴포넌트의 왼쪽 입력 단자로 끌어 잇습니다. 이미 와이어가 들어간 입력에 새 와이어를 끌어오면 기존 연결은 지워지고 새 연결로 바뀝니다. 여러 개를 한 입력에 모으거나 연결을 끊을 때는 키를 같이 누릅니다.</p>
+<p>루텐은 2014년 3월 그래스호퍼 포럼에서 세 가지 키를 한 번에 정리했습니다. 기존 와이어를 남기려면 새 와이어를 만들 때 Shift를 누르고, Ctrl을 누르면 <mark>와이어 위를 다시 따라 그어 지울 수 있고</mark>, Shift와 Ctrl을 함께 누른 채 누르면 한 단자의 와이어를 모두 다른 단자로 옮긴다고 적었습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>누르는 키</th>
+<th>끌기</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">없음</td>
+<td class="nw">출력에서 입력으로</td>
+<td>새로 잇기, 그 입력의 기존 연결은 지워짐</td>
+</tr>
+<tr>
+<td class="nw">Shift</td>
+<td class="nw">출력에서 입력으로</td>
+<td>기존 연결을 남기고 하나 더 잇기</td>
+</tr>
+<tr>
+<td class="nw">Ctrl</td>
+<td>이미 있는 와이어를 다시 따라 긋기</td>
+<td class="nw">그 와이어 끊기</td>
+</tr>
+<tr>
+<td>Ctrl + Shift</td>
+<td>단자에서 다른 단자로</td>
+<td>와이어를 모두 옮기기</td>
+</tr>
+</tbody>
+</table></div>
+<div class="stats"><div><b>Shift</b><span>연결 더하기</span></div><div><b>Ctrl</b><span>연결 끊기</span></div><div><b>Ctrl + Shift</b><span>연결 옮기기</span></div></div>
+
+<p>키 조합이 손에 안 붙으면 메뉴로 끊어도 됩니다. 2019년 5월 맥닐 포럼에서 와이어를 어떻게 지우느냐는 질문에 루텐은 <u>받는 쪽 단자의 메뉴를 쓰거나 Ctrl을 누른 채 와이어를 다시 그으라</u>고 답했습니다. 입력 단자를 오른쪽 클릭하면 Disconnect 항목이 있고, 여기서 와이어 하나를 고르거나 Disconnect All로 한꺼번에 끊습니다.</p>
+<p>반대로 Shift를 누르지 않았는데도 새 와이어가 기존 연결을 지우지 않고 옆에 붙는다면 라이노 버전을 먼저 봅니다. 2021년 1월 맥닐 포럼에 이런 일이 생긴다는 질문이 올라왔고, 라이노 6.33을 쓰던 질문자는 라이노 7.2.2를 새로 깐 뒤 문제가 없어졌다고 적었습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-first-launch/fig_wires.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-first-launch/fig_wires.jpg" alt="와이어를 잇고 끊는 네 가지 동작. Shift는 더하기, Ctrl은 끊기, Ctrl과 Shift를 함께 누르면 옮기기입니다." loading="lazy" width="2400" height="1350"></a><figcaption>와이어를 잇고 끊는 네 가지 동작. Shift는 더하기, Ctrl은 끊기, Ctrl과 Shift를 함께 누르면 옮기기입니다.</figcaption></figure>
+<h2 id="s6">그래스호퍼 독학 순서</h2>
+<p>그래스호퍼 독학은 플러그인보다 기본 컴포넌트와 데이터 흐름이 먼저입니다. 첫 교재는 이미 PC에 있습니다. 라이노 8 그래스호퍼의 Help 메뉴에는 Tutorial Files 항목이 있고, 디지트 작업 PC의 라이노 8 설치 폴더 Plug‑ins\Grasshopper\Tutorials에는 "00 From Rhino To Grasshopper"⁠부터 "07 Column Arcade"⁠까지 <mark class="nw">예제 파일 8개</mark>가 번호 순서로 들어 있습니다. 03번 파일 이름이 "Wires and Conversions"⁠이니 앞에서 본 와이어 연습도 이 안에 있습니다.</p>
+<p>그 다음은 순서가 있는 강의를 따라가는 편이 빠릅니다. 디지트 강의실의 <a href="../class.html#b2">그래스호퍼 쌩초보 놀이터</a> 21편은 이 순서로 짜여 있습니다.</p>
+<ol>
+<li>인터페이스와 컴포넌트, 컴포넌트 분류 세 편</li>
+<li>컴포넌트 사용해 보기</li>
+<li>데이터 매칭과 와이어</li>
+<li>벡터와 유닛 벡터</li>
+<li>도메인, 커브와 서피스 차수</li>
+<li>Evaluate Curve, Evaluate Surface</li>
+<li>참과 거짓 논리, 메쉬</li>
+</ol>
+<p>데이터 매칭은 강의에서도 "⁠나중에라도 꼭 이해하시길"⁠이라는 제목을 달아 두 편으로 나눴습니다. 기본 개념을 지나면 <a href="../class.html#b4">그래스호퍼 기본</a> 11편에서 Set과 Bake, Domain 분할을 다루고, 보로노이 파빌리온이나 어트랙터처럼 1분 안팎으로 결과를 먼저 보여 주는 <a href="../class.html#p2">그래스호퍼 스피드 모델링</a>으로 넘어갑니다.</p>
+<blockquote class="call">
+<p>플러그인은 기본 탭으로 원하는 형상을 한 번 만들어 본 뒤에 깝니다.</p>
+</blockquote>
+<p>라이노 자체가 아직 낯설다면 그래스호퍼보다 라이노 명령을 먼저 익힙니다. 그래스호퍼에서 만든 결과를 확인하고 다듬는 곳은 결국 라이노 뷰포트이기 때문입니다. 라이노 명령을 짧은 글자로 부르는 법은 <a href="rhino-alias-shortcuts.html">라이노 단축키 별칭 노트</a>에 정리했습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-first-launch/fig_study_order.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-first-launch/fig_study_order.jpg" alt="그래스호퍼 독학은 기본 예제 파일, 컴포넌트와 데이터, 개념, 따라 만들기, 플러그인 순서로 넓혀 갑니다." loading="lazy" width="2400" height="1350"></a><figcaption>그래스호퍼 독학은 기본 예제 파일, 컴포넌트와 데이터, 개념, 따라 만들기, 플러그인 순서로 넓혀 갑니다.</figcaption></figure>
+<h2 id="s7">처음 켰을 때 막히면 이 순서로 본다</h2>
+<p>처음 며칠 동안 자주 생기는 증상과 고치는 곳을 한 표에 모았습니다. 대부분 설치 문제가 아니라 메뉴 체크 하나입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그래스호퍼 메뉴가 안 보인다</td>
+<td>라이노 명령행에 Grasshopper 입력</td>
+</tr>
+<tr>
+<td>위쪽 탭 줄이 사라졌다</td>
+<td>View &gt; Component Tabs</td>
+</tr>
+<tr>
+<td>컴포넌트가 그림만 있어 구분이 안 된다</td>
+<td>Display &gt; Draw Icons 끄기</td>
+</tr>
+<tr>
+<td>단자 글자가 A, B뿐이다</td>
+<td>Display &gt; Draw Full Names 켜기</td>
+</tr>
+<tr>
+<td>찾는 컴포넌트가 탭에 없다</td>
+<td>캔버스 빈 곳 두 번 눌러 이름 검색</td>
+</tr>
+<tr>
+<td>새 와이어를 이으니 이전 연결이 사라진다</td>
+<td>Shift를 누른 채 다시 잇기</td>
+</tr>
+<tr>
+<td>와이어 하나만 끊고 싶다</td>
+<td>Ctrl을 누른 채 다시 긋기, 또는 입력 단자 오른쪽 클릭 &gt; Disconnect</td>
+</tr>
+<tr>
+<td>플러그인 탭이 안 보인다</td>
+<td>플러그인 설치 노트의 점검 순서</td>
+</tr>
+</tbody>
+</table></div>
+<p><u>표의 위쪽 다섯 줄은 모두 그래스호퍼 창 안 메뉴에서 고칩니다.</u> 라이노 메뉴가 아니라 그래스호퍼 창 맨 위 File, Edit, View, Display 줄입니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>그래스호퍼는 무료인가요?</strong>
+라이노가 있으면 추가 비용이 없습니다. 맥닐 그래스호퍼 소개 페이지는 모든 라이노에 그래스호퍼가 들어 있고 추가 라이선스나 구독이 필요 없다고 적었습니다. 라이노 자체의 가격과 학생용 라이선스는 <a href="rhino9-price-student-license.html">라이노 9 가격 노트</a>에 정리했습니다.</p>
+<p><strong>라이노 8에서 Grasshopper를 쳤는데 창이 안 뜨면 어떻게 하나요?</strong>
+명령 이름 앞에 하이픈을 붙인 -⁠Grasshopper를 쓰면 창을 직접 불러낼 수 있습니다. 라이노 8 도움말은 이 명령에 Show, Hide, Toggle 같은 옵션이 있고, Show는 그래스호퍼 창을 열며 플러그인이 아직 로드되지 않았으면 로드한다고 적었습니다. 명령행에서 -⁠Grasshopper를 치고 Show를 고릅니다.</p>
+<p><strong>검색으로는 나오는데 탭에서는 컴포넌트가 안 보입니다.</strong>
+자주 쓰지 않는 컴포넌트는 탭에 바로 펼쳐지지 않고 패널 아래 드롭다운 안에 들어가 있습니다. View 메뉴의 Obscure Components를 켜면 이런 컴포넌트까지 탭에 펼쳐 보입니다. 놓인 컴포넌트의 탭 위치는 Ctrl과 Alt를 누른 채 눌러 확인합니다.</p>
+<p><strong>와이어 여러 개를 한 번에 끊을 수 있나요?</strong>
+입력 단자를 오른쪽 클릭해 Disconnect All을 고르면 그 단자로 들어오는 와이어가 모두 끊깁니다. 와이어를 끊지 않고 다른 단자로 통째로 옮기려면 Ctrl과 Shift를 함께 누른 채 끕니다.</p>
+<p><strong>라이노 9에서도 같은 방법인가요?</strong>
+라이노 9 새 기능 페이지는 그래스호퍼 1과 그래스호퍼 2를 나눠 소개합니다. 맥닐은 그래스호퍼 2를 처음부터 다시 쓴 버전이라고 소개하고, 루텐이 10년 넘게 다시 설계했다고 적었습니다. 이 글의 메뉴와 키 설명은 그래스호퍼 1 기준입니다.</p>
+<p>이 글의 메뉴 이름과 키 동작은 2026년 11월 기준 맥닐 라이노 6 새 기능 페이지, 라이노 7, 8 공식 도움말⁠(Grasshopper 명령), 그래스호퍼 개발자 문서, 맥닐 포럼과 그래스호퍼 포럼의 데이비드 루텐 답변, 그리고 디지트 작업 PC에 깔린 라이노 8 그래스호퍼 1을 기준으로 합니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="rhino-self-study-order.html"><img src="img/rhino-self-study-order/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 독학 순서, 설치부터 첫 모델까지 무엇을 먼저 익히나</span></a><a href="rhino-alias-shortcuts.html"><img src="img/rhino-alias-shortcuts/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 단축키 설정, 별칭⁠(Alias) 만들고 txt로 가져오는 법</span></a><a href="rhino9-price-student-license.html"><img src="img/rhino9-price-student-license/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 9 가격은 얼마이고 학생용은 무료인가, 체험판으로 어디까지 되나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

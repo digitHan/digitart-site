@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>한국 건축학과 출신이 미국에서 건축 설계로 취업하려면, 비자와 건축사 자격 정리</title>
+    <link>https://digitart.kr/notes/us-architecture-job.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/us-architecture-job.html</guid>
+    <description>미국 설계사무소 취업에 필요한 비자 경로(F-1 OPT, STEM OPT, H-1B, E-2)와 미국 건축사 자격(NAAB 학위, AXP 3,740시간, ARE 6과목), architect 호칭 제한, BLS 연봉을 공식 원문 기준으로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/us-architecture-job/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 포트폴리오 표지와 제본은 어떻게 하나, 인쇄 전에 확인할 재단 여백과 CMYK, 외주 점검까지</title>
+    <link>https://digitart.kr/notes/portfolio-cover-binding.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-cover-binding.html</guid>
+    <description>건축 포트폴리오를 종이로 뽑을 때 고르는 제본 방식(무선, 중철, 스프링, 레이플랫, 하드커버)의 특징과 표지 펼침면, 재단 여백, CMYK, 300dpi, 종이와 코팅, 인쇄 외주 점검 목록을 인쇄소 공식 작업 가이드 원문 기준으로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-cover-binding/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>화장실 설계 치수는 몇 mm인가, 장애인 화장실 1.6×2.0m부터 칸막이 틈과 안목치수까지</title>
+    <link>https://digitart.kr/notes/bathroom-design-dimensions.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/bathroom-design-dimensions.html</guid>
+    <description>편의증진법 시행규칙 별표 1의 장애인 화장실 크기와 변기, 손잡이 높이, 공중화장실법 시행령 별표의 칸막이 틈, 서울시 지침의 대변기 칸 권장 폭, 주택 욕실의 안목치수 원칙을 조문 번호와 함께 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/bathroom-design-dimensions/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나</title>
     <link>https://digitart.kr/notes/architecture-diagram-types.html</link>

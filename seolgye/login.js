@@ -66,7 +66,7 @@
     link: '링크가 맞지 않습니다. 다시 로그인해 주세요.', link_old: '링크가 지났거나 이미 썼습니다. 다시 로그인해 주세요.',
     login: '로그인이 풀렸습니다. 다시 로그인해 주세요.', agree: '만 14세 이상인지 확인해 주세요.', empty: '이름, 학교, 학과를 적고 신분을 하나 이상 골라 주세요.',
     promise: '취소 약속에 체크해 주세요.', provide: '모임장 제공 동의에 체크해 주세요.', dup: '이미 신청한 모임입니다.', net: '연결이 잠시 끊겼습니다. 다시 눌러 주세요.', server: '잠시 뒤 다시 해 주세요.',
-    o_empty: '빈 칸을 모두 채워 주세요.', o_tag: '말머리를 하나 골라 주세요.', o_date: '모임 날짜는 오늘부터 나흘 뒤 이후로 골라 주세요.', o_close: '신청 마감일은 모임 나흘 전까지로 정해 주세요.',
+    o_empty: '빈 칸을 모두 채워 주세요.', o_tag: '말머리를 하나 골라 주세요.', o_date: '모임 날짜는 오늘부터 닷새 뒤 이후로 골라 주세요.', o_close: '신청 마감일은 모임 나흘 전까지로 정해 주세요.',
     o_long: '글이 너무 깁니다. 제목은 40자, 모이는 곳과 비용은 60자, 하고 싶은 것은 300자까지 적을 수 있습니다.',
     o_max: '최대 인원은 2명에서 20명 사이로 적어 주세요.', o_chat: "오픈채팅 링크는 'https://open.kakao.com/' 으로 시작하는 주소를 넣어 주세요.", o_check: '확인 5개에 모두 체크해 주세요.',
     r_empty: '무슨 일이 있었는지 적어 주세요.', r_long: '내용은 2,000자까지 적을 수 있습니다.', r_long_m: '모임 제목 또는 번호는 100자까지 적을 수 있습니다.', slow: '잠시 뒤 다시 보내 주세요.', too_many_r: '오늘은 신고를 더 받을 수 없습니다. dbxkrvk2@naver.com 으로 보내 주세요.',
@@ -236,7 +236,8 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
 <label class="ck"><input class="opx" type="checkbox"><span>신청자 정보는 이 모임 연락에만 쓰고, 모임이 끝나고 30일 안에 지웁니다.</span></label>
 <div class="er"></div><button class="sgb">보내기</button>`);
     const b = $('.sgb', box), er = $('.er', box), D = $('#opd', box), C = $('#opc', box);
-    const min = addD(today(), 4); D.min = min; C.min = today();
+    /* 화면은 오늘+5일부터(4-7 12-07: +4면 마감이 오늘이라 게시 뒤 바로 마감). 서버는 +4 그대로 */
+    const min = addD(today(), 5); D.min = min; C.min = today();
     $('#opt', box).value = e.title || ''; $('#opl', box).value = e.place || '';
     const syncC = () => { if (!D.value) return; const c = addD(D.value, -4); C.max = c; if (!C.value || C.value > c) C.value = c < today() ? '' : c; };
     if (e.date && e.date >= min) { D.value = e.date; syncC(); }
@@ -400,9 +401,9 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
       el.querySelectorAll('.go').forEach(g => { g.textContent = '신청 마감'; g.setAttribute('aria-disabled', 'true'); });
     });
   }
-  /* 행사 마지막 날이 모임을 열 수 있는 첫날(오늘+4일)보다 이르면 '이 행사로 모임 열기'를 숨긴다(4-7 5차 점검 4번) */
+  /* 행사 마지막 날이 모임을 열 수 있는 첫날(오늘+5일)보다 이르면 '이 행사로 모임 열기'를 숨긴다(4-7 5차 점검 4번) */
   function nearEv() {
-    const t = today(), min = addD(t, 4), y0 = +t.slice(0, 4);
+    const t = today(), min = addD(t, 5), y0 = +t.slice(0, 4);
     document.querySelectorAll('.ev li').forEach(li => {
       const a = li.querySelector('.ea a[href="#sg-open"]'), w = [...(($('.ew', li) || {}).textContent || '').matchAll(/(\d{1,2})\/(\d{1,2})/g)];
       if (!a || !w.length) return;

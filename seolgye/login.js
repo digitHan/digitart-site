@@ -10,7 +10,7 @@
   const TAGS = ['답사 동행', '전시와 행사', '졸전 투어', '동네산책', '모각작', '선배 만남']; // 모임 말머리 (12-07 디지트: 모임 열기와 신고도 사이트 안에서)
   const STATUS = ['1학년', '2학년', '3학년', '4학년', '5학년', '휴학', '대학원', '졸업', '실무']; // 4-7 19_딱지안, 폼과 같게
   const AGES = ['20대', '30대', '40대', '50대', '60대 이상'];
-  /* 신청 마감(모임 사흘 전, 글의 data-close)과 결과 발표(마감 이틀 뒤 오전). 마감 다음 날 0시(한국 시각)에 닫는다. 4-7 22_신청_확정_규칙 */
+  /* 신청 마감(모임 나흘 전, 12-07 부장 판정 E, 글의 data-close)과 결과 발표(마감 이틀 뒤 오전). 마감 다음 날 0시(한국 시각)에 닫는다. 4-7 22_신청_확정_규칙 */
   const DAY = 86400000;
   const kst = c => Date.parse(c + 'T00:00:00+09:00');
   const isClosed = c => !!c && !isNaN(kst(c)) && Date.now() >= kst(c) + DAY;
@@ -66,9 +66,10 @@
     link: '링크가 맞지 않습니다. 다시 로그인해 주세요.', link_old: '링크가 지났거나 이미 썼습니다. 다시 로그인해 주세요.',
     login: '로그인이 풀렸습니다. 다시 로그인해 주세요.', agree: '만 14세 이상인지 확인해 주세요.', empty: '이름, 학교, 학과를 적고 신분을 하나 이상 골라 주세요.',
     promise: '취소 약속에 체크해 주세요.', provide: '모임장 제공 동의에 체크해 주세요.', dup: '이미 신청한 모임입니다.', net: '연결이 잠시 끊겼습니다. 다시 눌러 주세요.', server: '잠시 뒤 다시 해 주세요.',
-    o_empty: '빈 칸을 모두 채워 주세요.', o_date: '모임 날짜를 다시 확인해 주세요. 오늘 이후 날짜만 열 수 있습니다.', o_close: '신청 마감일은 오늘부터 모임 사흘 전 사이로 정해 주세요.',
+    o_empty: '빈 칸을 모두 채워 주세요.', o_date: '모임 날짜는 오늘부터 나흘 뒤 이후로 골라 주세요.', o_close: '신청 마감일은 모임 나흘 전까지로 정해 주세요.',
+    o_long: '글이 너무 깁니다. 제목은 40자, 모이는 곳과 비용은 60자, 하고 싶은 것은 300자까지 적을 수 있습니다.',
     o_max: '최대 인원은 2명에서 20명 사이로 적어 주세요.', o_chat: "오픈채팅 링크는 'https://open.kakao.com/' 으로 시작하는 주소를 넣어 주세요.", o_check: '확인 5개에 모두 체크해 주세요.',
-    r_empty: '무슨 일이 있었는지 적어 주세요.', too_many_r: '오늘은 신고를 더 받을 수 없습니다. dbxkrvk2@naver.com 으로 보내 주세요.',
+    r_empty: '무슨 일이 있었는지 적어 주세요.', r_long: '내용은 2,000자까지 적을 수 있습니다.', r_long_m: '모임 제목 또는 번호는 100자까지 적을 수 있습니다.', slow: '잠시 뒤 다시 보내 주세요.', too_many_r: '오늘은 신고를 더 받을 수 없습니다. dbxkrvk2@naver.com 으로 보내 주세요.',
   };
   const err = r => ERR[r && r.err] || ERR.server;
 
@@ -222,7 +223,7 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
 <label for="opl">모이는 곳</label><input id="opl" type="text" maxlength="60" placeholder="예: 시청역 4번 출구, 서울시청 본관 입구">
 <p class="hn">역 출구, 건물 입구처럼 누구나 찾기 쉬운 공공장소로 정해 주세요.</p>
 <div class="hf"><div><label for="opn">최대 인원</label><input id="opn" type="number" min="2" max="20" inputmode="numeric" placeholder="2~20"></div><div><label for="opc">신청 마감일</label><input id="opc" type="date"></div></div>
-<p class="hn">신청 마감일은 모임 사흘 전까지입니다. 날짜를 고르면 사흘 전으로 맞춰 둡니다.</p>
+<p class="hn">신청 마감일은 모임 나흘 전까지입니다. 날짜를 고르면 나흘 전으로 맞춰 둡니다.</p>
 <label for="opm">비용</label><input id="opm" type="text" maxlength="60" placeholder="예: 입장료 각자, 없으면 없음">
 <p class="hn">입장료처럼 각자 내는 비용은 괜찮지만, 모임장이 돈을 걷는 모임은 열 수 없습니다.</p>
 <label for="opw">하고 싶은 것</label><textarea id="opw" maxlength="300" placeholder="두세 줄로 적어 주세요"></textarea>
@@ -235,9 +236,9 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
 <label class="ck"><input class="opx" type="checkbox"><span>신청자 정보는 이 모임 연락에만 쓰고, 모임이 끝나고 30일 안에 지웁니다.</span></label>
 <div class="er"></div><button class="sgb">보내기</button>`);
     const b = $('.sgb', box), er = $('.er', box), D = $('#opd', box), C = $('#opc', box);
-    const min = addD(today(), 3); D.min = min; C.min = today();
+    const min = addD(today(), 4); D.min = min; C.min = today();
     $('#opt', box).value = e.title || ''; $('#opl', box).value = e.place || '';
-    const syncC = () => { if (!D.value) return; const c = addD(D.value, -3); C.max = c; if (!C.value || C.value > c) C.value = c < today() ? '' : c; };
+    const syncC = () => { if (!D.value) return; const c = addD(D.value, -4); C.max = c; if (!C.value || C.value > c) C.value = c < today() ? '' : c; };
     if (e.date && e.date >= min) { D.value = e.date; syncC(); }
     D.addEventListener('change', syncC);
     box.addEventListener('input', () => { er.textContent = ''; });
@@ -246,7 +247,7 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
       const v = id => $('#' + id, box).value.trim();
       const o = { act: 'open', s: store.get(KEY), tag: ($('#opk .ch.on', box) || {}).textContent || '', title: v('opt'), date: v('opd'), time: v('oph'), place: v('opl'), max: v('opn'), cost: v('opm'), what: v('opw'), close: v('opc'), chat: v('opo') };
       const bad = !o.tag ? 'o_empty' : ['title', 'date', 'time', 'place', 'max', 'cost', 'what', 'close', 'chat'].some(k => !o[k]) ? 'o_empty'
-        : o.date < min ? 'o_date' : (o.close < today() || o.close > addD(o.date, -3)) ? 'o_close'
+        : o.date < min ? 'o_date' : (o.close < today() || o.close > addD(o.date, -4)) ? 'o_close'
         : !(+o.max >= 2 && +o.max <= 20 && /^\d+$/.test(o.max)) ? 'o_max' : !/^https:\/\/open\.kakao\.com\/\S+$/.test(o.chat) ? 'o_chat'
         : [...box.querySelectorAll('.opx')].some(x => !x.checked) ? 'o_check' : '';
       if (bad) { er.textContent = ERR[bad]; return; }
@@ -262,17 +263,20 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
   /* 6) 신고 (로그인 없이도) */
   function askReport(meet) {
     const box = open(`<h3>신고하기</h3><p class="w112">지금 위험하다면 112에 먼저 신고해 주세요.</p>
-<label for="rpm">모임 제목 또는 번호</label><input id="rpm" type="text" maxlength="80">
-<label for="rpw">무슨 일이 있었나요</label><textarea id="rpw" maxlength="1000"></textarea>
-<label for="rpe">답을 받을 메일 (선택)</label><input id="rpe" type="email" maxlength="120" placeholder="적지 않으면 답을 드릴 수 없습니다" autocomplete="email">
+<label for="rpm">모임 제목 또는 번호</label><input id="rpm" type="text" maxlength="100">
+<label for="rpw">무슨 일이 있었나요</label><textarea id="rpw" maxlength="2000"></textarea>
+<label for="rpe">답을 받을 메일 (선택)</label><input id="rpe" type="email" maxlength="100" placeholder="적지 않으면 답을 드릴 수 없습니다" autocomplete="email">
 <p class="hn">운영자만 봅니다. 모임장이나 다른 사람에게 보이지 않습니다.</p>
 <div class="er"></div><button class="sgb">보내기</button>`);
     const b = $('.sgb', box), er = $('.er', box);
     $('#rpm', box).value = meet || ''; if (me) $('#rpe', box).value = me.email;
     box.addEventListener('input', () => { er.textContent = ''; });
     b.onclick = () => {
-      const o = { act: 'report', s: store.get(KEY) || '', meet: $('#rpm', box).value.trim(), what: $('#rpw', box).value.trim(), reply: $('#rpe', box).value.trim() };
+      let dev = store.get('sgd_dev'); if (!dev) { dev = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('sgd_dev', dev); }
+      const o = { act: 'report', s: store.get(KEY) || '', dev, meet: $('#rpm', box).value.trim(), what: $('#rpw', box).value.trim(), reply: $('#rpe', box).value.trim() };
       if (!o.what) { er.textContent = ERR.r_empty; return; }
+      if (o.what.length > 2000) { er.textContent = ERR.r_long; return; }
+      if (o.meet.length > 100) { er.textContent = ERR.r_long_m; return; }
       if (o.reply && !okMail(o.reply)) { er.textContent = ERR.bad_mail; return; }
       busy(b, true);
       call(o).then(r => {

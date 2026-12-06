@@ -286,7 +286,7 @@ body.sent .steps,body.sent .wrap,body.sent .hero{display:none}
       <div class="sec-h"><em>01</em><h2>문의 종류</h2><p>하나를 골라 주세요</p></div>
       <div class="types" id="types">
         <label class="type"><input type="radio" name="type" value="ad"><span class="mk"></span><span class="no">01</span><b>광고 협업</b><p>유튜브, 인스타그램에서 제품이나 서비스를 소개합니다.</p></label>
-        <label class="type"><input type="radio" name="type" value="class"><span class="mk"></span><span class="no">02</span><b>강의, 특강 섭외</b><p>학교, 기관, 기업에서 라이노와 AI 강의를 엽니다.</p></label>
+        <label class="type"><input type="radio" name="type" value="class"><span class="mk"></span><span class="no">02</span><b>강의, 특강 섭외</b><p>학교, 기관, 기업에서 라이노와 AI 강의를 엽니다. 기업 임직원 대상 AI 업무 강의도 합니다.</p></label>
         <label class="type"><input type="radio" name="type" value="work"><span class="mk"></span><span class="no">03</span><b>콘텐츠 개발 외주</b><p>VR 콘텐츠, 공간 투어, 교육 콘텐츠를 기획부터 개발까지 맡깁니다.</p></label>
         <label class="type"><input type="radio" name="type" value="etc"><span class="mk"></span><span class="no">04</span><b>그 밖의 문의</b><p>위에 없는 제안이나 궁금한 점을 보냅니다.</p></label>
         <p class="err" style="grid-column:1/-1;padding:0 0 4px 2px">문의 종류를 먼저 골라 주세요.</p>
@@ -349,7 +349,7 @@ body.sent .steps,body.sent .wrap,body.sent .hero{display:none}
 <section class="fin" id="done" aria-live="polite">
   <div class="kicker"><i></i>문의하기</div>
   <p class="big" style="margin-top:24px">보냈습니다<i>.</i></p>
-  <p class="lead">문의를 잘 받았습니다. 내용을 읽고 적어 주신 메일로 답장드립니다.</p>
+  <p class="lead">문의를 잘 받았습니다. 내용을 읽고 2영업일 안에 적어 주신 메일로 답장드립니다.</p>
   <div class="box"><div class="pv" id="donePv"></div></div>
   <div class="links"><a class="p" href="index.html">처음으로</a><a href="class.html">강의 보기</a></div>
 </section>
@@ -375,11 +375,12 @@ const TYPES={
   class:{label:"강의, 특강 섭외",tag:"강의 섭외",title:"강의 내용",nameLb:"담당자 이름",key:"org",f:[
     {k:"org",l:"기관명",t:"text",req:1,ph:"학교, 기관, 회사 이름",ac:"organization"},
     {k:"people",l:"인원",t:"text",ph:"예: 40명 안팎",im:"numeric"},
-    {k:"target",l:"대상",t:"pick",req:1,full:1,o:["대학생","고등학생","직장인","일반인","그 밖의 대상"]},
+    {k:"target",l:"대상",t:"pick",req:1,full:1,o:["기업 임직원","대학생","고등학생","직장인","일반인","그 밖의 대상"]},
+    {k:"format",l:"강의 형식",t:"pick",full:1,o:["입문 특강 2시간","실습 과정 3회 또는 4회","반나절 실습 3시간","아직 모름"]},
     {k:"date",l:"희망 날짜와 시간",t:"text",req:1,full:1,ph:"예: 3월 둘째 주 화요일 오후 2시부터 2시간"},
     {k:"place",l:"장소",t:"pick",req:1,full:1,o:["온라인","오프라인"],more:{v:"오프라인",k:"region",ph:"지역이나 주소 (예: 서울 마포구)"}},
-    {k:"topic",l:"원하는 주제",t:"area",req:1,full:1,ph:"예: 건축학과 신입생을 위한 라이노 첫걸음, AI로 하는 건축 시각화"},
-    {k:"msg",l:"하고 싶은 말",t:"area",full:1,ph:"수강생 수준, 준비된 장비, 강사료 같은 것"}]},
+    {k:"topic",l:"원하는 주제",t:"area",req:1,full:1,ph:"예: 설계팀 보고서와 제안서 초안을 AI로 쓰기, 건축학과 신입생을 위한 라이노 첫걸음, AI로 하는 건축 시각화"},
+    {k:"msg",l:"하고 싶은 말",t:"area",full:1,ph:"수강생 수준, 지금 쓰는 프로그램과 AI 도구, 준비된 장비, 예산 같은 것"}]},
   work:{label:"콘텐츠 개발 외주",tag:"콘텐츠 개발",title:"외주 내용",nameLb:"담당자 이름",key:"company",f:[
     {k:"company",l:"회사명",t:"text",req:1,ph:"회사나 팀 이름 (개인이면 개인)",ac:"organization"},
     {k:"due",l:"희망 마감",t:"text",ph:"예: 2월 말까지"},

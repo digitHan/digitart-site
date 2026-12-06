@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나 | 디지트</title>
+<meta name="description" content="나노바나나 같은 이미지 AI로 매스, 분해 액소노메트릭, 동선 다이어그램을 만들 때 프롬프트를 어떤 칸으로 짜는지, AI가 자주 틀리는 글자와 치수와 화살표를 어디서 고치는지, 라이노와 벡터 프로그램으로 마무리하는 순서와 참고 사이트까지 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/ai-architecture-diagram.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-07T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-07T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나 | 디지트">
+<meta property="og:description" content="나노바나나 같은 이미지 AI로 매스, 분해 액소노메트릭, 동선 다이어그램을 만들 때 프롬프트를 어떤 칸으로 짜는지, AI가 자주 틀리는 글자와 치수와 화살표를 어디서 고치는지, 라이노와 벡터 프로그램으로 마무리하는 순서와 참고 사이트까지 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/ai-architecture-diagram.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/ai-architecture-diagram/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나", "description": "나노바나나 같은 이미지 AI로 매스, 분해 액소노메트릭, 동선 다이어그램을 만들 때 프롬프트를 어떤 칸으로 짜는지, AI가 자주 틀리는 글자와 치수와 화살표를 어디서 고치는지, 라이노와 벡터 프로그램으로 마무리하는 순서와 참고 사이트까지 정리했습니다.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://digitart.kr/notes/img/ai-architecture-diagram/og.jpg", "url": "https://digitart.kr/notes/ai-architecture-diagram.html", "mainEntityOfPage": "https://digitart.kr/notes/ai-architecture-diagram.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나", "item": "https://digitart.kr/notes/ai-architecture-diagram.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI로 만든 다이어그램을 포트폴리오에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "분위기를 보여 주는 바탕으로는 쓸 수 있습니다. 다만 형태가 내 모델과 같은지, 글자와 숫자와 화살표를 직접 다시 넣었는지 확인한 뒤에 씁니다. 학교나 공모전에 AI 사용 규정이 있다면 그 규정을 먼저 따릅니다."}}, {"@type": "Question", "name": "프롬프트를 한국어로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 구글 AI 스튜디오 문서가 최상의 성능을 위해 권하는 언어 목록에 한국어(ko-KR)가 들어 있습니다. 투영 이름처럼 헷갈리는 용어만 '분해 액소노메트릭(exploded axonometric)'처럼 영어를 같이 적습니다."}}, {"@type": "Question", "name": "선 그림 없이 글만으로 다이어그램을 만들면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "분위기 참고용 그림은 만들 수 있습니다. 하지만 층수, 개수, 비례를 문장이 정하게 되어 내 설계와 다른 건물이 나옵니다. 패널에 들어갈 그림이라면 선 그림을 넣는 쪽이 고칠 곳이 적습니다."}}, {"@type": "Question", "name": "제미나이 앱에서 무료로 만든 이미지 해상도는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "구글 도움말 기준으로 Google AI 요금제가 없으면 1K, 요금제가 있으면 2K 해상도로 내려받습니다. 패널에 크게 쓸 그림이라도 글자와 선을 벡터 겹으로 올리면 읽어야 할 정보는 해상도와 상관없이 선명하게 남습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.07 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>AI는 다이어그램의 <strong>톤과 재료감</strong>을 빨리 입히지만, 형태는 내 모델에서 뽑은 선 그림을 넣어 고정하고 <mark>글자, 치수, 화살표는 사람이 벡터로 다시 얹습니다</mark>.</li><li>프롬프트는 <strong>종류와 투영, 형태 근거, 표현, 강조 한 곳, 비울 것, 비율</strong> 여섯 칸으로 짜고, 글자와 숫자는 그림에서 비워 둡니다.</li><li>도구는 제미나이 앱의 나노바나나 2가 무료이고, 2.1은 <mark>Google AI 요금제⁠(Plus 월 11,900원부터, 2026년 12월 기준)</mark>가 필요합니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/ai-architecture-diagram/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">AI로 건축 다이어그램을 만들 수 있나</a></li><li><a href="#s2">건축 다이어그램 AI 도구는 무엇을 쓰나, 무료로 되나</a></li><li><a href="#s3">건축 다이어그램 프롬프트는 어떻게 짜나</a></li><li><a href="#s4">매스, 분해 액소노메트릭, 동선 다이어그램 프롬프트 예시</a></li><li><a href="#s5">AI 다이어그램은 어디가 자주 틀리나, 글자와 치수와 화살표</a></li><li><a href="#s6">손이나 CAD로 마무리하는 순서는</a></li><li><a href="#s7">건축 다이어그램 참고 사이트는 어디를 보나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">AI로 건축 다이어그램을 만들 수 있나</h2>
+<p>만들 수 있습니다. 다만 AI가 잘하는 몫은 <mark>재료감, 그림자, 선의 분위기 같은 톤</mark>이고, 층수와 치수와 동선처럼 읽어야 하는 정보는 내 모델과 도면에서 가져와야 합니다. 그래서 다이어그램 한 장을 AI에게 통째로 맡기기보다 다섯 단계로 나눠 한 단계만 맡기는 편이 어디서 틀렸는지 찾고 고치기 쉽습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-architecture-diagram/fig_workflow.jpg" target="_blank" rel="noopener"><img src="img/ai-architecture-diagram/fig_workflow.jpg" alt="형태를 정하고 선을 뽑는 1, 2단계와 글자를 지우고 라벨을 얹는 4, 5단계는 사람 몫이고, AI는 3단계 톤 입히기만 맡습니다." loading="lazy" width="2400" height="1350"></a><figcaption>형태를 정하고 선을 뽑는 1, 2단계와 글자를 지우고 라벨을 얹는 4, 5단계는 사람 몫이고, AI는 3단계 톤 입히기만 맡습니다.</figcaption></figure>
+<p>구글은 나노바나나 2.1을 소개하며 "⁠정확하고 상세한 인포그래픽과 다이어그램을 만듭니다"⁠라고 적었습니다. 그런데 건축 다이어그램의 정확함은 그림이 깔끔한지가 아니라 <u class="nw">내 설계와 맞는지</u>로 판정됩니다. 기둥이 몇 개인지, 복도 폭이 몇 mm인지는 모델이 알 수 없으니, 이 정보는 처음부터 사람이 넣는다고 정해 두는 것이 출발점입니다.</p>
+<p>다이어그램 종류 자체가 궁금하다면 <a href="architecture-diagram-types.html">건축 다이어그램 종류 12가지</a>에 단계별로 정리해 두었습니다. 이 글은 그중 매스, 분해 액소노메트릭, 동선 세 가지를 AI로 만드는 과정을 다룹니다.</p>
+<h2 id="s2">건축 다이어그램 AI 도구는 무엇을 쓰나, 무료로 되나</h2>
+<p>선 그림을 넣고 톤만 바꾸는 작업이라 <mark>그림을 넣어 고치는 기능이 있는 이미지 AI</mark>면 됩니다. 구글 제미나이 앱의 나노바나나와 챗GPT 이미지 생성이 대표적입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>무료로 되는 것</th>
+<th>유료로 넓어지는 것 (2026년 12월 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제미나이 앱 나노바나나 2</td>
+<td>무료 사용, 1K 해상도로 내려받기</td>
+<td>Google AI 요금제 가입 시 2K로 내려받기</td>
+</tr>
+<tr>
+<td>제미나이 앱 나노바나나 2.1</td>
+<td class="nw">없음</td>
+<td>Google AI 요금제⁠(Plus 월 11,900원, Pro 월 29,000원)</td>
+</tr>
+<tr>
+<td>챗GPT 이미지 생성</td>
+<td>무료 요금제에서 제한적으로</td>
+<td>Go, Plus는 더 많이, Pro는 무제한</td>
+</tr>
+</tbody>
+</table></div>
+<div class="stats"><div><b>무료</b><span>제미나이 앱 나노바나나 2</span></div><div><b>월 11,900원</b><span>2.1을 쓰는 Google AI Plus</span></div><div><b>14장</b><span>한 번에 넣을 수 있는 참조 그림</span></div></div>
+
+<p>나노바나나 2.1과 2는 비율을 14가지 지원하고, 참조 그림을 최대 14장까지 넣을 수 있습니다. 다이어그램 작업에서는 내 모델 선 그림 한 장에 톤을 참고할 그림 한두 장으로 시작합니다. 렌더링 쪽 도구까지 넓혀 비교한 내용은 AI 건축 렌더링 도구 비교에 따로 있습니다.</p>
+<p>만든 이미지에는 표식이 남습니다. 구글은 생성한 모든 이미지에 보이지 않는 SynthID 워터마크를 넣고, 제미나이 앱에서는 눈에 보이는 워터마크도 함께 붙인다고 밝힙니다. 제미나이 앱에 이미지를 올리면 구글 AI로 만든 것인지 확인할 수도 있습니다.</p>
+<h2 id="s3">건축 다이어그램 프롬프트는 어떻게 짜나</h2>
+<p>여섯 칸으로 짭니다. <mark>종류와 투영, 형태 근거, 표현, 강조 한 곳, 비울 것, 비율</mark>입니다. 건축 사진 프롬프트가 빛과 렌즈에서 출발한다면, 다이어그램 프롬프트는 어떤 투영으로 그리는지와 무엇을 비워 둘지가 먼저입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-architecture-diagram/fig_prompt_parts.jpg" target="_blank" rel="noopener"><img src="img/ai-architecture-diagram/fig_prompt_parts.jpg" alt="분해 액소노메트릭을 예로 여섯 칸을 채웠습니다. 형태 근거와 비울 것 두 칸이 사진 프롬프트에는 없는 칸입니다." loading="lazy" width="2400" height="1350"></a><figcaption>분해 액소노메트릭을 예로 여섯 칸을 채웠습니다. 형태 근거와 비울 것 두 칸이 사진 프롬프트에는 없는 칸입니다.</figcaption></figure>
+<p><strong>형태 근거</strong> 칸은 "⁠넣은 선 그림의 층수와 위치를 그대로"⁠처럼 그림을 가리키는 문장입니다. 구글 AI 스튜디오 문서는 그림을 넣어 고칠 때 모델이 원본의 스타일, 빛, 원근을 맞춘다고 설명하고, 예시 문장에 "⁠이미지의 다른 요소는 바꾸지 말라"⁠는 말을 붙입니다. 같은 문서의 권장 사항에는 맥락과 의도를 적으라는 항목과, 요소가 많은 장면은 단계로 나눠 적으라는 항목이 있습니다. 다이어그램은 요소가 많은 그림이라 "⁠먼저 선을 정리하고, 그다음 2층 판만 노랗게"⁠처럼 순서를 나눠 적는 편이 맞습니다.</p>
+<p><strong>비울 것</strong> 칸에는 글자, 숫자, 화살표를 넣지 말라는 말과 라벨이 들어갈 여백 위치를 적습니다. 같은 문서는 '⁠차 없음'⁠처럼 빼는 말만 쓰기보다 원하는 장면을 긍정문으로 묘사하라고 권합니다. 그래서 '⁠글자 없음' 한 마디보다 "⁠오른쪽 3분의 1은 아무것도 없는 종이색 여백으로 남겨줘"⁠처럼 비운 자리의 모습을 적습니다.</p>
+<p><strong>강조 한 곳</strong>은 색 하나로 끝냅니다. 「<a href="../ebooks/diagram-100.html">다이어그램 100</a>」⁠은 같은 개념을 2D Blueprint, X‑ray/Neon, Iconic Solid, Hand Sketch 네 스타일로 그려 비교하는데, Iconic Solid는 단순한 매스에 핵심만 라임색으로 칠합니다. AI에게도 스타일 이름보다 "⁠강조색은 노랑 하나, 나머지는 흰색과 회색"⁠처럼 색의 개수를 정해 주면 AI가 고를 색의 폭이 그만큼 좁아집니다.</p>
+<h2 id="s4">매스, 분해 액소노메트릭, 동선 다이어그램 프롬프트 예시</h2>
+<p>세 종류는 AI에게 맡길 몫이 다릅니다. 매스는 재료감과 그림자, 분해 액소노메트릭은 층판의 질감, 동선은 평면 바탕의 톤까지만 맡기고 나머지는 남겨 둡니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-architecture-diagram/fig_three_types.jpg" target="_blank" rel="noopener"><img src="img/ai-architecture-diagram/fig_three_types.jpg" alt="같은 작은 건물을 세 가지로 그렸습니다. 아래 칸이 AI에 맡길 것과 손으로 남길 것입니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 작은 건물을 세 가지로 그렸습니다. 아래 칸이 AI에 맡길 것과 손으로 남길 것입니다.</figcaption></figure>
+<p>매스 다이어그램은 단계 그림을 한 장씩 따로 만듭니다. 단계마다 선 그림을 따로 넣어야 상자 크기가 내 모델과 같게 남고, 한 단계만 다시 고치기도 쉽습니다.</p>
+<blockquote class="call">
+<p>넣은 선 그림의 상자 형태와 크기를 그대로 두고, 흰 무광 모형처럼 질감을 입혀줘. 30도 등각 평행 투영, 왼쪽 위에서 오는 부드러운 빛, 위쪽 매스만 노란색으로 칠하고 글자와 숫자는 넣지 말아줘.</p>
+</blockquote>
+<p>분해 액소노메트릭은 <mark>층 사이 간격이 같아야 읽힙니다.</mark> 간격은 AI에게 맡기지 않고, 라이노에서 층판을 같은 거리만큼 띄운 뒤 그 선 그림을 넣습니다. 프롬프트에는 "⁠층판 사이 간격과 점선 위치를 바꾸지 말 것"⁠을 적고 질감과 색만 요청합니다.</p>
+<p>동선 다이어그램은 화살표를 AI에게 그리게 하지 않습니다. 평면 선 그림을 넣고 "⁠벽은 진한 회색 면, 바닥은 연한 종이색, 화살표와 글자는 넣지 말아줘"⁠까지만 요청합니다. 사람과 물건, 주 동선과 보조 동선을 선 모양으로 나누는 일은 마지막 벡터 단계에서 합니다.</p>
+<h2 id="s5">AI 다이어그램은 어디가 자주 틀리나, 글자와 치수와 화살표</h2>
+<p>초안을 받으면 <mark>글자, 치수, 화살표, 개수</mark> 네 곳부터 봅니다. 넷 다 그림이 예쁜지와 상관없이 설계를 틀리게 설명하게 만드는 곳입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-architecture-diagram/fig_errors.jpg" target="_blank" rel="noopener"><img src="img/ai-architecture-diagram/fig_errors.jpg" alt="평면 초안에서 먼저 볼 네 곳입니다. 뭉개진 글자, 도면과 맞지 않는 치수, 벽을 뚫는 화살표, 모델과 다른 기둥 개수를 표시했습니다." loading="lazy" width="2400" height="1350"></a><figcaption>평면 초안에서 먼저 볼 네 곳입니다. 뭉개진 글자, 도면과 맞지 않는 치수, 벽을 뚫는 화살표, 모델과 다른 기둥 개수를 표시했습니다.</figcaption></figure>
+<p>구글은 나노바나나 2.1이 더 깔끔하고 정확한 글자를 만든다고 소개하지만, 다이어그램 라벨은 작고 많아서 한 글자만 틀려도 고칠 일이 생깁니다. 구글 문서도 글자가 들어가는 이미지는 <u>글자를 먼저 만든 뒤 그 글자를 넣은 이미지를 요청할 때</u> 가장 잘 된다고 적었습니다. 다이어그램에서는 한 걸음 더 나가 글자를 아예 그림 밖으로 뺍니다. 디지트도 이미지 작업에서 배경 그림에는 글자를 넣지 않고, 제목과 라벨은 디자인 프로그램에서 따로 얹습니다.</p>
+<p>치수는 숫자 모양이 맞아도 값이 맞는지는 알 수 없습니다. 모델은 내 도면의 길이를 모르기 때문입니다. 화살표는 출입구와 계단의 위치를 근거로 그려야 하는데, AI 초안에서는 벽을 가로지르거나 방향의 근거가 없는 경우가 생깁니다. 기둥, 창, 층의 개수는 선 그림을 넣었더라도 맞는지 따로 봐야 하니, 초안을 내 모델 캡처와 겹쳐 놓고 하나씩 세어 봅니다.</p>
+<h2 id="s6">손이나 CAD로 마무리하는 순서는</h2>
+<p><mark class="nw">아래에서 위로 다섯 겹</mark>을 쌓습니다. AI 톤 이미지, 선 그림, 강조색, 화살표, 글자와 숫자 순서입니다. 아래 두 겹은 이미지, 위 세 겹은 벡터로 두면 크리틱에서 숫자 하나가 바뀌어도 그림을 다시 뽑지 않고 고칠 수 있습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-architecture-diagram/fig_finish_layers.jpg" target="_blank" rel="noopener"><img src="img/ai-architecture-diagram/fig_finish_layers.jpg" alt="마무리 다섯 겹입니다. 위 세 겹을 벡터로 두면 화살표와 숫자를 따로 고칠 수 있습니다." loading="lazy" width="2400" height="1350"></a><figcaption>마무리 다섯 겹입니다. 위 세 겹을 벡터로 두면 화살표와 숫자를 따로 고칠 수 있습니다.</figcaption></figure>
+<p>선 그림은 라이노의 Make2D로 뽑습니다. 맥닐 공식 도움말은 Make2D가 물체의 모서리와 외곽선을 한 개 또는 네 개 뷰에서 월드 Top 평면 위의 평평한 커브로 그린다고 설명합니다. 숨은선을 별도 레이어에 그리는 옵션, 실루엣을 굵게 그리는 옵션, 클리핑 평면과의 교차선을 그리는 옵션이 있어 단면 다이어그램의 밑그림도 여기서 나옵니다. 이 커브를 AI에 넣을 선 그림으로도 쓰고, 마지막 벡터 겹의 기준선으로도 다시 씁니다.</p>
+<p>위 세 겹은 일러스트레이터, 피그마, 무료 프로그램인 <span class="nw">잉크스케이프⁠(Inkscape)</span> 같은 벡터 프로그램에서 올립니다. 강조색은 한 가지, 화살표는 종류마다 실선과 점선처럼 선 모양을 달리하고, 글자는 마지막에 축척과 방위까지 넣고 끝냅니다. 「다이어그램 100」 2판도 2D Blueprint와 Iconic Solid 그림 200장을 직접 그린 벡터로 바꾸고 라벨을 한국어로 정리했습니다.</p>
+<blockquote class="call">
+<p>AI 그림은 맨 아래 한 겹으로만 쓰고, 읽을 정보는 모두 그 위 벡터 겹에 둡니다.</p>
+</blockquote>
+<h2 id="s7">건축 다이어그램 참고 사이트는 어디를 보나</h2>
+<p>다이어그램 톤을 정할 때는 실제 사례를 먼저 모아 두고 AI에 넣을 참고 그림을 고릅니다. 자주 쓰는 곳은 다음과 같습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사이트</th>
+<th>볼 것</th>
+<th>쓸 때 주의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.archdaily.com/tag/diagrams">ArchDaily Diagrams 태그</a></td>
+<td>분해 액소노메트릭 같은 다이어그램 기법 기사</td>
+<td>일부 기사는 구독자 전용</td>
+</tr>
+<tr>
+<td><a href="https://www.archdaily.com/tag/architectural-drawings">ArchDaily 건축 드로잉 태그</a></td>
+<td>드로잉 전시와 해마다 열리는 Architecture Drawing Prize 수상작 기사</td>
+<td>그림 저작권은 각 작가</td>
+</tr>
+<tr>
+<td><a href="https://thenounproject.com/pricing/">The Noun Project</a></td>
+<td>사람, 나무, 차 같은 다이어그램 아이콘</td>
+<td>무료 계정은 출처 표기 필요, Noun Pro는 연간 결제 기준 월 3.33달러</td>
+</tr>
+<tr>
+<td><a href="https://commons.wikimedia.org/wiki/Commons:Welcome">위키미디어 공용</a></td>
+<td>자유 라이선스 건축 사진</td>
+<td>파일마다 라이선스와 저작자 표기 조건이 다름</td>
+</tr>
+</tbody>
+</table></div>
+<p>ArchDaily Diagrams 태그에는 분해 액소노메트릭을 설계 도구로 다룬 기사와, 다이어그램 아이콘을 받을 수 있는 The Noun Project를 소개한 기사가 함께 올라와 있습니다. 위키미디어 공용은 퍼블릭 도메인과 자유 라이선스 미디어를 모은 저장소로, 2026년 12월 2일 기준 파일 수는 150,747,213개입니다. 「다이어그램 100」⁠의 실제 프로젝트 사진 200장도 이곳의 자유 라이선스 사진입니다.</p>
+<p>남의 다이어그램을 참고 그림으로 AI에 넣을 때는 톤만 빌리고 형태는 내 선 그림에서 가져옵니다. 참고 그림의 구도와 형태가 그대로 따라오면 남의 그림을 옮긴 결과가 됩니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>AI로 만든 다이어그램을 포트폴리오에 써도 되나요?</strong>
+분위기를 보여 주는 바탕으로는 쓸 수 있습니다. 다만 형태가 내 모델과 같은지, 글자와 숫자와 화살표를 직접 다시 넣었는지 확인한 뒤에 씁니다. 학교나 공모전에 AI 사용 규정이 있다면 그 규정을 먼저 따릅니다.</p>
+<p><strong>프롬프트를 한국어로 써도 되나요?</strong>
+됩니다. 구글 AI 스튜디오 문서가 최상의 성능을 위해 권하는 언어 목록에 <span class="nw">한국어⁠(ko‑KR)⁠가</span> 들어 있습니다. 투영 이름처럼 헷갈리는 용어만 '⁠분해 액소노메트릭⁠(exploded axonometric)'⁠처럼 영어를 같이 적습니다.</p>
+<p><strong>선 그림 없이 글만으로 다이어그램을 만들면 안 되나요?</strong>
+분위기 참고용 그림은 만들 수 있습니다. 하지만 층수, 개수, 비례를 문장이 정하게 되어 내 설계와 다른 건물이 나옵니다. 패널에 들어갈 그림이라면 선 그림을 넣는 쪽이 고칠 곳이 적습니다.</p>
+<p><strong>제미나이 앱에서 무료로 만든 이미지 해상도는 얼마인가요?</strong>
+구글 도움말 기준으로 Google AI 요금제가 없으면 1K, 요금제가 있으면 2K 해상도로 내려받습니다. 패널에 크게 쓸 그림이라도 글자와 선을 벡터 겹으로 올리면 읽어야 할 정보는 해상도와 상관없이 선명하게 남습니다.</p>
+<p>이 글의 모델, 비율, 참조 그림 수, 프롬프트 권장 사항은 구글 AI 스튜디오 이미지 생성 문서, 요금과 해상도는 제미나이 도움말과 Google One 요금 페이지, Make2D는 라이노 8 도움말, 사이트 정보는 각 사이트 공식 페이지의 2026년 12월 2일 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/diagram-100.html"><img src="../ebooks/img/diagram-100/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[건축설계 백과사전] 다이어그램 100 2판</b><p>대지 분석부터 미래 기술까지 건축 다이어그램 키워드 100개를 정의, 4가지 스타일 도해와 그리는 순서, 실제 프로젝트 200건, 국문과 영문 포트폴리오 문장으로 521쪽에 정리한 설계 학생용 전자책입니다.</p><a class="gbtn" href="../ebooks/diagram-100.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="architecture-sketch-practice.html"><img src="img/architecture-sketch-practice/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>건축 스케치 그리는 법, 어떤 순서로 연습하고 AI로 어떻게 투시도로 바꾸나</span></a><a href="architecture-diagram-types.html"><img src="img/architecture-diagram-types/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>건축 다이어그램 종류 12가지, 설계 단계마다 언제 쓰나</span></a><a href="claude-code-rhino.html"><img src="img/claude-code-rhino/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>클로드 코드로 라이노 모델링, MCP로 연결하면 어디까지 되나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

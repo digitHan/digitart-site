@@ -1,0 +1,282 @@
+/* 설계동기 메일 로그인 1단계 (2-8, 2026-12-06, 12-07 딱지판: 학과, 신분, 나이대. 12-07 부장 판정 2: 아무 메일로나 로그인, .ac.kr 만 '건축학도' 딱지)
+   API 가 비어 있으면 시안 모드: 메일 대신 화면에서 링크를 열고, 저장은 이 브라우저에만 한다. */
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbyO54NIQGexElWYxlfmSbg2rzomH1EfwnnE5U3KXG-8UqOT9i8vOFQ1Gwn7inC4nD2oCA/exec'; // Apps Script 웹 앱(설계동기 로그인 1단계, 12-07 4-7 배포)
+  const MOCK = !API;
+  const okMail = v => /^[^\s@]+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(v) && v.length <= 120;
+  const isAb = m => /\.ac\.kr$/i.test(String(m || '')); // 학교 메일이면 '건축학도' 딱지 (허용 도메인을 바꿀 때 이 줄만)
+  const KEY = 'sgd_s';
+  const STATUS = ['1학년', '2학년', '3학년', '4학년', '5학년', '휴학', '대학원', '졸업', '실무']; // 4-7 19_딱지안, 폼과 같게
+  const AGES = ['20대', '30대', '40대', '50대', '60대 이상'];
+  /* 신청 마감(모임 사흘 전, 글의 data-close)과 결과 발표(마감 이틀 뒤 오전). 마감 다음 날 0시(한국 시각)에 닫는다. 4-7 22_신청_확정_규칙 */
+  const DAY = 86400000;
+  const kst = c => Date.parse(c + 'T00:00:00+09:00');
+  const isClosed = c => !!c && !isNaN(kst(c)) && Date.now() >= kst(c) + DAY;
+  const fmt = ms => { const d = new Date(ms + 9 * 3600000); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${'일월화수목금토'[d.getUTCDay()]})`; };
+  const due = c => c && !isNaN(kst(c)) ? { close: fmt(kst(c)), result: fmt(kst(c) + 2 * DAY) + ' 오전' } : null;
+  const $ = (q, el) => (el || document).querySelector(q);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+
+  /* ---------- 시안 모드 가짜 서버 ---------- */
+  const fake = {
+    db() { try { return JSON.parse(store.get('sgd_mock') || '{}'); } catch (e) { return {}; } },
+    save(d) { store.set('sgd_mock', JSON.stringify(d)); },
+    call(o) {
+      const d = this.db(); d.mem = d.mem || {}; d.app = d.app || []; d.ses = d.ses || {}; d.lnk = d.lnk || {};
+      const mail = d.ses[o.s]; let r;
+      if (o.act === 'send') {
+        if (!okMail(o.email || '')) r = { ok: false, err: 'bad_mail' };
+        else { const t = 'm' + Math.random().toString(36).slice(2); d.lnk[t] = o.email.toLowerCase(); r = { ok: true, mockLink: location.pathname + '#login=' + t }; }
+      } else if (o.act === 'verify') {
+        const m = d.lnk[o.t]; delete d.lnk[o.t];
+        if (!m) r = { ok: false, err: 'link' };
+        else { const s = 's' + Math.random().toString(36).slice(2); d.ses[s] = m; r = { ok: true, s, email: m, profile: d.mem[m] || null }; }
+      } else if (!mail && o.act !== 'logout' && o.act !== 'counts') r = { ok: false, err: 'login' };
+      else if (o.act === 'me') r = { ok: true, email: mail, profile: d.mem[mail] || null, mine: d.app.filter(a => a.메일 === mail && a.상태 === '신청').map(a => ({ id: a.id, 모임: a.모임 })) };
+      else if (o.act === 'profile') { if (o.agree !== true) r = { ok: false, err: 'agree' }; else { d.mem[mail] = { 이름: o.name, 학교: o.school, 학과: o.major, 신분: o.status, 나이대: o.ageAgree === true ? (o.age || '') : '' }; r = { ok: true, profile: d.mem[mail] }; } }
+      else if (o.act === 'apply') {
+        if (o.provide !== true) r = { ok: false, err: 'provide' };
+        else if (o.promise !== true) r = { ok: false, err: 'promise' };
+        else if (d.app.some(a => a.모임 === o.meet && a.메일 === mail && a.상태 === '신청')) r = { ok: false, err: 'dup' };
+        else { const id = 'A' + Date.now(); d.app.push({ id, 모임: o.meet, 메일: mail, 상태: '신청' }); r = { ok: true, id }; }
+      } else if (o.act === 'cancel') { const a = d.app.find(a => a.id === o.id && a.메일 === mail); if (a) a.상태 = '취소'; r = { ok: !!a }; }
+      else if (o.act === 'logout') { delete d.ses[o.s]; r = { ok: true }; }
+      else if (o.act === 'counts') { const c = {}; d.app.forEach(a => { if (a.상태 === '신청') c[a.모임] = (c[a.모임] || 0) + 1; }); r = { ok: true, counts: c }; }
+      this.save(d); return Promise.resolve(r);
+    },
+  };
+
+  function call(o) {
+    if (MOCK) return fake.call(o);
+    if (o.act === 'counts') return fetch(API).then(r => r.json()).catch(() => ({ ok: false }));
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+      .then(r => r.json()).catch(() => ({ ok: false, err: 'net' }));
+  }
+
+  const ERR = {
+    bad_mail: '메일 주소를 다시 확인해 주세요.', too_many: '오늘은 이 메일로 링크를 더 보낼 수 없습니다. 내일 다시 해 주세요.',
+    link: '링크가 맞지 않습니다. 다시 로그인해 주세요.', link_old: '링크가 지났거나 이미 썼습니다. 다시 로그인해 주세요.',
+    login: '로그인이 풀렸습니다. 다시 로그인해 주세요.', agree: '만 14세 이상인지 확인해 주세요.', empty: '이름, 학교, 학과를 적고 신분을 하나 이상 골라 주세요.',
+    promise: '취소 약속에 체크해 주세요.', provide: '모임장 제공 동의에 체크해 주세요.', dup: '이미 신청한 모임입니다.', net: '연결이 잠시 끊겼습니다. 다시 눌러 주세요.', server: '잠시 뒤 다시 해 주세요.',
+  };
+  const err = r => ERR[r && r.err] || ERR.server;
+
+  /* ---------- 상태 ---------- */
+  let me = null; // {email, profile, mine}
+  let want = null; // 로그인 뒤 이어서 신청할 모임
+
+  /* ---------- 창 ---------- */
+  const css = `.sgl-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
+.sgl{background:#131418;color:#fff;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;padding:30px 28px;border:1px solid #2a2c31;position:relative}
+.sgl h3{font-size:22px;font-weight:800;margin:0 0 8px}.sgl p{font-size:15px;line-height:1.6;color:#c9cacc;margin:0 0 16px;word-break:keep-all}
+.sgl label{display:block;font-size:14px;color:#c9cacc;margin:14px 0 6px}.sgl input[type=text],.sgl input[type=email],.sgl textarea{width:100%;box-sizing:border-box;background:#0b0c0e;border:1px solid #33363c;color:#fff;font:16px Pretendard,sans-serif;padding:12px}
+.sgl textarea{height:84px;resize:vertical}.sgl .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#e6e7e8;margin:16px 0 0;line-height:1.5;word-break:keep-all}.sgl .ck input{margin-top:3px;width:18px;height:18px;flex:none}
+.sgl .sgb{display:block;width:100%;margin-top:20px;padding:14px;background:var(--accent,#FFE14A);color:#111;font:800 16px Pretendard,sans-serif;border:0;cursor:pointer}.sgl .sgb[disabled]{opacity:.5}
+.sgl .sub{display:block;width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #3a3d43;color:#fff;font:600 15px Pretendard,sans-serif;cursor:pointer}
+.sgl .er{color:#ff8a7a;font-size:14px;margin-top:10px;min-height:1em}.sgl .x{position:absolute;top:12px;right:14px;background:none;border:0;color:#aaa;font-size:26px;cursor:pointer;line-height:1}
+.sgl .sum{background:#0b0c0e;border:1px solid #2a2c31;padding:14px 16px;font-size:15px;line-height:1.6}.sgl .sum b{display:block;font-size:17px;margin-bottom:4px}.sgl .sum .dd{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #2a2c31;color:var(--accent,#FFE14A);font-weight:700}
+.t.closed .go,.jo li.closed .go{background:#3a3d43!important;color:#c9cacc!important}
+.sgl .mi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #2a2c31;font-size:15px}.sgl .mi button{background:none;border:1px solid #3a3d43;color:#fff;padding:6px 12px;cursor:pointer;font:600 14px Pretendard,sans-serif;flex:none}
+.sgl .mock{font-size:13px;color:#8a8d93;border:1px dashed #3a3d43;padding:10px;margin-top:14px;word-break:break-all}.sgl .mock a{color:var(--accent,#FFE14A)}
+.lgbar{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;font-size:15px;color:#c9cacc;padding:0 0 12px}
+.lgbar .tags{display:flex;gap:6px;flex-wrap:wrap}.lgbar .tgl{font-size:13px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.5);padding:2px 8px}
+.sgl .chs{display:flex;flex-wrap:wrap;gap:6px}.sgl .ch{background:#0b0c0e;border:1px solid #3a3d43;color:#fff;font:600 14px Pretendard,sans-serif;padding:8px 12px;cursor:pointer}.sgl .ch.on{background:var(--accent,#FFE14A);border-color:var(--accent,#FFE14A);color:#111}
+.lgbar b{color:#fff}.lgbar .vf{font-size:13px;font-weight:700;color:#111;background:var(--accent,#FFE14A);padding:3px 8px}.lgbar a{color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  let bg = null;
+  function open(html) {
+    close();
+    bg = document.createElement('div'); bg.className = 'sgl-bg';
+    bg.innerHTML = `<div class="sgl" role="dialog" aria-modal="true"><button class="x" aria-label="닫기">×</button>${html}</div>`;
+    bg.addEventListener('click', e => { if (e.target === bg || e.target.classList.contains('x')) close(); });
+    document.body.appendChild(bg);
+    const f = bg.querySelector('input,textarea,.sgb'); if (f) f.focus();
+    return bg.querySelector('.sgl');
+  }
+  function close() { if (bg) { bg.remove(); bg = null; } }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  function busy(b, on) { b.disabled = on; }
+
+  /* 1) 메일 입력 */
+  function askMail() {
+    const box = open(`<h3>메일로 로그인</h3><p>적은 메일로 로그인 링크를 보내 드립니다. 비밀번호는 없습니다. 학교 메일(.ac.kr)로 로그인하면 '건축학도' 딱지가 붙습니다.</p>
+<label for="lgm">메일</label><input id="lgm" type="email" placeholder="example@school.ac.kr" autocomplete="email">
+<div class="er"></div><button class="sgb">로그인 링크 받기</button>`);
+    const b = $('.sgb', box), m = $('#lgm', box), er = $('.er', box);
+    const go = () => {
+      const v = m.value.trim();
+      if (!okMail(v)) { er.textContent = ERR.bad_mail; return; }
+      busy(b, true); er.textContent = '';
+      call({ act: 'send', email: v }).then(r => {
+        busy(b, false);
+        if (!r.ok) { er.textContent = err(r); return; }
+        const bx = open(`<h3>메일을 확인해 주세요</h3><p><b style="color:#fff">${esc(v)}</b> 로 보낸 링크를 눌러 주세요. 링크는 20분 동안 한 번만 쓸 수 있습니다.</p>
+<p style="font-size:14px">메일이 안 오면 스팸함을 확인해 주세요. 그래도 없으면 <a href="../../contact.html" style="color:#fff">문의하기</a>로 알려 주세요.</p><button class="sub">다른 메일로 다시</button>
+${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다: <a href="${esc(r.mockLink)}">로그인 링크 열기</a></div>` : ''}`);
+        $('.sub', bx).onclick = askMail;
+      });
+    };
+    b.onclick = go; m.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  }
+
+  /* 2) 첫 로그인 프로필 */
+  function askProfile() {
+
+    const box = open(`<h3>처음 오셨네요</h3><p>모임장에게 보이는 정보입니다. 메일은 모임장에게 주지 않습니다.</p>
+<label for="lgn">이름 또는 닉네임</label><input id="lgn" type="text" maxlength="30">
+<label for="lgs">학교</label><input id="lgs" type="text" maxlength="40" placeholder="예: OO대학교">
+<label for="lgd">학과</label><input id="lgd" type="text" maxlength="30" placeholder="예: 건축학과, 건축공학과, 실내건축학과">
+<label>신분 (해당하는 것 모두)</label><div class="chs" id="lgg">${STATUS.map(x => `<button type="button" class="ch">${x}</button>`).join('')}</div>
+<label>나이대 (적고 싶을 때만)</label><div class="chs one" id="lgy">${AGES.map(x => `<button type="button" class="ch">${x}</button>`).join('')}</div>
+<label class="ck"><input id="lgya" type="checkbox"><span><b>나이대 수집과 모임장 제공 동의(선택)</b><br>고른 나이대를 저장하고, 신청한 모임의 모임장이 신청자를 확인할 때 참고하도록 함께 전달합니다. 모임이 끝나고 30일 안에 지웁니다. 체크하지 않으면 나이대를 저장하지 않으며, 신청에는 아무 제한이 없습니다.</span></label>
+<label class="ck"><input id="lga" type="checkbox"><span>만 14세 이상입니다. <a href="../../privacy.html" target="_blank" style="color:#fff">개인정보처리방침</a>을 읽었습니다.</span></label>
+<div class="er"></div><button class="sgb">저장</button>`);
+    const b = $('.sgb', box), er = $('.er', box);
+    box.addEventListener('change', () => { er.textContent = ''; });
+    box.querySelectorAll('.chs').forEach(g => g.addEventListener('click', e => {
+      const c = e.target.closest('.ch'); if (!c) return;
+      if (g.classList.contains('one')) g.querySelectorAll('.ch').forEach(x => { if (x !== c) x.classList.remove('on'); });
+      c.classList.toggle('on');
+    }));
+    const picked = id => [...box.querySelectorAll('#' + id + ' .ch.on')].map(x => x.textContent);
+    b.onclick = () => {
+      const o = { act: 'profile', s: store.get(KEY), name: $('#lgn', box).value.trim(), school: $('#lgs', box).value.trim(), major: $('#lgd', box).value.trim(), status: picked('lgg').join(', '), ageAgree: $('#lgya', box).checked, agree: $('#lga', box).checked }; o.age = o.ageAgree ? (picked('lgy')[0] || '') : '';
+      if (!o.name || !o.school || !o.major || !o.status) { er.textContent = ERR.empty; return; }
+      if (!o.agree) { er.textContent = ERR.agree; return; }
+      busy(b, true);
+      call(o).then(r => {
+        busy(b, false);
+        if (!r.ok) { er.textContent = err(r); return; }
+        me.profile = r.profile; bar(); next();
+      });
+    };
+  }
+
+  /* 3) 신청 */
+  function askApply(t) {
+    const box = open(`<h3>모임 신청</h3><div class="sum"><b>${esc(t.title)}</b>${esc(t.info)}${due(t.close) ? `<span class="dd">신청 마감 ${due(t.close).close} 밤 11시 59분까지<br>결과 발표 ${due(t.close).result}, 메일로 알려 드립니다</span>` : ''}</div>
+<label for="lgt">모임장에게 한마디 (선택)</label><textarea id="lgt" maxlength="200"></textarea>
+<label class="ck"><input id="lgc" type="checkbox"><span><b>모임장 제공 동의(필수)</b><br>제공받는 자: 이 모임의 모임장(모임 글에 학교, 학과, 신분 표시)<br>쓰는 곳: 모임 확정과 이 모임 연락<br>제공 항목: 이름 또는 닉네임, 학교, 학과, 신분, 한마디(적은 경우), 나이대(선택 동의한 경우). 메일은 주지 않습니다.<br>보유 기간: 모임이 끝나고 30일<br>동의하지 않을 수 있으나, 그러면 모임장이 신청자를 확인할 수 없어 신청할 수 없습니다.</span></label>
+<label class="ck"><input id="lgp" type="checkbox"><span>못 오게 되면 모임 전날까지 '내 신청'에서 취소하겠습니다. 노쇼 3회 시 신청이 제한됩니다.</span></label>
+<div class="er"></div><button class="sgb">신청하기</button>`);
+    const b = $('.sgb', box), er = $('.er', box);
+    box.addEventListener('change', () => { er.textContent = ''; });
+    b.onclick = () => {
+      if (isClosed(t.close)) { er.textContent = '신청이 마감된 모임입니다.'; return; }
+      if (!$('#lgc', box).checked) { er.textContent = ERR.provide; return; }
+      if (!$('#lgp', box).checked) { er.textContent = ERR.promise; return; }
+      busy(b, true);
+      call({ act: 'apply', s: store.get(KEY), meet: t.title, note: $('#lgt', box).value.trim(), provide: true, promise: true }).then(r => {
+        busy(b, false);
+        if (!r.ok) { er.textContent = err(r); if (r.err === 'login') logoutLocal(); return; }
+        me.mine = (me.mine || []).concat([{ id: r.id, 모임: t.title }]); counts();
+        const bx = open(`<h3>신청 완료</h3><p>${due(t.close) ? `결과는 ${due(t.close).result}에 메일로 알려 드립니다.` : '결과는 신청 마감 이틀 뒤 오전에 메일로 알려 드립니다.'} 모임장이 고르고, 확정되면 오픈채팅 링크도 그 메일로 갑니다.</p><button class="sgb">확인</button><button class="sub">내 신청 보기</button>`);
+        $('.sgb', bx).onclick = close; $('.sub', bx).onclick = mine;
+      });
+    };
+  }
+
+  /* 4) 내 신청 */
+  function mine() {
+    const L = (me && me.mine) || [];
+    const box = open(`<h3>내 신청</h3>${L.length ? L.map(a => `<div class="mi"><span>${esc(a.모임)}</span><button data-id="${esc(a.id)}">취소</button></div>`).join('') : '<p>아직 신청한 모임이 없습니다.</p>'}<div class="er"></div>`);
+    box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
+      busy(b, true);
+      call({ act: 'cancel', s: store.get(KEY), id: b.dataset.id }).then(r => {
+        if (!r.ok) { busy(b, false); $('.er', box).textContent = err(r); return; }
+        me.mine = me.mine.filter(a => a.id !== b.dataset.id); counts(); mine();
+      });
+    });
+  }
+
+  function next() {
+    if (!me) return askMail();
+    if (!me.profile) return askProfile();
+    if (want) { const t = want; want = null; return askApply(t); }
+    close();
+  }
+
+  /* ---------- 로그인 상태 표시줄 ---------- */
+  function bar() {
+    let b = $('.lgbar');
+    if (!b) { b = document.createElement('div'); b.className = 'lgbar'; const at = $('.bar'); at.parentNode.insertBefore(b, at); }
+    if (me && me.profile) b.innerHTML = `<span><b>${esc(me.profile.이름)}</b> ${esc(me.profile.학교)} ${esc(me.profile.학과)}</span><span class="tags">${isAb(me.email) ? '<span class="vf">건축학도</span>' : ''}${String(me.profile.신분 || '').split(', ').concat(me.profile.나이대 ? [me.profile.나이대] : []).filter(Boolean).map(x => `<span class="tgl">${esc(x)}</span>`).join('')}</span><a data-k="mine">내 신청</a><a data-k="out">로그아웃</a>`;
+    else b.innerHTML = `<a data-k="in">메일로 로그인</a>`;
+    b.querySelectorAll('a').forEach(a => a.onclick = () => ({ mine, in: () => { want = null; next(); }, out: logout })[a.dataset.k]());
+  }
+  function logoutLocal() { store.set(KEY, null); me = null; bar(); }
+  function logout() { call({ act: 'logout', s: store.get(KEY) }); logoutLocal(); }
+
+  /* ---------- 신청 인원 자동 ---------- */
+  const tiles = () => [...document.querySelectorAll('.t:not(.g)')].map(el => ({ el, title: ($('h3', el) || {}).textContent || '' }))
+    .concat([...document.querySelectorAll('.t.g li[data-jo]')].map(el => ({ el, title: $('h3', el.closest('.t')).textContent.trim() + ' ' + el.dataset.jo })));
+  function counts() {
+    call({ act: 'counts' }).then(r => {
+      if (!r || !r.ok) return;
+      tiles().forEach(({ el, title }) => {
+        const p = $('.p', el); if (!p) return;
+        const node = p.firstChild; const m = node && node.nodeType === 3 && node.textContent.match(/(\d+)\s*\/\s*(\d+)/); if (!m) return;
+        const n = r.counts[title] || 0, max = +m[2];
+        if (!p.dataset.base) p.dataset.base = m[1];
+        const shown = MOCK ? (+p.dataset.base) + n : n; // 시안: 예시 숫자 + 이 브라우저 신청
+        node.textContent = node.textContent.replace(/\d+\s*\/\s*\d+/, shown + ' / ' + max);
+        const em = $('em', p); if (em) em.style.width = Math.min(100, Math.round(shown / max * 100)) + '%';
+      });
+    });
+  }
+
+  /* ---------- 신청 버튼 가로채기 ---------- */
+  function meetOf(a) {
+    const jo = a.closest('li[data-jo]');
+    if (jo) { const t = jo.closest('.t'); return { title: $('h3', t).textContent.trim() + ' ' + jo.dataset.jo, info: $('.w', jo).textContent.split('신청')[0].replace(/,\s*$/, ''), close: jo.dataset.close }; }
+    const t = a.closest('.t');
+    if (t) { const dl = [...t.querySelectorAll('.h dd')].slice(0, 2).map(x => x.textContent).join(', '); return { title: $('h3', t).textContent.trim(), info: dl, close: t.dataset.close }; }
+    const pop = a.closest('.leaflet-popup-content');
+    if (pop) { const b = $('b', pop), ti = b ? b.textContent.trim() : ''; const tl = [...document.querySelectorAll('.t[data-close]')].find(x => ($('h3', x) || {}).textContent === ti); return { title: ti, info: '', close: tl ? tl.dataset.close : '' }; }
+    return null;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#form-apply"]'); if (!a) return;
+    e.preventDefault();
+    const t = meetOf(a);
+    if (!t || !t.title) { const g = $('.grid'); if (g) g.scrollIntoView({ behavior: 'smooth' }); return; } // 위 '모임 신청하기'는 모임 고르기로
+    if (isClosed(t.close)) { const d = due(t.close); open(`<h3>신청이 마감된 모임입니다</h3><p>신청 마감은 ${d.close}이었습니다. 신청하신 분께는 ${d.result}에 결과 메일을 보냅니다.</p><button class="sgb">확인</button>`).querySelector('.sgb').onclick = close; return; }
+    want = t; next();
+  }, true);
+
+  /* ---------- 시작: 링크로 돌아왔는지 ---------- */
+  function fromLink() {
+    const m = location.hash.match(/login=([A-Za-z0-9]+)/);
+    if (!m) return false;
+    {
+      history.replaceState(null, '', location.pathname + location.search);
+      call({ act: 'verify', t: m[1] }).then(r => {
+        if (!r.ok) { open(`<h3>로그인하지 못했습니다</h3><p>${esc(err(r))}</p><button class="sgb">다시 로그인</button>`).querySelector('.sgb').onclick = askMail; return; }
+        store.set(KEY, r.s); me = { email: r.email, profile: r.profile, mine: [] };
+        call({ act: 'me', s: r.s }).then(x => { if (x.ok) me.mine = x.mine; bar(); });
+        bar(); next();
+      });
+    }
+    return true;
+  }
+  window.addEventListener('hashchange', fromLink);
+  function markClosed() {
+    document.querySelectorAll('[data-close]').forEach(el => {
+      if (!isClosed(el.dataset.close)) return;
+      el.classList.add('closed');
+      el.querySelectorAll('.go').forEach(g => { g.textContent = '신청 마감'; g.setAttribute('aria-disabled', 'true'); });
+    });
+  }
+  function start() {
+    markClosed(); bar(); counts();
+    if (fromLink()) return;
+    const s = store.get(KEY);
+    if (s) call({ act: 'me', s }).then(r => { if (r.ok) { me = { email: r.email, profile: r.profile, mine: r.mine }; bar(); } else logoutLocal(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

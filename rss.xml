@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>그래스호퍼 플러그인 설치, 어디서 받고 어느 폴더에 넣나</title>
+    <link>https://digitart.kr/notes/grasshopper-plugin-install.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/grasshopper-plugin-install.html</guid>
+    <description>그래스호퍼 플러그인은 라이노 8 패키지 관리자로 받거나, food4Rhino에서 받은 .gha 파일을 차단 해제한 뒤 Components Folder에 넣습니다. 레이디버그 설치 순서와 설치 뒤 탭이 안 보일 때 점검 순서까지 맥닐 공식 문서로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/grasshopper-plugin-install/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나</title>
+    <link>https://digitart.kr/notes/ai-architecture-diagram.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-architecture-diagram.html</guid>
+    <description>나노바나나 같은 이미지 AI로 매스, 분해 액소노메트릭, 동선 다이어그램을 만들 때 프롬프트를 어떤 칸으로 짜는지, AI가 자주 틀리는 글자와 치수와 화살표를 어디서 고치는지, 라이노와 벡터 프로그램으로 마무리하는 순서와 참고 사이트까지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-architecture-diagram/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축학과 과제전은 무엇이고, 졸업전시와 어떻게 다르며 무엇을 준비하나</title>
+    <link>https://digitart.kr/notes/architecture-studio-exhibition.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-studio-exhibition.html</guid>
+    <description>건축학과 과제전과 졸업전시가 무엇이 다른지 명지대, 아주대, 삼육대, 한경국립대의 공식 안내와 규정으로 정리하고, 전시 시기, 패널과 모형 크기, 준비 순서, 관람할 때 볼 것까지 원문 기준으로 모았습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-studio-exhibition/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>한국 건축학과 출신이 미국에서 건축 설계로 취업하려면, 비자와 건축사 자격 정리</title>
     <link>https://digitart.kr/notes/us-architecture-job.html</link>

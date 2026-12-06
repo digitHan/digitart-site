@@ -66,7 +66,7 @@
     link: '링크가 맞지 않습니다. 다시 로그인해 주세요.', link_old: '링크가 지났거나 이미 썼습니다. 다시 로그인해 주세요.',
     login: '로그인이 풀렸습니다. 다시 로그인해 주세요.', agree: '만 14세 이상인지 확인해 주세요.', empty: '이름, 학교, 학과를 적고 신분을 하나 이상 골라 주세요.',
     promise: '취소 약속에 체크해 주세요.', provide: '모임장 제공 동의에 체크해 주세요.', dup: '이미 신청한 모임입니다.', net: '연결이 잠시 끊겼습니다. 다시 눌러 주세요.', server: '잠시 뒤 다시 해 주세요.',
-    o_empty: '빈 칸을 모두 채워 주세요.', o_date: '모임 날짜는 오늘부터 나흘 뒤 이후로 골라 주세요.', o_close: '신청 마감일은 모임 나흘 전까지로 정해 주세요.',
+    o_empty: '빈 칸을 모두 채워 주세요.', o_tag: '말머리를 하나 골라 주세요.', o_date: '모임 날짜는 오늘부터 나흘 뒤 이후로 골라 주세요.', o_close: '신청 마감일은 모임 나흘 전까지로 정해 주세요.',
     o_long: '글이 너무 깁니다. 제목은 40자, 모이는 곳과 비용은 60자, 하고 싶은 것은 300자까지 적을 수 있습니다.',
     o_max: '최대 인원은 2명에서 20명 사이로 적어 주세요.', o_chat: "오픈채팅 링크는 'https://open.kakao.com/' 으로 시작하는 주소를 넣어 주세요.", o_check: '확인 5개에 모두 체크해 주세요.',
     r_empty: '무슨 일이 있었는지 적어 주세요.', r_long: '내용은 2,000자까지 적을 수 있습니다.', r_long_m: '모임 제목 또는 번호는 100자까지 적을 수 있습니다.', slow: '잠시 뒤 다시 보내 주세요.', too_many_r: '오늘은 신고를 더 받을 수 없습니다. dbxkrvk2@naver.com 으로 보내 주세요.',
@@ -98,7 +98,7 @@
 .lgbar a,.ev .ea a{display:inline-block;padding:12px 0}
 .sgl .two{display:flex;gap:10px;margin-top:20px}.sgl .two>*{flex:1;margin-top:0!important;text-align:center;text-decoration:none;box-sizing:border-box}
 body.zero .bar{display:none}
-.sgl .hf{display:flex;gap:10px}.sgl .hf>div{flex:1;min-width:0}.sgl .hn{font-size:13px;color:#9a9da3;margin:6px 0 0;line-height:1.5}.sgl .w112{color:#fff;font-weight:700;border-left:3px solid #ff8a7a;padding:8px 12px;background:#1d1416}
+.sgl .hf{display:flex;gap:10px}.sgl .hf>div{flex:1;min-width:0}.sgl .hn{font-size:13px;color:#9a9da3;margin:6px 0 0;line-height:1.5}.ev .ea .nf{display:inline-block;padding:12px 0;font-size:14px;color:#8a8d93}.sgl .w112{color:#fff;font-weight:700;border-left:3px solid #ff8a7a;padding:8px 12px;background:#1d1416}
 @media(max-width:760px){.chips a{padding:12px 16px}.sgl{padding:24px 18px}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -246,7 +246,7 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
     b.onclick = () => {
       const v = id => $('#' + id, box).value.trim();
       const o = { act: 'open', s: store.get(KEY), tag: ($('#opk .ch.on', box) || {}).textContent || '', title: v('opt'), date: v('opd'), time: v('oph'), place: v('opl'), max: v('opn'), cost: v('opm'), what: v('opw'), close: v('opc'), chat: v('opo') };
-      const bad = !o.tag ? 'o_empty' : ['title', 'date', 'time', 'place', 'max', 'cost', 'what', 'close', 'chat'].some(k => !o[k]) ? 'o_empty'
+      const bad = !o.tag ? 'o_tag' : ['title', 'date', 'time', 'place', 'max', 'cost', 'what', 'close', 'chat'].some(k => !o[k]) ? 'o_empty'
         : o.date < min ? 'o_date' : (o.close < today() || o.close > addD(o.date, -4)) ? 'o_close'
         : !(+o.max >= 2 && +o.max <= 20 && /^\d+$/.test(o.max)) ? 'o_max' : !/^https:\/\/open\.kakao\.com\/\S+$/.test(o.chat) ? 'o_chat'
         : [...box.querySelectorAll('.opx')].some(x => !x.checked) ? 'o_check' : '';
@@ -400,6 +400,17 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
       el.querySelectorAll('.go').forEach(g => { g.textContent = '신청 마감'; g.setAttribute('aria-disabled', 'true'); });
     });
   }
+  /* 행사 마지막 날이 모임을 열 수 있는 첫날(오늘+4일)보다 이르면 '이 행사로 모임 열기'를 숨긴다(4-7 5차 점검 4번) */
+  function nearEv() {
+    const t = today(), min = addD(t, 4), y0 = +t.slice(0, 4);
+    document.querySelectorAll('.ev li').forEach(li => {
+      const a = li.querySelector('.ea a[href="#sg-open"]'), w = [...(($('.ew', li) || {}).textContent || '').matchAll(/(\d{1,2})\/(\d{1,2})/g)];
+      if (!a || !w.length) return;
+      const m = w[w.length - 1], p = x => String(x).padStart(2, '0');
+      let last = `${y0}-${p(m[1])}-${p(m[2])}`; if (last < addD(t, -60)) last = `${y0 + 1}-${p(m[1])}-${p(m[2])}`;
+      if (last < min) { const s = document.createElement('span'); s.className = 'nf'; s.textContent = '모임을 열기엔 날짜가 가깝습니다'; a.replaceWith(s); }
+    });
+  }
   function zero() {
     if (document.querySelector('.t')) return; // 모임이 생기면 지금 순서 그대로
     document.body.classList.add('zero');
@@ -408,7 +419,7 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
     $('[data-z]', two).onclick = e => { e.preventDefault(); want = null; next(); };
   }
   function start() {
-    zero(); markClosed(); bar(); counts();
+    zero(); nearEv(); markClosed(); bar(); counts();
     if (fromLink()) return;
     const s = store.get(KEY);
     if (s) call({ act: 'me', s }).then(r => { if (r.ok) { me = { email: r.email, profile: r.profile, mine: r.mine }; bar(); } else logoutLocal(); });

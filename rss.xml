@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 컨셉 잡는 법, 대지와 프로그램에서 키워드를 고르고 형태로 옮기는 순서</title>
+    <link>https://digitart.kr/notes/architecture-concept-method.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-concept-method.html</guid>
+    <description>건축 컨셉은 대지와 프로그램에서 읽은 사실을 키워드 하나로 묶고, 그 키워드를 공간 조작 동사로 바꿔 다이어그램과 모형으로 확인하는 순서로 잡습니다. 시애틀 중앙도서관, MIT 시몬스 홀, 가나자와 21세기 미술관 사례와 크리틱에서 자주 듣는 지적까지 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-concept-method/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 렌더링 프로그램 비교, 브이레이, 엔스케이프, 루미온, 트윈모션, D5 무엇을 쓰나</title>
+    <link>https://digitart.kr/notes/architecture-render-software-compare.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-render-software-compare.html</guid>
+    <description>브이레이, 엔스케이프, 루미온, 트윈모션, D5 렌더 5가지를 렌더 방식, 라이노와 스케치업, 레빗 연동, 2026년 12월 기준 가격과 무료 조건, 학생용, 권장 그래픽카드로 나란히 놓고 고르는 기준을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-render-software-compare/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>무량판, 라멘, 벽식 구조 차이와 장단점, 층간소음은 어느 쪽이 유리한가</title>
+    <link>https://digitart.kr/notes/flat-slab-vs-rahmen-wall.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/flat-slab-vs-rahmen-wall.html</guid>
+    <description>아파트에 쓰이는 벽식, 라멘, 무량판 구조가 무게를 어떻게 내려보내는지, 주택건설기준 등에 관한 규정 제14조의2의 바닥 두께 210mm와 150mm, 층간소음 연구 결과, 리모델링 가변성까지 비교표로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/flat-slab-vs-rahmen-wall/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>그래스호퍼 플러그인 설치, 어디서 받고 어느 폴더에 넣나</title>
     <link>https://digitart.kr/notes/grasshopper-plugin-install.html</link>

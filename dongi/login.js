@@ -544,12 +544,18 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
     if (!m) return false;
     {
       history.replaceState(null, '', location.pathname + location.search);
-      chk = true; lost = false; bar(); // 12-07 14 요청: verify 답 기다리는 동안도 '로그인 확인 중'
-      call({ act: 'verify', t: m[1] }).then(r => {
-        chk = false;
-        if (!r.ok) { bar(); open(`<h3>로그인하지 못했습니다</h3><p>${esc(err(r))}</p><button class="sgb">다시 로그인</button>`).querySelector('.sgb').onclick = askMail; return; }
-        loggedIn(r);
-      });
+      /* 12-07 15 요청: 메일 미리 열기가 한 번 쓰는 링크를 써 버리지 않게, 버튼을 누를 때만 verify 한다 */
+      const t = m[1];
+      const bx = open(`<h3>설계동기에 로그인합니다</h3><p>아래 버튼을 누르면 이 브라우저에 로그인됩니다.</p><button class="sgb">로그인 계속</button>`);
+      $('.sgb', bx).onclick = () => {
+        chk = true; lost = false; bar(); // 14 요청: verify 답 기다리는 동안 '로그인 확인 중'
+        busy($('.sgb', bx), true);
+        call({ act: 'verify', t }).then(r => {
+          chk = false;
+          if (!r.ok) { bar(); open(`<h3>로그인하지 못했습니다</h3><p>${esc(err(r))}</p><button class="sgb">다시 로그인</button>`).querySelector('.sgb').onclick = askMail; return; }
+          loggedIn(r);
+        });
+      };
     }
     return true;
   }

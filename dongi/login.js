@@ -459,17 +459,20 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
   }
 
   /* ---------- 로그인 상태 표시줄 ---------- */
+  let chk = false, lost = false; // 12-07 4-7 12 요청: 'me' 답 기다리는 중, 서버 일시 실패
   function bar() {
     let b = $('.lgbar');
     if (!b) { b = document.createElement('div'); b.className = 'lgbar'; const at = $('.bar'); at.parentNode.insertBefore(b, at); }
     if (me && me.profile) b.innerHTML = `<span class="me">${AV.svg(me.profile.캐릭터)}<span>${me.profile.닉네임 ? `<b>${esc(me.profile.닉네임)}</b>` : '<a href="#" data-k="pf"><b>닉네임 정하기</b></a>'} ${esc(me.profile.학교)} ${esc(me.profile.학과)}</span></span><span class="tags">${isAb(me.email) ? '<span class="vf">건축학도</span>' : ''}${String(me.profile.신분 || '').split(', ').concat(me.profile.나이대 ? [me.profile.나이대] : []).filter(Boolean).map(x => `<span class="tgl">${esc(x)}</span>`).join('')}</span><a href="#" data-k="pf">프로필 수정</a><a href="#" data-k="mine">내 신청</a><a href="#" data-k="out">로그아웃</a>`;
     else if (me) b.innerHTML = `<span><b>${esc(me.email)}</b> 로그인됨</span><a href="#" data-k="pf">프로필 적기</a><a href="#" data-k="out">로그아웃</a>`;
+    else if (chk) b.innerHTML = '<span>로그인 확인 중</span>';
+    else if (lost) b.innerHTML = '<span>연결이 잠시 끊겼습니다. 새로고침해 주세요.</span>';
     else b.innerHTML = document.body.classList.contains('zero') ? '' : `<a href="#" data-k="in">메일로 로그인</a>`; // 0개일 때는 맨 위 '메일로 로그인해 두기'가 같은 일(4-7 4차 제안)
     b.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); ({ mine, pf: askProfile, in: () => { want = null; next(); }, out: logout })[a.dataset.k](); });
     const z = $('.hero .cta .two [data-z]'); // 로그인하면 맨 위 '메일로 로그인해 두기'를 숨긴다(12-07 디지트 신고)
-    if (z) { z.hidden = !!(me && me.profile); z.textContent = me ? '프로필 적기' : '메일로 로그인해 두기'; }
+    if (z) { z.hidden = !!(me && me.profile) || (!me && (chk || lost)); z.textContent = me ? '프로필 적기' : '메일로 로그인해 두기'; }
   }
-  function logoutLocal() { store.set(KEY, null); me = null; bar(); }
+  function logoutLocal() { store.set(KEY, null); me = null; chk = lost = false; bar(); }
   function logout() { call({ act: 'logout', s: store.get(KEY) }); logoutLocal(); }
 
   /* ---------- 신청 인원 자동 ---------- */
@@ -569,10 +572,16 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
   /* 12-07 4-7 결정 4: 8판 전에 가입해 닉네임이 빈 회원은 8판 뒤 처음 들어올 때 추천을 채운 프로필 창을 한 번 띄운다 */
   function nickOnce() { if (V8 && me && me.profile && !me.profile.닉네임 && !store.get('sgd_nk1')) { store.set('sgd_nk1', '1'); askProfile(); } }
   function start() {
+    const s = store.get(KEY);
+    chk = !!s && !/login=/.test(location.hash);
     zero(); nearEv(); markClosed(); bar(); counts();
     if (fromLink()) return;
-    const s = store.get(KEY);
-    if (s) call({ act: 'me', s }).then(r => { if (r.ok) { me = { email: r.email, profile: r.profile, mine: r.mine, ask: !!r.ask }; bar(); nickOnce(); } else logoutLocal(); });
+    if (s) call({ act: 'me', s }).then(r => {
+      chk = false;
+      if (r.ok) { me = { email: r.email, profile: r.profile, mine: r.mine, ask: !!r.ask }; lost = false; bar(); nickOnce(); }
+      else if (r.err === 'login') logoutLocal(); // 로그인이 정말 끝난 때만 지운다
+      else { lost = true; bar(); } // net, server 같은 일시 실패는 로그인을 남긴다
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

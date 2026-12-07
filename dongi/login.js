@@ -165,11 +165,13 @@ body.zero .bar{display:none}
   /* 처리방침 8판 스위치(서버 Code.gs 의 V8 과 같이 바꾼다). false = 7판: 링크 로그인만.
      시행일(2026-12-14)에 true: 6자리 코드 창, 1년 유지 안내 */
   const V8 = false;
+  /* 6자리 코드 로그인 스위치(12-07 4-7 14 요청: 8판과 떼어 먼저 연다. 서버 합친 스크립트의 CODE 와 같이) */
+  const CODE = true;
   /* 1) 메일 입력 */
   function askMail() {
-    const box = open(`<h3>메일로 로그인</h3><p>적은 메일로 ${V8 ? '로그인 코드와 버튼을' : '로그인 링크를'} 보내 드립니다. 비밀번호는 없습니다. 학교 메일(.ac.kr)로 로그인하면 '건축학도' 딱지가 붙습니다.</p>
+    const box = open(`<h3>메일로 로그인</h3><p>적은 메일로 ${CODE ? '로그인 코드와 버튼을' : '로그인 링크를'} 보내 드립니다. 비밀번호는 없습니다. 학교 메일(.ac.kr)로 로그인하면 '건축학도' 딱지가 붙습니다.</p>
 <label for="lgm">메일</label><input id="lgm" type="email" placeholder="example@school.ac.kr" autocomplete="email">
-${V8 ? '<p class="hn">한 번 로그인하면 1년 동안 유지됩니다. 공용 컴퓨터에서는 쓴 뒤 꼭 로그아웃해 주세요.</p>' : ''}<div class="er"></div><button class="sgb">${V8 ? '로그인 코드 받기' : '로그인 링크 받기'}</button>`);
+${V8 ? '<p class="hn">한 번 로그인하면 1년 동안 유지됩니다. 공용 컴퓨터에서는 쓴 뒤 꼭 로그아웃해 주세요.</p>' : ''}<div class="er"></div><button class="sgb">${CODE ? '로그인 코드 받기' : '로그인 링크 받기'}</button>`);
     const b = $('.sgb', box), m = $('#lgm', box), er = $('.er', box);
     const go = () => {
       const v = m.value.trim();
@@ -179,7 +181,7 @@ ${V8 ? '<p class="hn">한 번 로그인하면 1년 동안 유지됩니다. 공�
         busy(b, false);
         if (!r.ok) { er.textContent = err(r); return; }
         store.set(WKEY, want ? JSON.stringify(want) : null);
-        V8 ? askCode(v, r) : sentLink(v, r);
+        CODE ? askCode(v, r) : sentLink(v, r);
       });
     };
     b.onclick = go; m.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
@@ -469,8 +471,14 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
     else if (lost) b.innerHTML = '<span>연결이 잠시 끊겼습니다. 새로고침해 주세요.</span>';
     else b.innerHTML = document.body.classList.contains('zero') ? '' : `<a href="#" data-k="in">메일로 로그인</a>`; // 0개일 때는 맨 위 '메일로 로그인해 두기'가 같은 일(4-7 4차 제안)
     b.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); ({ mine, pf: askProfile, in: () => { want = null; next(); }, out: logout })[a.dataset.k](); });
-    const z = $('.hero .cta .two [data-z]'); // 로그인하면 맨 위 '메일로 로그인해 두기'를 숨긴다(12-07 디지트 신고)
-    if (z) { z.hidden = !!(me && me.profile) || (!me && (chk || lost)); z.textContent = me ? '프로필 적기' : '메일로 로그인해 두기'; }
+    const z = $('.hero .cta .two [data-z]'); // 12-07 14 요청: 숨기지 않고 같은 자리에서 글자만 바꾼다('모임 열기'가 옮겨 다니지 않게)
+    if (z) {
+      const k = me ? (me.profile ? 'mine' : 'pf') : chk ? 'chk' : lost ? 'lost' : 'in';
+      z.hidden = false; z.dataset.z = k;
+      if (!z.style.minWidth) { const t = z.textContent; z.textContent = '메일로 로그인해 두기'; const w = z.getBoundingClientRect().width; if (w) { z.style.minWidth = Math.ceil(w) + 'px'; z.style.textAlign = 'center'; } z.textContent = t; } // 글자가 바뀌어도 폭이 같아 '모임 열기'가 밀리지 않게
+      z.textContent = { mine: '내 신청 보기', pf: '프로필 적기', chk: '로그인 확인 중', lost: '새로고침해 주세요', in: '메일로 로그인해 두기' }[k];
+      const off = k === 'chk' || k === 'lost'; z.style.opacity = off ? '.55' : ''; z.style.pointerEvents = off ? 'none' : ''; z.style.cursor = off ? 'default' : ''; if (off) z.setAttribute('aria-disabled', 'true'); else z.removeAttribute('aria-disabled');
+    }
   }
   function logoutLocal() { store.set(KEY, null); me = null; chk = lost = false; bar(); }
   function logout() { call({ act: 'logout', s: store.get(KEY) }); logoutLocal(); }
@@ -536,8 +544,10 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
     if (!m) return false;
     {
       history.replaceState(null, '', location.pathname + location.search);
+      chk = true; lost = false; bar(); // 12-07 14 요청: verify 답 기다리는 동안도 '로그인 확인 중'
       call({ act: 'verify', t: m[1] }).then(r => {
-        if (!r.ok) { open(`<h3>로그인하지 못했습니다</h3><p>${esc(err(r))}</p><button class="sgb">다시 로그인</button>`).querySelector('.sgb').onclick = askMail; return; }
+        chk = false;
+        if (!r.ok) { bar(); open(`<h3>로그인하지 못했습니다</h3><p>${esc(err(r))}</p><button class="sgb">다시 로그인</button>`).querySelector('.sgb').onclick = askMail; return; }
         loggedIn(r);
       });
     }
@@ -567,7 +577,7 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
     document.body.classList.add('zero');
     const two = $('.hero .cta .two'); if (!two) return;
     two.innerHTML = `<a href="#sg-open">모임 열기</a><a class="sec" href="#" data-z="in">메일로 로그인해 두기</a>`;
-    $('[data-z]', two).onclick = e => { e.preventDefault(); want = null; next(); };
+    $('[data-z]', two).onclick = e => { e.preventDefault(); const k = e.currentTarget.dataset.z; if (k === 'chk' || k === 'lost') return; if (k === 'mine') return mine(); want = null; next(); };
   }
   /* 12-07 4-7 결정 4: 8판 전에 가입해 닉네임이 빈 회원은 8판 뒤 처음 들어올 때 추천을 채운 프로필 창을 한 번 띄운다 */
   function nickOnce() { if (V8 && me && me.profile && !me.profile.닉네임 && !store.get('sgd_nk1')) { store.set('sgd_nk1', '1'); askProfile(); } }
@@ -584,4 +594,5 @@ ${askLines()}<div class="er"></div><button class="sgb">보내기</button>`);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const z = $('.hero .cta .two [data-z]'); if (z) { z.style.minWidth = ''; bar(); } }); // 글꼴이 늦게 오면 폭을 다시 잰다
 })();

@@ -317,6 +317,8 @@ ${r.mockLink ? `<div class="mock">시안이라 메일 대신 여기서 엽니다
     else if (me) b.innerHTML = `<span><b>${esc(me.email)}</b> 로그인됨</span><a href="#" data-k="pf">프로필 적기</a><a href="#" data-k="out">로그아웃</a>`;
     else b.innerHTML = document.body.classList.contains('zero') ? '' : `<a href="#" data-k="in">메일로 로그인</a>`; // 0개일 때는 맨 위 '메일로 로그인해 두기'가 같은 일(4-7 4차 제안)
     b.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); ({ mine, pf: askProfile, in: () => { want = null; next(); }, out: logout })[a.dataset.k](); });
+    const z = $('.hero .cta .two [data-z]'); // 로그인하면 맨 위 '메일로 로그인해 두기'를 숨긴다(12-07 디지트 신고)
+    if (z) { z.hidden = !!(me && me.profile); z.textContent = me ? '프로필 적기' : '메일로 로그인해 두기'; }
   }
   function logoutLocal() { store.set(KEY, null); me = null; bar(); }
   function logout() { call({ act: 'logout', s: store.get(KEY) }); logoutLocal(); }

@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 포트폴리오 사이즈와 레이아웃은 어떻게 정하나, 판형과 쪽수부터 PDF 용량, 폰트까지</title>
+    <link>https://digitart.kr/notes/architecture-portfolio-layout.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-portfolio-layout.html</guid>
+    <description>국내 설계사무소 채용 공고와 해외 대학원 요강, 공모 안내문에 적힌 포트폴리오 판형, 쪽수, PDF 용량을 원문 기준으로 모으고 그리드, 프로젝트 순서, 표지, 글꼴 크기 잡는 법을 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-portfolio-layout/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>AI로 만든 건축 이미지, 저작권은 누구에게 있고 상업적으로 써도 되나</title>
+    <link>https://digitart.kr/notes/ai-architecture-image-copyright.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-architecture-image-copyright.html</guid>
+    <description>프롬프트만 넣어 뽑은 건축 이미지는 한국 저작권법상 저작물이 되기 어렵고, 사람이 고치고 고르고 배열한 부분부터 보호받습니다. 저작권법 조문, 문체부 안내서, 미국 저작권청 판단, 구글 약관, 실존 건축물과 로고, 공모전과 과제 표기까지 원문 문장으로 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-architecture-image-copyright/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서</title>
+    <link>https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html</guid>
+    <description>그래스호퍼 레이디버그로 일조 시간은 Import EPW, Analysis Period, SunPath, Direct Sun Hours 순서로, 일사량은 Cumulative Sky Matrix와 Incident Radiation으로 봅니다. 서울 EPW 파일 고르는 법과 결과 읽는 법, 설계 과제에 쓰는 예를 레이디버그 공식 문서로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/grasshopper-ladybug-sun-analysis/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 컨셉 잡는 법, 대지와 프로그램에서 키워드를 고르고 형태로 옮기는 순서</title>
     <link>https://digitart.kr/notes/architecture-concept-method.html</link>

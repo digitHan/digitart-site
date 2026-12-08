@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서 | 디지트</title>
+<meta name="description" content="그래스호퍼 레이디버그로 일조 시간은 Import EPW, Analysis Period, SunPath, Direct Sun Hours 순서로, 일사량은 Cumulative Sky Matrix와 Incident Radiation으로 봅니다. 서울 EPW 파일 고르는 법과 결과 읽는 법, 설계 과제에 쓰는 예를 레이디버그 공식 문서로 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서 | 디지트">
+<meta property="og:description" content="그래스호퍼 레이디버그로 일조 시간은 Import EPW, Analysis Period, SunPath, Direct Sun Hours 순서로, 일사량은 Cumulative Sky Matrix와 Incident Radiation으로 봅니다. 서울 EPW 파일 고르는 법과 결과 읽는 법, 설계 과제에 쓰는 예를 레이디버그 공식 문서로 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/grasshopper-ladybug-sun-analysis/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서", "description": "그래스호퍼 레이디버그로 일조 시간은 Import EPW, Analysis Period, SunPath, Direct Sun Hours 순서로, 일사량은 Cumulative Sky Matrix와 Incident Radiation으로 봅니다. 서울 EPW 파일 고르는 법과 결과 읽는 법, 설계 과제에 쓰는 예를 레이디버그 공식 문서로 정리했습니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://digitart.kr/notes/img/grasshopper-ladybug-sun-analysis/og.jpg", "url": "https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html", "mainEntityOfPage": "https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서", "item": "https://digitart.kr/notes/grasshopper-ladybug-sun-analysis.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "일조 시간 분석에도 래디언스를 깔아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. Direct Sun Hours는 SunPath의 태양 벡터와 라이노 형상만으로 계산합니다. 래디언스는 Cumulative Sky Matrix를 쓰는 일사량 분석부터 필요합니다."}}, {"@type": "Question", "name": "서울 EPW 파일이 여러 개인데 무엇을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "climate.onebuilding.org 한국 폴더의 Seoul.WS(WMO 471080) TMYx 파일 중 하나를 받습니다. 2011-2025가 가장 최근 15년 기록으로 만든 파일입니다."}}, {"@type": "Question", "name": "결과가 전부 한 가지 색으로 나옵니다.", "acceptedAnswer": {"@type": "Answer", "text": "grid_size가 모델 단위에 맞는지, Legend Parameters의 min, max가 결과 범위와 동떨어지지 않았는지 봅니다."}}, {"@type": "Question", "name": "일사량 결과에 주변 건물 반사도 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "들어가지 않습니다. 레이디버그 문서는 Incident Radiation이 태양 에너지의 반사를 넣지 않는다고 적었습니다. 반사까지 보려면 허니비의 래디언스 분석을 씁니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="tools/index.html">설계 도구</a></div>
+  <div class="kicker"><i></i>설계 도구</div>
+  <h1>그래스호퍼 레이디버그로 일조와 일사량 분석하는 순서</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.09 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>일조 시간은 <strong>Import EPW, Analysis Period, SunPath, Direct Sun Hours</strong> 네 컴포넌트를 차례로 이으면 나옵니다. 결과는 점마다 해가 든 시간입니다.</li><li>일사량은 Import EPW에서 <mark>Cumulative Sky Matrix, Incident Radiation</mark>으로 이어지고, 결과 단위는 <strong>kWh/m2</strong>입니다. 하늘 행렬을 만들 때 래디언스가 필요합니다.</li><li>서울 기상 파일은 climate.onebuilding.org 한국 폴더의 <strong>Seoul.WS⁠(471080)</strong> TMYx 파일을 받고, 대안끼리 비교할 때는 <mark>범례 최솟값과 최댓값을 고정</mark>합니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/grasshopper-ladybug-sun-analysis/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">그래스호퍼 레이디버그로 일조 분석은 어떤 순서로 하나</a></li><li><a href="#s2">레이디버그 툴즈는 무엇으로 구성되나, 레이디버그와 허니비 차이</a></li><li><a href="#s3">EPW 기상 파일은 어디서 받나, 서울 파일은 어느 것을 고르나</a></li><li><a href="#s4">일조 시간 분석, 컴포넌트를 어떤 순서로 잇나</a></li><li><a href="#s5">일사량 분석은 Incident Radiation으로 어떻게 하나</a></li><li><a href="#s6">레이디버그 분석 결과는 어떻게 읽나</a></li><li><a href="#s7">설계 과제에서는 레이디버그를 어디에 쓰나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">그래스호퍼 레이디버그로 일조 분석은 어떤 순서로 하나</h2>
+<p>일조 시간 분석은 <strong>기상 파일 불러오기, 기간 정하기, 태양 궤적 그리기, 해가 든 시간 세기</strong> 네 단계입니다. 컴포넌트로는 Import EPW, Analysis Period, SunPath, Direct Sun Hours를 이 순서로 잇습니다. 일사량은 같은 Import EPW에서 출발해 Cumulative Sky Matrix와 Incident Radiation으로 갑니다.</p>
+<p>두 분석은 세는 대상이 다릅니다. Direct Sun Hours는 태양 방향 벡터만 받아 점마다 해가 보였는지를 세고, Incident Radiation은 기상 파일의 직달일사와 확산일사로 만든 하늘 행렬을 받아 면에 떨어진 에너지를 더합니다. 그래서 일조 시간은 <mark class="nw">해의 위치와 주변 매스</mark>만으로 정해지고, 일사량에는 그 지역 날씨가 들어갑니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>일조 시간</th>
+<th>일사량</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">묻는 것</td>
+<td>이 자리에 해가 몇 시간 드나</td>
+<td>이 면에 햇빛 에너지가 얼마나 오나</td>
+</tr>
+<tr>
+<td>결과를 내는 컴포넌트</td>
+<td>Direct Sun Hours</td>
+<td>Incident Radiation</td>
+</tr>
+<tr>
+<td class="nw">결과 단위</td>
+<td class="nw">시간</td>
+<td class="nw">kWh/m2</td>
+</tr>
+<tr>
+<td class="nw">따로 깔 것</td>
+<td class="nw">없음</td>
+<td><span class="nw">래디언스⁠(Radiance)</span></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-ladybug-sun-analysis/fig_two_flows.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-ladybug-sun-analysis/fig_two_flows.jpg" alt="일조 시간과 일사량은 같은 Import EPW에서 출발해 두 갈래로 나뉩니다. 노란 칸이 결과를 내는 컴포넌트입니다." loading="lazy" width="2400" height="1350"></a><figcaption>일조 시간과 일사량은 같은 Import EPW에서 출발해 두 갈래로 나뉩니다. 노란 칸이 결과를 내는 컴포넌트입니다.</figcaption></figure>
+<p>레이디버그 설치와 래디언스 버전 맞추기는 <a href="grasshopper-plugin-install.html">그래스호퍼 플러그인 설치 노트</a>에, 와이어 잇는 법은 <a href="grasshopper-first-launch.html">그래스호퍼 처음 켜기 노트</a>에 따로 정리했습니다.</p>
+<h2 id="s2">레이디버그 툴즈는 무엇으로 구성되나, 레이디버그와 허니비 차이</h2>
+<p>레이디버그 <span class="nw">툴즈⁠(Ladybug Tools)⁠는</span> 여러 도구의 묶음입니다. 공식 사이트는 이 묶음을 환경을 고려한 설계와 교육을 돕는 무료 프로그램 모음이라고 소개하고, Ladybug, Honeybee, Dragonfly, Butterfly를 올려 두었습니다. 일조와 일사량은 <mark><span class="nw">레이디버그⁠(Ladybug)</span> 하나로 충분</mark>합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>공식 사이트 설명</th>
+<th>언제 쓰나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nw">레이디버그⁠(Ladybug)</span></td>
+<td>기후 데이터를 분석해 대화형 시각화를 만듦</td>
+<td class="nw">일조, 일사량</td>
+</tr>
+<tr>
+<td><span class="nw">허니비⁠(Honeybee)</span></td>
+<td>래디언스로 주광, 오픈스튜디오와 에너지플러스로 에너지 모델</td>
+<td>실내 자연채광, 에너지</td>
+</tr>
+<tr>
+<td><span class="nw">드래곤플라이⁠(Dragonfly)</span></td>
+<td>단순화한 건물 형태로 지구 단위 에너지 모델</td>
+<td class="nw">단지, 도시 규모</td>
+</tr>
+</tbody>
+</table></div>
+<p>레이디버그 공식 사이트의 한 줄 설명은 "Ladybug performs detailed analysis of climate data to produce customized, interactive visualizations"⁠입니다. 기후 데이터를 읽어 그림으로 보여 주는 도구라는 뜻입니다. 레이디버그 탭은 0 Import, 1 Analyze Data, 2 Visualize Data, 3 Analyze Geometry, 4 Extra, 5 Version으로 나뉘고, 일조와 일사량에 꺼내 쓰는 컴포넌트는 아래 12개입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>컴포넌트</th>
+<th>탭</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">EPWmap</td>
+<td class="nw">0 Import</td>
+<td>기상 파일 지도를 브라우저로 엶</td>
+</tr>
+<tr>
+<td>Download Weather</td>
+<td class="nw">0 Import</td>
+<td>zip을 받아 풀고 .epw 경로를 냄</td>
+</tr>
+<tr>
+<td class="nw">Import EPW</td>
+<td class="nw">0 Import</td>
+<td>.epw를 읽어 위치와 시간별 기후 데이터를 냄</td>
+</tr>
+<tr>
+<td>Construct Location</td>
+<td class="nw">0 Import</td>
+<td>기상 파일 없이 위치를 만듦</td>
+</tr>
+<tr>
+<td>Analysis Period</td>
+<td>1 Analyze Data</td>
+<td>분석할 월, 일, 시간 범위</td>
+</tr>
+<tr>
+<td class="nw">SunPath</td>
+<td>2 Visualize Data</td>
+<td>태양 궤적과 태양 벡터</td>
+</tr>
+<tr>
+<td>Cumulative Sky Matrix</td>
+<td>2 Visualize Data</td>
+<td>하늘 조각마다 일사량을 담은 행렬</td>
+</tr>
+<tr>
+<td>Radiation Rose</td>
+<td>2 Visualize Data</td>
+<td>방위별 수직면 일사량</td>
+</tr>
+<tr>
+<td>Direct Sun Hours</td>
+<td>3 Analyze Geometry</td>
+<td>점마다 해가 든 시간</td>
+</tr>
+<tr>
+<td>Incident Radiation</td>
+<td>3 Analyze Geometry</td>
+<td class="nw">점마다 누적 일사량</td>
+</tr>
+<tr>
+<td>Legend Parameters</td>
+<td class="nw">4 Extra</td>
+<td>범례 범위와 색 단계</td>
+</tr>
+<tr>
+<td>Deconstruct Matrix</td>
+<td class="nw">4 Extra</td>
+<td>점과 태양, 하늘 조각의 관계 행렬을 풂</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">EPW 기상 파일은 어디서 받나, 서울 파일은 어느 것을 고르나</h2>
+<p>EPW 파일은 <strong>climate.onebuilding.org</strong>에서 받습니다. WMO Region 2 Asia, KOR South Korea 순서로 들어가면 한국 관측소 목록이 나오고, 2026년 12월 기준 서울 항목은 WMO 번호로 관측소 세 곳, 파일 여덟 개입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>관측소</th>
+<th>WMO 번호</th>
+<th>데이터</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">Seoul.WS</td>
+<td class="nw">471080</td>
+<td>TMYx, TMYx 2004‑2018, 2007‑2021, 2009‑2023, 2011‑2025</td>
+</tr>
+<tr>
+<td class="nw">Seoul</td>
+<td class="nw">471080</td>
+<td class="nw">TRY PHIKO</td>
+</tr>
+<tr>
+<td>Natl. Museum of Korea</td>
+<td class="nw">471105</td>
+<td class="nw">TMYx</td>
+</tr>
+<tr>
+<td>Seoul‑Sinyongsan</td>
+<td class="nw">471170</td>
+<td class="nw">TMYx</td>
+</tr>
+</tbody>
+</table></div>
+<p>과제에서는 <u>Seoul.WS 471080의 TMYx 파일</u> 가운데 하나를 고르면 됩니다. 사이트 설명에 따르면 TMYx는 ISD의 시간별 기상 기록으로 만든 대표 기상 데이터이고, 2011‑2025는 가장 최근 15년 기록으로 만든 파일입니다. zip 안에는 EPW, DDY, STAT, CLM, WEA, PVSyst 형식이 함께 들어 있고⁠(RAIN은 강수 기록이 있는 곳만), 레이디버그에 넣는 것은 .epw 하나입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-ladybug-sun-analysis/fig_epw_seoul.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-ladybug-sun-analysis/fig_epw_seoul.jpg" alt="climate.onebuilding.org에서 서울 기상 파일까지 내려가는 폴더 순서와 zip 안의 파일. 레이디버그에는 노란 .epw만 넣습니다." loading="lazy" width="2400" height="1350"></a><figcaption>climate.onebuilding.org에서 서울 기상 파일까지 내려가는 폴더 순서와 zip 안의 파일. 레이디버그에는 노란 .epw만 넣습니다.</figcaption></figure>
+<p>받는 길은 두 가지입니다. zip을 받아 풀고 .epw 경로를 Import EPW에 넣거나, zip 주소를 Download Weather의 weather⁠_⁠URL에 넣습니다. Download Weather는 폴더를 정하지 않으면 레이디버그 기본 기상 데이터 폴더에 지역 이름으로 하위 폴더를 만들어 풉니다.</p>
+<h2 id="s4">일조 시간 분석, 컴포넌트를 어떤 순서로 잇나</h2>
+<p>Direct Sun Hours까지는 다섯 번 잇습니다.</p>
+<ol>
+<li>Import EPW의 epw⁠_⁠file에 .epw 경로를 넣습니다. 출력 location에 관측소 위치 정보가 담깁니다.</li>
+<li>Analysis Period에서 시작과 끝의 월, 일, 시간⁠(0~23)⁠을 정합니다. 겨울 그늘을 보려면 12월의 하루를 잡습니다.</li>
+<li>SunPath의 location에 Import EPW의 location을, hoys에 Analysis Period의 hoys를 잇습니다.</li>
+<li>Direct Sun Hours의 vectors에 SunPath의 vectors를 잇고, geometry에 분석할 면, context에 해를 가리는 주변 건물을 넣습니다.</li>
+<li>grid⁠_⁠size를 정하고 run을 True로 바꿉니다.</li>
+</ol>
+<div class="stats"><div><b>0~8,760</b><span>SunPath hoys에 넣는 1년 중 시간 번호 범위</span></div><div><b>10cm</b><span>분석 점을 면에서 띄우는 offset⁠_⁠dist 기본값</span></div><div><b>100m</b><span>SunPath scale 1일 때 태양 궤적 반지름</span></div></div>
+
+<p>놓치기 쉬운 입력이 둘 있습니다. 하나는 <mark class="nw">timestep</mark>입니다. 한 시간을 여러 칸으로 쪼개 태양 벡터를 만들었다면 Direct Sun Hours의 timestep에도 같은 숫자를 넣어야 벡터 하나의 시간이 맞게 셈해집니다. 기본값은 1입니다. 다른 하나는 SunPath의 north입니다. 대지 북쪽이 라이노 Y축과 다르면 각도나 북쪽 방향 벡터를 넣습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-ladybug-sun-analysis/fig_sun_hours_wiring.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-ladybug-sun-analysis/fig_sun_hours_wiring.jpg" alt="일조 시간 분석의 와이어 연결. location과 hoys가 SunPath로 모이고, 태양 벡터가 Direct Sun Hours로 들어갑니다." loading="lazy" width="2400" height="1350"></a><figcaption>일조 시간 분석의 와이어 연결. location과 hoys가 SunPath로 모이고, 태양 벡터가 Direct Sun Hours로 들어갑니다.</figcaption></figure>
+<p>Direct Sun Hours는 태양 벡터만 받으므로 구름은 셈하지 않는 기하 분석입니다. 레이디버그 문서는 이 컴포넌트를 실외 그림자 검토와 실내 직사광 눈부심 추정에 쓰라고 설명하고, 형상이 복잡하거나 점이 많으면 honeybee‑radiance를 권합니다.</p>
+<h2 id="s5">일사량 분석은 Incident Radiation으로 어떻게 하나</h2>
+<p>일사량은 SunPath를 거치지 않습니다. Import EPW의 location, direct⁠_⁠normal⁠_⁠rad⁠(직달일사), diffuse⁠_⁠horizontal⁠_⁠rad⁠(확산일사)⁠를 <strong>Cumulative Sky Matrix</strong>에 넣으면 하늘 돔 조각마다 일사량을 담은 sky⁠_⁠mtx가 나옵니다. 이것을 Incident Radiation의 sky⁠_⁠mtx에 잇고, geometry, context, grid⁠_⁠size를 넣은 뒤 run을 True로 바꿉니다.</p>
+<p>Cumulative Sky Matrix는 래디언스의 gendaymtx로 계산하기 때문에 <mark>래디언스가 설치돼 있어야</mark> 돌아갑니다. 기간은 hoys로 줄일 수 있고, 비우면 1년 전체입니다.</p>
+<p>Incident Radiation 출력에서 볼 것은 셋입니다.</p>
+<ul>
+<li>results: 점마다 누적 일사량⁠(kWh/m2)</li>
+<li>total: 넣은 형상 전체의 <span class="nw">총량⁠(kWh)</span></li>
+<li>mesh와 legend: 색칠된 메시와 범례</li>
+</ul>
+<p>irradiance를 True로 바꾸면 평균 일사 강도⁠(W/m2)⁠가 나옵니다. 문서는 이 결과를 태양광, 태양열 설비가 모을 에너지 추정과 냉방 설비 용량 검토에 쓸 수 있다고 설명합니다.</p>
+<blockquote class="call">
+<p>일조 시간은 래디언스 없이 바로, 일사량은 래디언스를 깔고 하늘 행렬부터 만듭니다.</p>
+</blockquote>
+<h2 id="s6">레이디버그 분석 결과는 어떻게 읽나</h2>
+<p>Direct Sun Hours의 results는 <strong>점마다 해가 든 시간</strong>입니다. 연결한 태양 벡터 가운데 그 점에서 해가 보인 것을 세어 시간으로 바꾼 값이라, 기간을 하루로 잡으면 최댓값도 그날 낮 길이를 넘지 못합니다. 결과 옆에는 분석 기간을 같이 적습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이유</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모델 단위와 grid⁠_⁠size</td>
+<td>라이노 모델 단위라 mm 모델에서 1이면 1mm 격자</td>
+<td>mm 모델이면 1m 격자에 1000</td>
+</tr>
+<tr>
+<td>offset⁠_⁠dist</td>
+<td>기본 10cm 띄운 점으로 계산⁠(Direct Sun Hours는 geo⁠_⁠block이 True일 때)</td>
+<td>필요한 높이로 값을 바꿈</td>
+</tr>
+<tr>
+<td class="nw">범례 범위</td>
+<td>비우면 결과의 최솟값, 최댓값을 양 끝으로 씀</td>
+<td>Legend Parameters의 min, max 고정</td>
+</tr>
+<tr>
+<td class="nw">반사</td>
+<td>Incident Radiation은 반사를 넣지 않음</td>
+<td>반사까지 보려면 허니비 래디언스</td>
+</tr>
+</tbody>
+</table></div>
+<p>범례가 가장 자주 틀립니다. Legend Parameters를 잇지 않으면 대안마다 범례 양 끝이 그 대안의 최솟값과 최댓값으로 잡혀, A안의 빨강과 B안의 빨강이 다른 숫자가 됩니다. <u>대안 비교 판넬에서는 min과 max를 같은 숫자로 고정</u>합니다. Radiation Rose도 max⁠_⁠rad로 장미 여러 개의 기준을 맞춥니다.</p>
+<p>Incident Radiation 문서는 "NO REFLECTIONS OF SOLAR ENERGY ARE INCLUDED"⁠라고 대문자로 적었습니다. 이웃 유리 입면에서 튀어 들어오는 빛은 이 숫자에 없습니다. total은 <mark>면적으로 나누지 않은 값</mark>이라 모델 단위가 틀리면 총량도 틀립니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-ladybug-sun-analysis/fig_read_results.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-ladybug-sun-analysis/fig_read_results.jpg" alt="결과를 읽기 전 확인할 네 가지. 범례를 고정하지 않으면 같은 색이 대안마다 다른 숫자가 됩니다." loading="lazy" width="2400" height="1350"></a><figcaption>결과를 읽기 전 확인할 네 가지. 범례를 고정하지 않으면 같은 색이 대안마다 다른 숫자가 됩니다.</figcaption></figure>
+<h2 id="s7">설계 과제에서는 레이디버그를 어디에 쓰나</h2>
+<p>설계 과제에서는 매스 대안을 고르는 근거로 가장 많이 씁니다. 대안 두세 개를 같은 조건에서 색으로 나란히 보여 주는 도구입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제 장면</th>
+<th>쓰는 컴포넌트</th>
+<th>판넬에 넣는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>중정, 마당 자리 고르기</td>
+<td>Direct Sun Hours, geometry에 바닥면</td>
+<td>대안별 바닥 일조 시간</td>
+</tr>
+<tr>
+<td>주변 고층 건물 그늘</td>
+<td>Direct Sun Hours, context에 주변 매스</td>
+<td>그늘이 길게 남는 자리</td>
+</tr>
+<tr>
+<td class="nw">입면 차양 우선순위</td>
+<td>Radiation Rose, Incident Radiation</td>
+<td>방위별 일사량, 입면 색 지도</td>
+</tr>
+<tr>
+<td class="nw">지붕 태양광 위치</td>
+<td>Incident Radiation, geometry에 지붕</td>
+<td class="nw">일사량이 큰 구역</td>
+</tr>
+</tbody>
+</table></div>
+<p>중정형 매스라면 대안 A, B, C를 각각 Brep으로 만들고, 중정 바닥면만 geometry에, 매스와 주변 건물을 context에 넣습니다. 기간은 겨울 하루로 잡고 범례를 고정한 뒤 세 장을 나란히 놓으면, 바닥이 가장 넓게 밝은 대안이 겨울 마당으로 유리하다는 근거가 됩니다.</p>
+<blockquote class="call">
+<p>판넬에는 그림 옆에 기상 파일 이름, 분석 기간, 범례 범위를 같이 적습니다.</p>
+</blockquote>
+<p>매스 높이나 회전을 숫자 슬라이더로 묶으면 움직일 때마다 다시 계산됩니다. 형태를 고르는 동안은 grid⁠_⁠size를 크게, 최종 그림에서만 작게 잡습니다. 슬라이더와 데이터 구조가 낯설다면 디지트 강의실의 <a href="../class.html#b2">그래스호퍼 쌩초보 놀이터</a>로 기본 컴포넌트부터 익힌 뒤 넘어오는 편이 덜 막힙니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-ladybug-sun-analysis/fig_courtyard_compare.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-ladybug-sun-analysis/fig_courtyard_compare.jpg" alt="중정형 매스 대안 세 개를 같은 기간, 같은 범례로 비교하는 판넬 구성" loading="lazy" width="2400" height="1350"></a><figcaption>중정형 매스 대안 세 개를 같은 기간, 같은 범례로 비교하는 판넬 구성</figcaption></figure>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>일조 시간 분석에도 래디언스를 깔아야 하나요?</strong>
+아닙니다. Direct Sun Hours는 SunPath의 태양 벡터와 라이노 형상만으로 계산합니다. 래디언스는 Cumulative Sky Matrix를 쓰는 일사량 분석부터 필요합니다.</p>
+<p><strong>서울 EPW 파일이 여러 개인데 무엇을 받나요?</strong>
+climate.onebuilding.org 한국 폴더의 Seoul.WS⁠(WMO 471080) TMYx 파일 중 하나를 받습니다. 2011‑2025가 가장 최근 15년 기록으로 만든 파일입니다.</p>
+<p><strong>결과가 전부 한 가지 색으로 나옵니다.</strong>
+grid⁠_⁠size가 모델 단위에 맞는지, Legend Parameters의 min, max가 결과 범위와 동떨어지지 않았는지 봅니다.</p>
+<p><strong>일사량 결과에 주변 건물 반사도 들어가나요?</strong>
+들어가지 않습니다. 레이디버그 문서는 Incident Radiation이 태양 에너지의 반사를 넣지 않는다고 적었습니다. 반사까지 보려면 허니비의 래디언스 분석을 씁니다.</p>
+<p>이 글의 컴포넌트 이름과 입력, 기본값은 2026년 12월 기준 레이디버그 프라이머⁠(docs.ladybug.tools)⁠를, 서울 기상 파일 목록은 같은 시점의 climate.onebuilding.org 한국 페이지를, 도구 소개는 ladybug.tools 공식 사이트를 기준으로 합니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="architecture-render-software-compare.html"><img src="img/architecture-render-software-compare/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>건축 렌더링 프로그램 비교, 브이레이, 엔스케이프, 루미온, 트윈모션, D5 무엇을 쓰나</span></a><a href="grasshopper-plugin-install.html"><img src="img/grasshopper-plugin-install/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>그래스호퍼 플러그인 설치, 어디서 받고 어느 폴더에 넣나</span></a><a href="grasshopper-first-launch.html"><img src="img/grasshopper-first-launch/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>그래스호퍼 설치는 따로 하나, 처음 켰을 때 컴포넌트 이름 표시와 와이어 연결 끊는 법</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

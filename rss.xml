@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 파사드 뜻과 종류 12가지, 커튼월부터 미디어 파사드까지</title>
+    <link>https://digitart.kr/notes/facade-meaning-types.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/facade-meaning-types.html</guid>
+    <description>파사드는 '얼굴'을 뜻하는 라틴어에서 온 말로, 건물의 바깥 면을 가리킵니다. 커튼월, 이중외피, 루버, 펀칭메탈, 타공 벽돌, 미디어 파사드까지 12가지 외피가 어떤 원리로 햇빛과 바람, 시선을 다루는지 실제 건물과 함께 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/facade-meaning-types/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>난간 높이는 어디서부터 재나, 1,200과 900의 기준면과 질의회신으로 본 산정 기준</title>
+    <link>https://digitart.kr/notes/railing-height-measurement.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/railing-height-measurement.html</guid>
+    <description>주택건설기준 제18조의 "바닥의 마감면으로부터" 1,200, 옥상 난간턱을 높이에 넣는지에 대한 국토교통부 회신, 계단 손잡이 850과 900 단서, 창대 1,100과 오피스텔 창 난간까지 조문 원문으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/railing-height-measurement/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나</title>
+    <link>https://digitart.kr/notes/ai-3d-model-generators.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-3d-model-generators.html</guid>
+    <description>메시(Meshy), 트리포(Tripo), 로딘(Rodin) 세 가지 3D 생성 AI의 무료 크레딧, 요금, 내보내기 형식, 결과물 권리를 비교하고, 메쉬와 NURBS 차이와 치수, 직각, 레이어 문제로 건축 설계에 어디까지 쓸 수 있는지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-3d-model-generators/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 포트폴리오 사이즈와 레이아웃은 어떻게 정하나, 판형과 쪽수부터 PDF 용량, 폰트까지</title>
     <link>https://digitart.kr/notes/architecture-portfolio-layout.html</link>

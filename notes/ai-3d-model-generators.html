@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나 | 디지트</title>
+<meta name="description" content="메시(Meshy), 트리포(Tripo), 로딘(Rodin) 세 가지 3D 생성 AI의 무료 크레딧, 요금, 내보내기 형식, 결과물 권리를 비교하고, 메쉬와 NURBS 차이와 치수, 직각, 레이어 문제로 건축 설계에 어디까지 쓸 수 있는지 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/ai-3d-model-generators.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-10T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나 | 디지트">
+<meta property="og:description" content="메시(Meshy), 트리포(Tripo), 로딘(Rodin) 세 가지 3D 생성 AI의 무료 크레딧, 요금, 내보내기 형식, 결과물 권리를 비교하고, 메쉬와 NURBS 차이와 치수, 직각, 레이어 문제로 건축 설계에 어디까지 쓸 수 있는지 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/ai-3d-model-generators.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/ai-3d-model-generators/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나", "description": "메시(Meshy), 트리포(Tripo), 로딘(Rodin) 세 가지 3D 생성 AI의 무료 크레딧, 요금, 내보내기 형식, 결과물 권리를 비교하고, 메쉬와 NURBS 차이와 치수, 직각, 레이어 문제로 건축 설계에 어디까지 쓸 수 있는지 정리했습니다.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://digitart.kr/notes/img/ai-3d-model-generators/og.jpg", "url": "https://digitart.kr/notes/ai-3d-model-generators.html", "mainEntityOfPage": "https://digitart.kr/notes/ai-3d-model-generators.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나", "item": "https://digitart.kr/notes/ai-3d-model-generators.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3D 생성 AI로 만든 모델을 상업적으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "요금제에 따라 다릅니다. 메시 무료는 CC BY 4.0이라 출처를 밝히면 상업 이용이 되고, 트리포 무료는 비상업입니다. 로딘은 \"무제한 내보내기와 모든 용도 이용\"이 Creator 요금제부터 표시됩니다. 세 도구 모두 유료 요금제에는 상업 이용 권리가 붙습니다."}}, {"@type": "Question", "name": "AI로 만든 3D 모델이 라이노에서 열리나요?", "acceptedAnswer": {"@type": "Answer", "text": "열립니다. 라이노 8은 OBJ, GLB, FBX, STL, 3MF를 열 수 있습니다. 다만 들어오는 것은 메쉬라서 NURBS 명령(불리언, 필렛, 오프셋 같은)을 바로 쓰기 어렵고, GLB는 미터 단위와 Y 위쪽 기준이라 크기와 방향을 먼저 맞춥니다."}}, {"@type": "Question", "name": "메쉬를 NURBS로 바꾸면 설계 모델로 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "MeshToNURB는 메쉬 면 하나마다 NURBS 면 하나를 만들어, AI 결과처럼 면이 수십만 장인 메쉬는 NURBS 면도 수십만 장이 되어 무거워집니다. 곡면 형태가 필요하면 QuadRemesh 뒤 SubD로 바꾸는 편이 낫고, 치수가 필요한 벽과 슬래브는 새로 모델링합니다."}}, {"@type": "Question", "name": "사진 한 장으로 건물 전체를 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "로딘은 사진 한 장이면 대부분의 물체를 만들고 보이지 않는 뒷면과 옆면은 자동으로 채운다고 소개하고, 메시와 트리포도 한 장으로 만듭니다. 다만 사진에 없는 뒷면과 실내는 AI가 채워 넣은 모양이라, 결과는 외형 참고용으로 봅니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>텍스트와 사진으로 3D 모델을 만드는 AI 도구, 건축 설계에 쓸 수 있나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.10 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>메시, 트리포, 로딘은 글이나 사진 한 장으로 3D 모델을 만들지만 결과는 <mark>삼각형이나 사각형 면을 이은 메쉬</mark>라서 매스 참고, 가구, 소품까지는 쓰고 도면을 뽑는 설계 모델로는 바로 쓰지 않습니다.</li><li>무료로는 메시 월 100크레딧⁠(결과물 CC BY 4.0), 트리포 월 200크레딧⁠(약 13개, 공개, 비상업)⁠을 주고, 출처 표시 없는 상업 이용과 비공개 모델은 <strong>유료 요금제부터</strong>입니다⁠(2026년 12월 기준).</li><li>치수를 숫자로 정하고 레이어를 나눈 NURBS 모델이 필요하면 <mark>스크립트나 MCP로 라이노를 직접 움직이는 방식</mark>이 맞습니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/ai-3d-model-generators/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">텍스트와 사진으로 3D 모델을 만드는 AI, 건축 설계에 쓸 수 있나</a></li><li><a href="#s2">메시, 트리포, 로딘은 무료로 몇 개까지 만드나</a></li><li><a href="#s3">3D 생성 AI 결과는 OBJ, GLB, FBX 중 무엇으로 받나</a></li><li><a href="#s4">메쉬와 NURBS는 무엇이 다른가</a></li><li><a href="#s5">건축 모델로 쓸 때 막히는 곳: 치수, 직각, 레이어</a></li><li><a href="#s6">코드로 라이노 모델을 만드는 방식과 무엇이 다른가</a></li><li><a href="#s7">그러면 설계 과정 어디에 3D 생성 AI를 쓰나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">텍스트와 사진으로 3D 모델을 만드는 AI, 건축 설계에 쓸 수 있나</h2>
+<p>컨셉 단계의 매스 참고, 가구, 조경 소품, 렌더 장면을 채우는 물체까지는 쓸 수 있습니다. 도면을 뽑고 치수를 맞추는 설계 모델로는 바로 쓰기 어렵습니다. 세 도구 모두 결과를 <strong>메쉬</strong>(작은 면을 이어 붙인 형상)⁠로 내보내고, 벽 두께나 층고를 숫자로 정하는 기능이 없기 때문입니다.</p>
+<p>이 글에서 비교하는 도구는 <span class="nw">메시⁠(Meshy)</span>, <span class="nw">트리포⁠(Tripo)</span>, 하이퍼3D⁠(Hyper3D)⁠의 <span class="nw">로딘⁠(Rodin)⁠입니다</span>. 셋 다 글 문장이나 사진을 넣으면 3D 모델을 돌려주고, 웹에서 바로 써 볼 수 있는 무료 요금제나 무료 미리보기가 있습니다.</p>
+<div class="stats"><div><b>100크레딧</b><span>메시 무료 요금제 월 크레딧</span></div><div><b>약 13개</b><span>트리포 무료 월 200크레딧으로 만드는 모델 수</span></div><div><b>500,000면</b><span>로딘 Gen‑2.5 기본 품질의 삼각형 면 수</span></div></div>
+
+<blockquote class="call">
+<p>3D 생성 AI는 모양을 주고, 치수와 구조는 주지 않습니다.</p>
+</blockquote>
+<h2 id="s2">메시, 트리포, 로딘은 무료로 몇 개까지 만드나</h2>
+<p>2026년 12월 2일에 각 도구의 공식 가격 페이지를 연 기준입니다. 연간 결제 할인과 블랙프라이데이 행사가는 넣지 않았습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>무료 범위</th>
+<th>무료 결과물</th>
+<th>유료 시작</th>
+<th>유료 크레딧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">메시</td>
+<td>월 100크레딧, 내려받기 월 10개⁠(메시 6 Lite)</td>
+<td>CC BY 4.0, 출처 표시하면 상업 이용</td>
+<td>Pro 월 결제 28,869원⁠(한국 접속 표시가)</td>
+<td class="nw">월 1,000크레딧</td>
+</tr>
+<tr>
+<td class="nw">트리포</td>
+<td>월 200크레딧⁠(모델 약 13개)</td>
+<td class="nw">공개 모델, 비상업</td>
+<td class="nw">Pro 월 20달러</td>
+<td>월 3,000크레딧, 약 200개</td>
+</tr>
+<tr>
+<td class="nw">로딘</td>
+<td>일부 모델 무료 미리보기, 비공개 저장 10개</td>
+<td>무제한 내보내기와 자유 이용은 유료만</td>
+<td>Creator 월 30달러</td>
+<td class="nw">약 60개</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/ai-3d-model-generators/fig_compare.jpg" target="_blank" rel="noopener"><img src="img/ai-3d-model-generators/fig_compare.jpg" alt="메시, 트리포, 로딘의 무료 범위와 무료 결과물에 붙는 조건, 유료 시작 요금을 나란히 놓았습니다." loading="lazy" width="2400" height="1350"></a><figcaption>메시, 트리포, 로딘의 무료 범위와 무료 결과물에 붙는 조건, 유료 시작 요금을 나란히 놓았습니다.</figcaption></figure>
+<p>메시는 <a href="https://docs.meshy.ai/en/webapp/pricing">가격과 크레딧 문서</a>에 이미지로 3D 만들기 1회를 메시 7.1이나 메시 6 기준 <strong>20크레딧</strong>, 가벼운 메시 6 Lite는 10크레딧으로 적고, 텍스처를 입히면 10크레딧이 더 든다고 적었습니다. 다만 무료 요금제에서 내려받을 수 있는 것은 메시 6 Lite 모델 월 10개까지라, 메시 6 Lite에 텍스처를 입히면 1개에 20크레딧, 무료 100크레딧으로 다섯 개 정도입니다. 같은 문서는 무료 요금제 결과물에 <mark>CC BY 4.0 라이선스</mark>를 주고, Pro 이상은 비공개와 상업 이용을 준다고 나눠 적었습니다.</p>
+<p>트리포는 <a href="https://www.tripo3d.ai/pricing">가격 페이지</a>에서 무료 요금제를 <mark>공개 모델, 비상업 이용</mark>으로 표시하고, 내보내기는 15회⁠(H2.5 모델만)⁠로 묶었습니다. Pro부터 비공개 모델과 상업 이용이 붙습니다.</p>
+<p>로딘은 <a href="https://hyper3d.ai/pricing">가격 페이지</a>에서 결과를 먼저 보고 크레딧을 쓸지 정하는 방식이라고 설명합니다. 비교표에서 "⁠무제한 내보내기와 모든 용도 이용"⁠은 Creator부터 표시되고, 따로 사는 크레딧은 1크레딧에 1.5달러입니다.</p>
+<h2 id="s3">3D 생성 AI 결과는 OBJ, GLB, FBX 중 무엇으로 받나</h2>
+<p>라이노 8로 가져갈 거라면 <strong>OBJ나 GLB</strong>가 무난합니다. 세 도구가 내보내는 형식과 라이노 8이 여는 형식이 모두 겹치는 것이 이 둘과 FBX, STL입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>형식</th>
+<th>메시</th>
+<th>트리포</th>
+<th>로딘</th>
+<th>라이노 8에서 열기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">OBJ</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+</tr>
+<tr>
+<td class="nw">GLB</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O⁠(기본값)</td>
+<td class="nw">O</td>
+</tr>
+<tr>
+<td class="nw">FBX</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+</tr>
+<tr>
+<td class="nw">STL</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+</tr>
+<tr>
+<td class="nw">USDZ, USD</td>
+<td class="nw">O⁠(USDZ)</td>
+<td class="nw">O⁠(USD)</td>
+<td class="nw">O⁠(USDZ)</td>
+<td class="nw">내보내기만</td>
+</tr>
+<tr>
+<td class="nw">3MF</td>
+<td class="nw">O</td>
+<td class="nw">O</td>
+<td class="nw">-</td>
+<td class="nw">O</td>
+</tr>
+</tbody>
+</table></div>
+<p>메시는 <a href="https://www.meshy.ai/pricing">가격 페이지</a>에 FBX, OBJ, USDZ, GLB, STL, BLEND, 3MF 내려받기를 적었고, 트리포는 <a href="https://www.tripo3d.ai/features/image-to-3d-model">이미지로 3D 만들기 페이지</a>에 USD, FBX, OBJ, STL, GLB, 3MF를 적었습니다. 로딘 <a href="https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5">API 문서</a>는 GLB, USDZ, FBX, OBJ, STL 다섯 가지이고 기본값은 GLB입니다. 라이노 쪽은 맥닐의 <a href="https://www.rhino3d.com/features/file-formats/">파일 형식 표</a> 기준입니다.</p>
+<p>GLB를 받을 때는 단위와 위쪽 방향을 확인합니다. <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0 규격</a>은 길이 단위를 <mark class="nw">미터</mark>로, 위쪽을 +Y로 정했습니다. 라이노는 Z가 위쪽이고 건축 작업은 보통 mm 템플릿에서 하니, 들여온 뒤 크기와 눕혀진 방향부터 봅니다.</p>
+<p>OBJ는 <a href="https://docs.mcneel.com/rhino/8/help/en-us/fileio/wavefront_obj_import_export.htm">라이노 OBJ 가져오기 옵션</a>에서 OBJ 그룹을 레이어로 들여올 수 있습니다. 다만 같은 문서는 OBJ가 ASCII 형식이라 한글 같은 다바이트 문자 이름을 지키지 못한다고 적었으니, OBJ로 다시 주고받을 모델이라면 부품 이름은 영문으로 둡니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-3d-model-generators/fig_formats.jpg" target="_blank" rel="noopener"><img src="img/ai-3d-model-generators/fig_formats.jpg" alt="GLB는 미터와 Y 위쪽, 라이노는 Z 위쪽이라 들여온 뒤 크기와 방향을 먼저 맞춥니다." loading="lazy" width="2400" height="1350"></a><figcaption>GLB는 미터와 Y 위쪽, 라이노는 Z 위쪽이라 들여온 뒤 크기와 방향을 먼저 맞춥니다.</figcaption></figure>
+<h2 id="s4">메쉬와 NURBS는 무엇이 다른가</h2>
+<p>메쉬는 곡면을 작은 삼각형이나 사각형으로 잘게 나눠 근사한 형상이고, NURBS는 곡선과 곡면을 수식으로 정확하게 표현하는 형상입니다. 맥닐의 <a href="https://www.rhino3d.com/features/nurbs/">NURBS 소개</a>는 NURBS가 2D 선, 원, 호부터 복잡한 자유곡면과 솔리드까지 정확하게 나타내고, 같은 형상을 면으로 근사할 때보다 필요한 정보가 훨씬 적다고 설명합니다.</p>
+<p>차이는 면 수에서 바로 보입니다. 로딘 Gen‑2.5는 삼각형 <span class="nw">메쉬⁠(Raw)⁠의</span> 기본 품질이 <strong>500,000면</strong>, 사각형 <span class="nw">메쉬⁠(Quad)⁠의</span> 기본 품질이 18,000면입니다. 라이노에서 같은 상자 하나는 NURBS 면 6장이면 끝납니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-3d-model-generators/fig_mesh_nurbs.jpg" target="_blank" rel="noopener"><img src="img/ai-3d-model-generators/fig_mesh_nurbs.jpg" alt="같은 상자를 메쉬는 작은 면 수만 장으로, NURBS는 면 6장과 수식으로 나타냅니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 상자를 메쉬는 작은 면 수만 장으로, NURBS는 면 6장과 수식으로 나타냅니다.</figcaption></figure>
+<p>메쉬를 NURBS로 바꾸는 명령도 있지만 해결책은 아닙니다. 라이노의 <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/meshtonurb.htm">MeshToNURB</a>는 메쉬의 다각형 하나마다 NURBS 면 하나를 만듭니다. 로딘 기본 품질의 50만 면 메쉬를 넣으면 <u>NURBS 면이 50만 장</u> 생깁니다. 매끈한 형태가 필요하면 <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/quadremesh.htm">QuadRemesh</a>로 면 수를 정해 사각 메쉬로 다시 짠 뒤 SubD로 바꾸는 편이 낫습니다. 그래도 결과는 손으로 다듬을 곡면이지, 치수가 맞는 벽과 슬래브는 아닙니다.</p>
+<h2 id="s5">건축 모델로 쓸 때 막히는 곳: 치수, 직각, 레이어</h2>
+<p><strong>치수.</strong> 3D 생성 AI에는 "⁠벽 두께 200mm, 층고 3,300mm" 같은 값을 넣는 칸이 없습니다. 메시의 <a href="https://docs.meshy.ai/en/api/resize">Resize API</a>는 모델 높이나 가장 긴 변을 미터로 정하고, 가장 긴 변을 정할 때는 <mark>모델 비율을 그대로 둔다</mark>고 적었습니다. 가장 긴 변을 30m로 맞추면 창 높이와 난간 높이도 같은 배율로 따라 움직입니다. 로딘의 bbox⁠_⁠condition은 생성 모델의 최대 크기를 가로, 높이, 길이 세 정수로 제한하는 값입니다. 둘 다 바깥 크기를 맞출 뿐, 부재 하나하나의 치수를 정하지 않습니다.</p>
+<p><strong>직각과 평면.</strong> 세 도구의 생성 옵션에는 벽을 90도로 세우거나 바닥을 수평으로 맞추는 항목이 없습니다. 사진이나 문장에서 형태를 추정해 면을 만드는 방식이라, 반듯해 보이는 벽이 정확히 직각이라는 보장이 없습니다. 평면도를 뽑거나 다른 모델과 맞붙이기 전에 라이노에서 각도와 수평을 직접 재 봅니다.</p>
+<p><strong>레이어.</strong> 결과는 대개 하나의 메쉬로 옵니다. 트리포는 부품을 나누는 스마트 세그멘테이션⁠(Smart Segmentation)⁠을 무료 요금제에서 제한적으로, Pro부터 무제한으로 제공합니다. 다만 부품을 나눠 줄 뿐이라, 라이노에서 벽, 슬래브, 기둥, 창호를 01⁠_⁠Wall, 02⁠_⁠Slab처럼 레이어로 다시 정리하는 일은 사람 몫입니다.</p>
+<blockquote class="call">
+<p>바깥 크기는 맞출 수 있어도 벽 두께와 층고는 맞출 수 없습니다.</p>
+</blockquote>
+<figure class="fig dia"><a class="dz" href="img/ai-3d-model-generators/fig_limits.jpg" target="_blank" rel="noopener"><img src="img/ai-3d-model-generators/fig_limits.jpg" alt="치수는 전체 배율로만, 직각은 설정 없음, 레이어는 한 덩어리로 오는 3D 생성 AI의 세 가지 한계" loading="lazy" width="2400" height="1350"></a><figcaption>치수는 전체 배율로만, 직각은 설정 없음, 레이어는 한 덩어리로 오는 3D 생성 AI의 세 가지 한계</figcaption></figure>
+<h2 id="s6">코드로 라이노 모델을 만드는 방식과 무엇이 다른가</h2>
+<p>코드 방식은 형태를 숫자로 적고 라이노가 그 숫자대로 NURBS 솔리드를 짓게 합니다. 클로드 코드 같은 AI 에이전트가 파이썬이나 C# 스크립트를 쓰거나, MCP로 라이노 명령을 직접 부릅니다. 연결 방법은 <a href="claude-code-rhino.html">클로드 코드로 라이노 모델링 노트</a>에 따로 정리했습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>비교</th>
+<th>3D 생성 AI⁠(메시, 트리포, 로딘)</th>
+<th>스크립트, MCP로 라이노 조작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">입력</td>
+<td class="nw">글 문장, 사진</td>
+<td>치수가 든 지시, 코드</td>
+</tr>
+<tr>
+<td class="nw">결과 형상</td>
+<td>메쉬⁠(삼각형, 사각형 면)</td>
+<td>NURBS 곡면, 폴리서피스, 솔리드</td>
+</tr>
+<tr>
+<td class="nw">치수</td>
+<td class="nw">전체 배율만</td>
+<td>mm 단위로 부재마다</td>
+</tr>
+<tr>
+<td class="nw">직각, 수평</td>
+<td class="nw">보장 설정 없음</td>
+<td class="nw">좌표로 정확하게</td>
+</tr>
+<tr>
+<td class="nw">레이어</td>
+<td class="nw">대개 한 덩어리</td>
+<td>이름 붙여 나눠 만들기</td>
+</tr>
+<tr>
+<td class="nw">고치기</td>
+<td class="nw">다시 생성</td>
+<td>숫자 바꿔 다시 실행</td>
+</tr>
+<tr>
+<td class="nw">도면</td>
+<td>본 건물 도면용으로는 쓰지 않음</td>
+<td>같은 모델에서 평면, 입면, 단면</td>
+</tr>
+<tr>
+<td class="nw">잘하는 것</td>
+<td>곡면이 많은 물체, 소품, 가구</td>
+<td>반복 부재, 격자, 층 쌓기</td>
+</tr>
+</tbody>
+</table></div>
+<p>디지트는 2026년 10월 클로드 코드와 라이노 8, 맥닐 Rhino MCP로 낙수장, 구겐하임 미술관, 시드니 오페라 하우스 같은 명작 7채를 공식 도면과 실측 자료의 치수로 다시 지었습니다. 건물마다 치수표를 먼저 만들고, 그 숫자를 지시에 넣어 뼈대를 세운 뒤 같은 모델에서 평면, 입면, 단면을 뽑았습니다. <mark>치수표가 먼저 있다는 점</mark>이 3D 생성 AI와 가장 크게 다른 출발점입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-3d-model-generators/fig_two_routes.jpg" target="_blank" rel="noopener"><img src="img/ai-3d-model-generators/fig_two_routes.jpg" alt="사진에서 출발해 메쉬로 끝나는 길과, 치수표에서 출발해 NURBS 솔리드와 도면으로 끝나는 길" loading="lazy" width="2400" height="1350"></a><figcaption>사진에서 출발해 메쉬로 끝나는 길과, 치수표에서 출발해 NURBS 솔리드와 도면으로 끝나는 길</figcaption></figure>
+<h2 id="s7">그러면 설계 과정 어디에 3D 생성 AI를 쓰나</h2>
+<p><mark class="nw">설계 모델 바깥</mark>에 두고 씁니다. 본 건물은 치수가 있는 방식으로 짓고, 3D 생성 AI는 그 주변을 채웁니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>쓰기 좋은 곳</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>컨셉 단계 매스 참고</td>
+<td>스케치나 이미지 한 장으로 덩어리 비례를 빠르게 돌려 봄</td>
+</tr>
+<tr>
+<td>가구와 조명, 실내 소품</td>
+<td>곡면이 많고 치수 정확도가 덜 중요함</td>
+</tr>
+<tr>
+<td class="nw">조경 소품, 조형물</td>
+<td>나무 벤치, 화분, 바위처럼 손으로 만들기 번거로운 형태</td>
+</tr>
+<tr>
+<td class="nw">렌더 장면 채우기</td>
+<td>GLB, FBX로 렌더러와 게임 엔진에 바로 넣음</td>
+</tr>
+<tr>
+<td class="nw">모형 출력 시안</td>
+<td>STL, 3MF로 3D 프린터에 보냄</td>
+</tr>
+</tbody>
+</table></div>
+<p>쓰지 않는 곳도 분명합니다. 도면을 뽑을 본 건물, 면적과 법규 치수를 따지는 부분, 구조와 개구부 위치가 정해진 부분은 3D 생성 AI 결과를 그대로 넣지 않습니다. 레퍼런스 이미지를 3D로 돌려 본 결과가 마음에 들면, 그 형태를 보고 치수표를 다시 적어 라이노에서 새로 짓습니다.</p>
+<p><u>공개 범위도 같이 봅니다.</u> 트리포 무료 모델은 공개로 표시되고, 메시 무료 결과물은 CC BY 4.0이라 쓸 때 출처를 밝혀야 합니다. 현상설계처럼 발표 전에 보이면 안 되는 안은 비공개가 되는 유료 요금제에서 만들거나, 아예 넣지 않습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>3D 생성 AI로 만든 모델을 상업적으로 써도 되나요?</strong>
+요금제에 따라 다릅니다. 메시 무료는 CC BY 4.0이라 출처를 밝히면 상업 이용이 되고, 트리포 무료는 비상업입니다. 로딘은 "⁠무제한 내보내기와 모든 용도 이용"⁠이 Creator 요금제부터 표시됩니다. 세 도구 모두 유료 요금제에는 상업 이용 권리가 붙습니다.</p>
+<p><strong>AI로 만든 3D 모델이 라이노에서 열리나요?</strong>
+열립니다. 라이노 8은 OBJ, GLB, FBX, STL, 3MF를 열 수 있습니다. 다만 들어오는 것은 메쉬라서 NURBS 명령⁠(불리언, 필렛, 오프셋 같은)⁠을 바로 쓰기 어렵고, GLB는 미터 단위와 Y 위쪽 기준이라 크기와 방향을 먼저 맞춥니다.</p>
+<p><strong>메쉬를 NURBS로 바꾸면 설계 모델로 쓸 수 있나요?</strong>
+MeshToNURB는 메쉬 면 하나마다 NURBS 면 하나를 만들어, AI 결과처럼 면이 수십만 장인 메쉬는 NURBS 면도 수십만 장이 되어 무거워집니다. 곡면 형태가 필요하면 QuadRemesh 뒤 SubD로 바꾸는 편이 낫고, 치수가 필요한 벽과 슬래브는 새로 모델링합니다.</p>
+<p><strong>사진 한 장으로 건물 전체를 만들 수 있나요?</strong>
+로딘은 사진 한 장이면 대부분의 물체를 만들고 보이지 않는 뒷면과 옆면은 자동으로 채운다고 소개하고, 메시와 트리포도 한 장으로 만듭니다. 다만 사진에 없는 뒷면과 실내는 AI가 채워 넣은 모양이라, 결과는 외형 참고용으로 봅니다.</p>
+<p>이 글의 요금, 크레딧, 내보내기 형식은 2026년 12월 2일 기준 메시, 트리포, 하이퍼3D 공식 가격 페이지와 문서, 라이노 8 도움말과 맥닐 파일 형식 표, glTF 2.0 규격 원문 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/ai-modeling-claude-code.html"><img src="../ebooks/img/ai-modeling-claude-code/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[클로드 코드] AI 건축 모델링 종합편</b><p>낙수장부터 시드니 오페라 하우스까지 명작 7채를 도면 근거로 클로드 코드와 라이노 8에서 모델링하고, 같은 구도로 AI 렌더와 리터치까지 이어 가는 123쪽 교재입니다.</p><a class="gbtn" href="../ebooks/ai-modeling-claude-code.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="ai-architecture-image-copyright.html"><img src="img/ai-architecture-image-copyright/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI로 만든 건축 이미지, 저작권은 누구에게 있고 상업적으로 써도 되나</span></a><a href="ai-architecture-diagram.html"><img src="img/ai-architecture-diagram/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI로 건축 다이어그램 만드는 법, 프롬프트와 도구는 무엇을 쓰나</span></a><a href="architecture-sketch-practice.html"><img src="img/architecture-sketch-practice/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>건축 스케치 그리는 법, 어떤 순서로 연습하고 AI로 어떻게 투시도로 바꾸나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

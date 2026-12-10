@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>아이폰 라이다로 방을 실측하면 얼마나 정확한가 | 디지트</title>
+<meta name="description" content="라이다가 들어간 아이폰과 아이패드 모델, 5m 측정 거리, 애플 RoomPlan이 권하는 방 크기, Polycam과 3D Scanner App, Scaniverse, 줄자와 레이저 거리계에 맞대어 본 논문 수치로 설계 실측에 쓸 수 있는 범위를 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/iphone-lidar-room-scan.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-11T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-11T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아이폰 라이다로 방을 실측하면 얼마나 정확한가 | 디지트">
+<meta property="og:description" content="라이다가 들어간 아이폰과 아이패드 모델, 5m 측정 거리, 애플 RoomPlan이 권하는 방 크기, Polycam과 3D Scanner App, Scaniverse, 줄자와 레이저 거리계에 맞대어 본 논문 수치로 설계 실측에 쓸 수 있는 범위를 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/iphone-lidar-room-scan.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/iphone-lidar-room-scan/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "아이폰 라이다로 방을 실측하면 얼마나 정확한가", "description": "라이다가 들어간 아이폰과 아이패드 모델, 5m 측정 거리, 애플 RoomPlan이 권하는 방 크기, Polycam과 3D Scanner App, Scaniverse, 줄자와 레이저 거리계에 맞대어 본 논문 수치로 설계 실측에 쓸 수 있는 범위를 정리했습니다.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "image": "https://digitart.kr/notes/img/iphone-lidar-room-scan/og.jpg", "url": "https://digitart.kr/notes/iphone-lidar-room-scan.html", "mainEntityOfPage": "https://digitart.kr/notes/iphone-lidar-room-scan.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "아이폰 라이다로 방을 실측하면 얼마나 정확한가", "item": "https://digitart.kr/notes/iphone-lidar-room-scan.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "아이폰 라이다 스캔으로 도면을 그려도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기존 평면을 파악하는 참고 도면으로는 쓸 수 있습니다. 방 하나 기준 길이 오차가 1~2cm 안팎이라 배치 검토에는 충분하지만, 제작과 발주 치수는 레이저 거리계나 줄자로 다시 잽니다."}}, {"@type": "Question", "name": "라이다가 없는 아이폰으로도 방을 스캔할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "폴리캠처럼 카메라만으로 스캔하는 앱이 있습니다. 다만 애플 RoomPlan은 라이다가 있는 아이폰과 아이패드 프로에서만 지원됩니다."}}, {"@type": "Question", "name": "아이폰과 아이패드 프로 가운데 무엇이 더 정확한가요?", "acceptedAnswer": {"@type": "Answer", "text": "애플이 최대 5m라는 거리를 밝힌 곳은 아이패드 프로 발표 자료입니다. 연구 결과를 보면 기기 종류보다 앱과 스캔 범위, 움직이는 속도가 오차를 더 크게 바꾸고, 같은 아이폰 13 프로에서도 앱마다 결과가 달랐습니다."}}, {"@type": "Question", "name": "천장고도 잴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "애플은 RoomPlan 안내에서 높은 천장이 라이다의 스캔 범위를 넘을 수 있다고 설명합니다. 층고가 높은 공간의 천장고는 레이저 거리계로 재는 편이 확실합니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="space/index.html">공간 기술</a></div>
+  <div class="kicker"><i></i>공간 기술</div>
+  <h1>아이폰 라이다로 방을 실측하면 얼마나 정확한가</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.11 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>방 하나를 천천히 스캔하면 길이 오차는 논문 기준 <strong>1~2cm 안팎</strong>이고, 줄자로 잰 길이 20개와 맞대어 본 연구에서 3D Scanner App이 가장 크게 벗어난 값은 3.52cm였습니다.</li><li>방을 여러 개 이어 찍거나 긴 복도를 걸으면 위치 추적 오차가 쌓여, <mark>두께 10cm 벽의 두 면이 약 40cm 떨어져 나온</mark> 사례처럼 10cm 넘게 틀어집니다.</li><li>라이다 스캔은 기존 평면 파악, 가구 배치, 면적 검토에 쓰고, 제작과 발주처럼 <strong>mm가 필요한 치수는 레이저 거리계로 따로</strong> 잽니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/iphone-lidar-room-scan/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">아이폰 라이다로 잰 방 치수, 오차는 몇 cm인가</a></li><li><a href="#s2">라이다가 들어간 아이폰, 아이패드는 어떤 모델인가</a></li><li><a href="#s3">아이폰 라이다는 몇 m까지 재나</a></li><li><a href="#s4">애플 RoomPlan은 무엇을 재고 무엇을 놓치나</a></li><li><a href="#s5">Polycam, 3D Scanner App, Scaniverse는 무엇이 다른가</a></li><li><a href="#s6">논문이 말하는 정확도, 방이 커지면 얼마나 틀어지나</a></li><li><a href="#s7">설계 실측에 쓸 때와 쓰면 안 될 때</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">아이폰 라이다로 잰 방 치수, 오차는 몇 cm인가</h2>
+<p>방 하나를 천천히 스캔해 길이를 재면 오차는 대개 1~2cm이고, 크게 벗어나도 5cm 안팎입니다. 튀르키예 귀뮈쉬하네 대학교 공과대학 복도를 아이폰 12 프로로 스캔한 2023년 연구는 강철 줄자로 다섯 번 재어 평균 낸 길이 20개를 기준으로 삼았습니다. 논문 초록은 무료 앱 3D Scanner App의 <span class="nw">평균제곱근오차⁠(RMSE)⁠를</span> <strong>±1.41cm</strong>, 클리리오 <span class="nw">스캔⁠(Clirio Scan)⁠을</span> ±3.94cm로 적었습니다.</p>
+<p>이 연구의 표 2를 한 줄씩 보면 더 구체적입니다. 3D Scanner App은 12cm부터 330.02cm까지 길이 20개 가운데 14개를 1cm 안으로 맞혔고, 가장 크게 틀린 곳은 실제 56.3cm를 59.82cm로 잰 3.52cm였습니다. 클리리오 스캔은 59.5cm를 64.65cm로 잰 5.15cm가 가장 컸습니다. 표 2의 20개 값으로 RMSE를 다시 계산하면 3D Scanner App은 약 1.22cm, 클리리오 스캔은 약 2.04cm로 초록 값보다 작게 나오며, 이 글의 ±1.41cm는 논문이 밝힌 값을 그대로 옮긴 것입니다. 연구진은 빠르게 움직이면 데이터가 어긋나기 때문에 <mark>차이가 주로 카메라를 움직인 방향으로 생긴다</mark>고 적었습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/iphone-lidar-room-scan/fig_tape_vs_scan.jpg" target="_blank" rel="noopener"><img src="img/iphone-lidar-room-scan/fig_tape_vs_scan.jpg" alt="줄자로 잰 길이 20개와 3D Scanner App 값의 차이, 대부분 1cm 안이고 가장 큰 차이는 3.52cm입니다." loading="lazy" width="2400" height="1350"></a><figcaption>줄자로 잰 길이 20개와 3D Scanner App 값의 차이, 대부분 1cm 안이고 가장 큰 차이는 3.52cm입니다.</figcaption></figure>
+<p>비교 기준이 되는 레이저 거리계는 자릿수가 다릅니다. <span class="nw">보쉬⁠(Bosch)</span> GLM 50‑27 CG의 사용 설명서는 0.05~50m 범위에서 측정 정확도 ±1.5mm, 배경광이 강한 불리한 조건에서는 0.05~20m 범위에서 ±3.0mm로 적었고, 여기에 거리에 따른 편차를 더하라고 덧붙였습니다.</p>
+<div class="stats"><div><b>±1.41cm</b><span>복도 길이 20개, 강철 줄자 대비 3D Scanner App의 RMSE (2023, 논문 초록 값)</span></div><div><b>1~2cm</b><span>대학 홀 하나를 여러 번 겹쳐 찍은 정지 스캔의 길이 오차 (2024)</span></div><div><b>±1.5mm</b><span>레이저 거리계 보쉬 GLM 50‑27 CG의 측정 정확도</span></div></div>
+
+<blockquote class="call">
+<p>라이다 스캔은 cm 단위로 맞고, 레이저 거리계는 mm 단위로 맞습니다.</p>
+</blockquote>
+<h2 id="s2">라이다가 들어간 아이폰, 아이패드는 어떤 모델인가</h2>
+<p>라이다는 아이폰 12 프로부터 아이폰 18 프로 맥스까지 <mark class="nw">프로와 프로 맥스에만</mark> 들어 있습니다. 애플 아이폰 사용 설명서⁠(iOS 27)⁠의 <a href="https://support.apple.com/en-us/guide/iphone/aside/iphc07537a89/ios">라이다 스캐너가 있는 모델</a> 목록은 14개 모델이고, 같은 설명서의 iOS 27 호환 모델 목록에 있는 아이폰 17, 아이폰 <span class="nw">에어⁠(Air)</span>, 아이폰 17e, 아이폰 <span class="nw">듀오⁠(Duo)⁠는</span> 여기에 없습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>기기</th>
+<th>라이다가 있는 모델 (애플 공식 목록)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">아이폰</td>
+<td>12 Pro, 12 Pro Max, 13 Pro, 13 Pro Max, 14 Pro, 14 Pro Max, 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max</td>
+</tr>
+<tr>
+<td class="nw">아이패드</td>
+<td>iPad Pro 11형 2, 3, 4세대와 M4, M5 / iPad Pro 12.9형 4세대 이후 / iPad Pro 13형 M4, M5</td>
+</tr>
+<tr>
+<td class="nw">없는 모델</td>
+<td>일반, Plus, mini, SE, e, Air, Duo 아이폰과 프로가 아닌 아이패드</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/iphone-lidar-room-scan/fig_lidar_models.jpg" target="_blank" rel="noopener"><img src="img/iphone-lidar-room-scan/fig_lidar_models.jpg" alt="라이다는 아이폰 프로와 프로 맥스, 그리고 아이패드 프로에만 들어 있습니다." loading="lazy" width="2400" height="1350"></a><figcaption>라이다는 아이폰 프로와 프로 맥스, 그리고 아이패드 프로에만 들어 있습니다.</figcaption></figure>
+<p>애플 기기 가운데 라이다가 처음 들어간 것은 2020년 3월에 발표된 아이패드 프로입니다. 라이다가 없는 아이폰에서도 기본 앱 <span class="nw">측정⁠(Measure)⁠과</span> 일부 스캔 앱은 카메라만으로 돌아가지만, 애플 설명서는 측정 앱의 눈금자 보기 같은 기능을 지원 모델에만 열어 둡니다.</p>
+<h2 id="s3">아이폰 라이다는 몇 m까지 재나</h2>
+<p>애플은 아이패드 프로 발표 자료에서 라이다 스캐너가 <strong>최대 5m</strong> 떨어진 물체까지 거리를 잰다고 밝혔습니다. 측정 앱 설명서는 <mark>0.5~3m 거리의 또렷한 물체에서 가장 잘 잰다</mark>고 하며, 측정값은 근삿값이라고 덧붙였습니다.</p>
+<p>거리가 멀어지면 점이 빠르게 성겨집니다. 2021년 사이언티픽 리포트⁠(Scientific Reports)⁠에 실린 <span class="nw">뤼첸부르크⁠(Luetzenburg)</span> 연구진의 측정에서 점 밀도는 25cm 거리에서 1m²당 7,225점, 250cm에서는 150점이었습니다. 이탈리아 토리노 공과대학 연구진은 아이패드 프로 라이다가 <u class="nw">4m 안에서</u> 건축 측량에 쓸 만하다고 결론 냈습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/iphone-lidar-room-scan/fig_range_section.jpg" target="_blank" rel="noopener"><img src="img/iphone-lidar-room-scan/fig_range_section.jpg" alt="애플이 아이패드 프로 발표에서 밝힌 라이다 거리는 최대 5m이고, 측정 앱은 0.5~3m에서 가장 잘 재고, RoomPlan은 9×9m 이하 방에서 가장 잘 작동합니다." loading="lazy" width="2400" height="1350"></a><figcaption>애플이 아이패드 프로 발표에서 밝힌 라이다 거리는 최대 5m이고, 측정 앱은 0.5~3m에서 가장 잘 재고, RoomPlan은 9×9m 이하 방에서 가장 잘 작동합니다.</figcaption></figure>
+<p>천장이 높은 공간에서는 이 거리 한계가 바로 드러납니다. 애플 WWDC22 RoomPlan 세션은 높은 천장이 라이다의 스캔 범위를 넘을 수 있고, 전신 거울과 유리, 아주 어두운 면도 스캔이 어렵다고 설명했습니다. 조명은 밤의 거실 정도인 50럭스 이상을 권합니다.</p>
+<h2 id="s4">애플 RoomPlan은 무엇을 재고 무엇을 놓치나</h2>
+<p><span class="nw">룸플랜⁠(RoomPlan)⁠은</span> 애플이 2022년 iOS 16과 함께 내놓은 개발 도구로, 카메라 영상과 라이다 값을 기계학습 모델로 읽어 벽, 창, 개구부, 문을 찾고 소파, 침대, 냉장고 같은 가구까지 알아봅니다. 결과는 벽 하나, 문 하나를 따로 고칠 수 있는 파라메트릭 데이터와 USD 파일로 나옵니다. 3D Scanner App의 RoomPlan 모드나 아래 연구에서 쓴 <span class="nw">메타룸⁠(Metaroom)⁠처럼</span> 이 도구를 바탕에 둔 앱이 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>애플 공식 자료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">지원 기기</td>
+<td>라이다가 있는 모든 아이폰, 아이패드 프로 (WWDC22)</td>
+</tr>
+<tr>
+<td class="nw">가장 잘 되는 방</td>
+<td>주거용 방 하나, 최대 9×9m (30×30피트)</td>
+</tr>
+<tr>
+<td class="nw">처리 한계</td>
+<td>최대 15×15m, 높이 3.6m까지 (애플 머신러닝 연구 글)</td>
+</tr>
+<tr>
+<td class="nw">스캔 시간</td>
+<td>5분 넘는 한 번의 스캔은 피함</td>
+</tr>
+<tr>
+<td class="nw">물체 인식</td>
+<td>가구, 가전 등 16종류, 평균 정밀도 91⁠%, 재현율 90⁠% (3D IoU 30⁠% 기준, 애플 머신러닝 연구 글)</td>
+</tr>
+</tbody>
+</table></div>
+<p>애플이 밝힌 퍼센트는 가구 같은 물체를 얼마나 찾아냈는가에 대한 것입니다. 애플 개발자 문서와 WWDC22 세션, 연구 글은 길이 오차를 cm나 mm로 밝히지 않았습니다.</p>
+<p>그 빈칸을 2026년 국제 <span class="nw">건설자동화로봇학회⁠(ISARC)⁠에서</span> 에르쇠즈⁠(Ersöz)⁠와 보셰⁠(Bosché)⁠가 채웠습니다. 13형 아이패드 프로⁠(M4)⁠와 룸플랜 기반 앱 메타룸으로 약 50m² 주택과 층마다 약 150m²인 2층 사무실을 스캔해 지상 레이저 스캐너로 만든 BIM 모델과 비교했더니, 방 공간의 3D‑IoU는 사무실 층에서 0.90~0.93, 주택에서 0.84로 <mark>방 배치는 잘 맞혔습니다</mark>. 대신 벽 두께와 위치 이동에 약했고, 사각 기둥을 짧은 벽 조각으로 잘못 읽었으며, 계단으로 두 층을 이어 찍자 층 높이가 어긋났습니다. 작업 시간은 20시간에서 32분으로 줄었습니다.</p>
+<h2 id="s5">Polycam, 3D Scanner App, Scaniverse는 무엇이 다른가</h2>
+<p>같은 아이폰이라도 앱마다 결과가 다릅니다. 2023년 학술지 <span class="nw">지오매틱스⁠(Geomatics)⁠에</span> 실린 <span class="nw">아스카르⁠(Askar)⁠와</span> <span class="nw">슈테른베르크⁠(Sternberg)</span> 연구는 아이폰 13 프로 한 대로 앱 4개를 비교해 소프트웨어가 결과를 좌우한다고 결론 냈습니다. 아래는 2026년 11월 29일에 각 공식 페이지에서 확인한 내용입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>앱</th>
+<th>만든 곳</th>
+<th>공식 페이지에 적힌 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="nw">폴리캠⁠(Polycam)</span></td>
+<td>Polycam Inc.</td>
+<td>무료와 유료 요금제. 2D, 3D 평면도를 오토캐드, 스케치업, 레빗용으로 만들고 DXF, OBJ, PLY 등으로 내보내기. 회사 도움말 문서는 일반 실내 스캔 정확도를 ±½인치⁠(약 1.3cm)⁠로 적음</td>
+</tr>
+<tr>
+<td>3D Scanner App</td>
+<td>란 랩스⁠(Laan Labs, 공식 사이트 표기)</td>
+<td>기본판 무료. 실내외 공간을 축척 그대로 모델로 만들고 USDZ로 공유. 이 글이 인용한 논문 여러 편이 쓴 앱</td>
+</tr>
+<tr>
+<td><span class="nw">스캐니버스⁠(Scaniverse)</span></td>
+<td>나이앤틱 <span class="nw">스페이셜⁠(Niantic Spatial)</span></td>
+<td>무료. 가우시안 스플랫과 메시를 만들고 SPZ, PLY, GLB, FBX로 내보내기</td>
+</tr>
+</tbody>
+</table></div>
+<p>폴리캠의 ±½인치는 전문 레이저 거리계와 비교한 값이라고 회사 도움말 문서에 적혀 있지만, <mark class="nw">회사가 스스로 낸 숫자</mark>입니다. 같은 문서는 5,000제곱피트가 넘는 공간에서는 편차가 더 커진다고 덧붙였습니다. 스캐니버스로 아이폰 3종을 시험한 2026년 연구는 작은 물체와 중간 크기 대상에서 오차가 대상 크기의 1⁠% 미만이었지만, 넓고 무늬 없는 면에서는 국부 편차가 컸다고 적었습니다. 스플랫 자체는 <a href="blender-gaussian-splat.html">가우시안 스플랫 글</a>에서 따로 다뤘습니다.</p>
+<h2 id="s6">논문이 말하는 정확도, 방이 커지면 얼마나 틀어지나</h2>
+<p>논문 수치를 나란히 놓으면 <mark>스캔 범위가 넓어질수록 오차가 커지는</mark> 흐름이 보입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>연구</th>
+<th>대상</th>
+<th>비교 기준</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>뤼첸부르크 외, Scientific Reports 2021</td>
+<td>한 변 10cm 넘는 물체, 해안 절벽 130m</td>
+<td class="nw">사진측량 점군</td>
+<td>물체 ±1cm, 절벽 ±10cm</td>
+</tr>
+<tr>
+<td>스프레아피코 외, ISPRS 2021</td>
+<td class="nw">실외 비상계단</td>
+<td class="nw">지상 레이저 스캐너</td>
+<td>1:200 도면 수준⁠(정밀도 2cm, 정확도 4cm)</td>
+</tr>
+<tr>
+<td>아브델마지드 외, HBRC Journal 2024</td>
+<td class="nw">대학 캠퍼스 홀</td>
+<td class="nw">지상 레이저 스캐너</td>
+<td>정지 스캔 길이 1~2cm, 면적 약 1m²</td>
+</tr>
+<tr>
+<td>디아스빌라리뇨 외, ISPRS 2022</td>
+<td>붙은 방 2개, 약 200m²</td>
+<td>지상 레이저 스캐너, 레빗 모델</td>
+<td>대부분 10cm 안, 나중에 찍은 방 벽은 크게 어긋남</td>
+</tr>
+<tr>
+<td class="nw">함단 외, 2026</td>
+<td class="nw">긴 복도</td>
+<td class="nw">지상 레이저 스캐너</td>
+<td>RMS 편차 8.1~10.3cm</td>
+</tr>
+</tbody>
+</table></div>
+<p>오차가 쌓이는 모습은 디아스빌라리뇨⁠(Díaz‑Vilariño) 연구가 잘 보여 줍니다. 1번 방에서 시작해 복도를 지나 2번 방에서 끝냈더니 1번 방은 치수와 직각이 잘 남았지만, 2번 방은 위치 추적 오차로 벽이 틀어졌습니다. 두 방 사이 두께 10cm 벽의 양면은 스캔에서 약 40cm 떨어져 나왔습니다. 방 3개 이상을 이어 찍은 시도는 벽이 직각이 아니고 면이 겹쳐 분석에서 뺐고, 연구진은 이 장비가 작은 공간을 측량하는 데만 알맞다고 결론에 적었습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/iphone-lidar-room-scan/fig_two_room_drift.jpg" target="_blank" rel="noopener"><img src="img/iphone-lidar-room-scan/fig_two_room_drift.jpg" alt="1번 방은 치수가 잘 남았지만 마지막에 찍은 2번 방은 틀어져, 두께 10cm 벽의 두 면이 약 40cm 떨어져 나왔습니다." loading="lazy" width="2400" height="1350"></a><figcaption>1번 방은 치수가 잘 남았지만 마지막에 찍은 2번 방은 틀어져, 두께 10cm 벽의 두 면이 약 40cm 떨어져 나왔습니다.</figcaption></figure>
+<p>긴 복도와 유리도 약점입니다. <span class="nw">함단⁠(Hamdan)</span> 연구에서 무료 앱 하나는 복도에서 위치 추적을 완전히 잃어 벽이 180도 뒤집혔고, 건물 정면에서는 일반 누적 오차보다 유리의 반사가 편차의 더 큰 원인이었습니다. 철도역 실내를 다룬 2023년 <span class="nw">센서스⁠(Sensors)</span> 논문은 스마트폰 라이다를 <u class="nw">40m² 이하 공간</u>에 권했습니다.</p>
+<blockquote class="call">
+<p>방 하나씩 끊어 찍으면 cm 단위로 맞고, 여러 방을 한 번에 이어 찍으면 10cm 단위로 틀어집니다.</p>
+</blockquote>
+<h2 id="s7">설계 실측에 쓸 때와 쓰면 안 될 때</h2>
+<p>라이다 스캔은 기존 공간의 배치와 크기를 빠르게 잡는 데 맞고, 1cm 아래를 다투는 치수에는 맞지 않습니다. 아스카르와 슈테른베르크도 지금 기술은 실내 길찾기와 빠른 평면도 작성에 맞는다고 적었습니다. 아래 표는 앞의 논문 수치를 바탕으로 이 글이 권하는 구분입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>쓸 때</th>
+<th>쓰면 안 될 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>리모델링 전 기존 평면과 면적 파악</td>
+<td>붙박이 가구, 주방 가구 제작 치수</td>
+</tr>
+<tr>
+<td>가구 배치와 동선 검토</td>
+<td>창호, 문틀 발주 치수</td>
+</tr>
+<tr>
+<td>답사 기록, 설계 초기 매스 검토</td>
+<td>벽 두께, 기둥 위치 같은 구조 판단</td>
+</tr>
+<tr>
+<td>시설 관리용 방 목록과 배치</td>
+<td>여러 층, 집 한 채를 한 번에 찍은 결과</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/iphone-lidar-room-scan/fig_use_or_not.jpg" target="_blank" rel="noopener"><img src="img/iphone-lidar-room-scan/fig_use_or_not.jpg" alt="라이다 스캔은 배치와 면적을 잡는 데 쓰고, 제작과 발주 치수는 레이저 거리계로 따로 잽니다." loading="lazy" width="2400" height="1350"></a><figcaption>라이다 스캔은 배치와 면적을 잡는 데 쓰고, 제작과 발주 치수는 레이저 거리계로 따로 잽니다.</figcaption></figure>
+<p>이 글이 권하는 방법은 방 하나씩 5분 안에 끊어 찍고, <mark>벽 길이와 천장고 같은 기준 길이 두세 곳을 레이저 거리계로 따로 재어</mark> 맞대 보는 것입니다. 5분은 애플이 한 번의 스캔 길이로 권한 상한이고, 기준 길이 대조는 위 논문들이 줄자나 레이저로 결과를 검증한 방식을 줄인 것입니다. 애플 WWDC22 세션은 정확도가 중요할 때 커튼을 열어 창 가림을 줄이고, 문을 닫아 방 밖이 찍히지 않게 하라고 권합니다. 큰 유리창과 전신 거울 앞에서는 결과를 한 번 더 의심합니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>아이폰 라이다 스캔으로 도면을 그려도 되나요?</strong>
+기존 평면을 파악하는 참고 도면으로는 쓸 수 있습니다. 방 하나 기준 길이 오차가 1~2cm 안팎이라 배치 검토에는 충분하지만, 제작과 발주 치수는 레이저 거리계나 줄자로 다시 잽니다.</p>
+<p><strong>라이다가 없는 아이폰으로도 방을 스캔할 수 있나요?</strong>
+폴리캠처럼 카메라만으로 스캔하는 앱이 있습니다. 다만 애플 RoomPlan은 라이다가 있는 아이폰과 아이패드 프로에서만 지원됩니다.</p>
+<p><strong>아이폰과 아이패드 프로 가운데 무엇이 더 정확한가요?</strong>
+애플이 최대 5m라는 거리를 밝힌 곳은 아이패드 프로 발표 자료입니다. 연구 결과를 보면 기기 종류보다 앱과 스캔 범위, 움직이는 속도가 오차를 더 크게 바꾸고, 같은 아이폰 13 프로에서도 앱마다 결과가 달랐습니다.</p>
+<p><strong>천장고도 잴 수 있나요?</strong>
+애플은 RoomPlan 안내에서 높은 천장이 라이다의 스캔 범위를 넘을 수 있다고 설명합니다. 층고가 높은 공간의 천장고는 레이저 거리계로 재는 편이 확실합니다.</p>
+<p>이 글의 기기 목록과 RoomPlan 내용은 2026년 11월 29일 애플 공식 문서, 정확도 수치는 각 논문 본문과 표 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal t"><div><em>루시드스페이스</em><b>공간을 3D로 스캔해 웹에서 둘러보게 만드는 일</b><p>VR 스캔과 웹 뷰어 제작은 루시드스페이스가 맡습니다.</p><a class="gbtn" href="https://lucidspace.xyz" target="_blank" rel="noopener">루시드스페이스 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="railing-height-measurement.html"><img src="img/railing-height-measurement/thumb.jpg" alt="" loading="lazy"><em>공간 기술</em><span>난간 높이는 어디서부터 재나, 1,200과 900의 기준면과 질의회신으로 본 산정 기준</span></a><a href="flat-slab-vs-rahmen-wall.html"><img src="img/flat-slab-vs-rahmen-wall/thumb.jpg" alt="" loading="lazy"><em>공간 기술</em><span>무량판, 라멘, 벽식 구조 차이와 장단점, 층간소음은 어느 쪽이 유리한가</span></a><a href="bathroom-design-dimensions.html"><img src="img/bathroom-design-dimensions/thumb.jpg" alt="" loading="lazy"><em>공간 기술</em><span>화장실 설계 치수는 몇 mm인가, 장애인 화장실 1.6×2.0m부터 칸막이 틈과 안목치수까지</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

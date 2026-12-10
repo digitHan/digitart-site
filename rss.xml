@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>아이폰 라이다로 방을 실측하면 얼마나 정확한가</title>
+    <link>https://digitart.kr/notes/iphone-lidar-room-scan.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/iphone-lidar-room-scan.html</guid>
+    <description>라이다가 들어간 아이폰과 아이패드 모델, 5m 측정 거리, 애플 RoomPlan이 권하는 방 크기, Polycam과 3D Scanner App, Scaniverse, 줄자와 레이저 거리계에 맞대어 본 논문 수치로 설계 실측에 쓸 수 있는 범위를 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/iphone-lidar-room-scan/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축사 시험 응시 자격, 학교와 실무 경력은 몇 년 필요한가</title>
+    <link>https://digitart.kr/notes/architect-exam-eligibility.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architect-exam-eligibility.html</guid>
+    <description>건축사 자격시험에 응시하려면 인증 5년제 건축학과 8학기(또는 인증 건축대학원)와 건축사사무소 실무수련 3년이 필요합니다. 건축사법 제13조, 제14조와 시행령, 2026년 예비시험 특별전형 종료, 최근 합격률, 2028년과 2032년 개편안을 원문 기준으로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architect-exam-eligibility/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>안목치수와 중심선치수 차이, 설계 도면에서 어느 쪽으로 재나</title>
+    <link>https://digitart.kr/notes/net-dimension-centerline.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/net-dimension-centerline.html</guid>
+    <description>아파트 세대 평면은 벽 안쪽 면을 재는 안목치수가 원칙이고, 건축법 바닥면적과 구조 치수는 벽 중심선으로 잽니다. 주택건설기준 등에 관한 규칙 제3조, 건축법 시행령 제119조, 주택법 시행규칙 제2조로 어느 치수를 어디에 쓰는지 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/net-dimension-centerline/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 파사드 뜻과 종류 12가지, 커튼월부터 미디어 파사드까지</title>
     <link>https://digitart.kr/notes/facade-meaning-types.html</link>

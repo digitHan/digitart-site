@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 시퀀스 뜻, 동선과 무엇이 다르고 다이어그램은 어떻게 그리나</title>
+    <link>https://digitart.kr/notes/architecture-sequence-meaning.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-sequence-meaning.html</guid>
+    <description>건축 시퀀스는 길을 걸으며 차례로 겪는 장면의 순서입니다. 동선과의 차이, 압축과 해방, 문턱, 빛, 시선 같은 장치를 르 코르뷔지에, 프랭크 로이드 라이트, 루이스 칸의 건물로 확인하고 시퀀스 다이어그램 그리는 법까지 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-sequence-meaning/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>빈 방 사진으로 AI 인테리어 시안 만드는 법, 가구 배치와 마감 바꾸기</title>
+    <link>https://digitart.kr/notes/ai-virtual-staging-empty-room.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-virtual-staging-empty-room.html</guid>
+    <description>빈 방 사진을 나노바나나에 넣어 창, 문, 천장 높이는 그대로 두고 가구와 바닥, 벽 마감만 바꾸는 순서를 정리했습니다. 사진 찍는 법, 자주 생기는 오류와 비교법, 매물 광고에 쓸 때의 표시 규정까지 함께 다룹니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-virtual-staging-empty-room/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>360 VR 투어는 어떻게 만드나, 매터포트와 360 카메라 방식 비교</title>
+    <link>https://digitart.kr/notes/360-vr-tour-making.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/360-vr-tour-making.html</guid>
+    <description>360 사진을 이어 붙인 파노라마 투어와 깊이까지 담는 매터포트 3D 투어의 차이, Pro3와 Pro2, 인스타360과 리코 세타 공식 사양, 2026년 12월 기준 매터포트 요금, 촬영 간격과 동선, 공유와 측정 범위를 비교표로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/360-vr-tour-making/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>아이폰 라이다로 방을 실측하면 얼마나 정확한가</title>
     <link>https://digitart.kr/notes/iphone-lidar-room-scan.html</link>

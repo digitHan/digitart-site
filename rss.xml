@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>AI 건축 렌더링 도구 비교, 무료로 어디까지 되나</title>
+    <link>https://digitart.kr/notes/ai-architecture-render-tools.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-architecture-render-tools.html</guid>
+    <description>나노바나나, 미드저니, 챗GPT, 스케치업 AI Render, D5 Render, Veras, mnml.ai 7가지를 무료 범위, 유료 가격, 입력 방식, 해상도, 상업적 이용 약관으로 나란히 놓고 상황별로 고르는 법을 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-architecture-render-tools/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 포트폴리오 참고 사이트 10곳, 어디서 무엇을 보면 되나</title>
+    <link>https://digitart.kr/notes/architecture-portfolio-reference-sites.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-portfolio-reference-sites.html</guid>
+    <description>Issuu, Behance, Pinterest, ArchDaily, Divisare, Dezeen, Archinect와 AA, 바틀렛, Archiprix 졸업작품 아카이브까지 건축 포트폴리오 참고 사이트 10곳에서 무엇을 보면 좋은지, 검색어와 무료 범위, 저작권 경계를 공식 페이지 기준으로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-portfolio-reference-sites/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>투시도 그리는 법, 1소점, 2소점, 3소점은 언제 쓰나</title>
+    <link>https://digitart.kr/notes/perspective-drawing-vanishing-points.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/perspective-drawing-vanishing-points.html</guid>
+    <description>투시도의 눈높이 선과 소점이 무엇인지, 1소점은 실내와 길, 2소점은 건물 모서리, 3소점은 고층 올려보기와 조감에 쓰는 이유와 그리는 순서, 소점이 너무 가깝거나 눈높이가 바뀌는 흔한 실수, 사진 위에서 소점을 찾는 연습을 투시도법 교재로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/perspective-drawing-vanishing-points/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 시퀀스 뜻, 동선과 무엇이 다르고 다이어그램은 어떻게 그리나</title>
     <link>https://digitart.kr/notes/architecture-sequence-meaning.html</link>

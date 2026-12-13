@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>경사로 기울기 1/12은 어디서 나왔나, 장애인 경사로 폭과 참, 손잡이 기준</title>
+    <link>https://digitart.kr/notes/accessible-ramp-slope.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/accessible-ramp-slope.html</guid>
+    <description>장애인등편의법 시행규칙 별표 1 제12호의 경사로 기울기 12분의 1, 유효폭 1.2m, 높이 0.75m마다 두는 참, 손잡이 조건을 조문대로 정리하고 BF 인증 기준, 피난방화규칙의 1:8과 비교했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/accessible-ramp-slope/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>AI 렌더 이미지 해상도, A1 패널 인쇄에 몇 픽셀이 필요하고 업스케일은 어떻게 하나</title>
+    <link>https://digitart.kr/notes/ai-render-resolution-print.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-render-resolution-print.html</guid>
+    <description>나노바나나로 만든 건축 투시도를 A1, A2, A3 패널에 넣을 때 필요한 픽셀을 ISO 216 종이 크기와 dpi로 직접 계산하고, 1K, 2K, 4K 출력 크기와 비율 고르기, 업스케일 도구와 형태가 바뀌는 위험까지 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-render-resolution-print/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>라이노 단축키 모음, 자주 쓰는 명령 36개의 기본 키와 추천 별칭</title>
+    <link>https://digitart.kr/notes/rhino-command-shortcut-list.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-command-shortcut-list.html</guid>
+    <description>라이노 8에 기본으로 걸린 F키와 Ctrl 단축키, 그리기, 편집, 변형, 뷰, 선택 명령 36개의 키와 별칭을 맥닐 공식 도움말 기준으로 한 표에 모았습니다. 기본 키가 없는 명령에 붙일 추천 별칭도 함께 적었습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino-command-shortcut-list/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>AI 건축 렌더링 도구 비교, 무료로 어디까지 되나</title>
     <link>https://digitart.kr/notes/ai-architecture-render-tools.html</link>

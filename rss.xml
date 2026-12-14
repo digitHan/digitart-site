@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>장애인 주차구역 크기와 설치 비율, 3.3m 폭은 어떻게 정해졌나</title>
+    <link>https://digitart.kr/notes/accessible-parking-stall.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/accessible-parking-stall.html</guid>
+    <description>장애인전용주차구역 3.3×5.0m 크기와 평행주차 2.0×6.0m, 부설주차장 2~4% 설치 비율과 서울시 조례 3%, 바닥 표시와 안내표지 규격, 위반 과태료를 조문 번호와 함께 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/accessible-parking-stall/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나</title>
+    <link>https://digitart.kr/notes/grasshopper-self-study-order.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/grasshopper-self-study-order.html</guid>
+    <description>그래스호퍼 독학은 컴포넌트 이름보다 데이터 구조가 먼저입니다. 아이템과 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터 순서로 단계마다 연습 과제를 정하고, 그래스호퍼 프라이머와 맥닐 공식 자료를 어디에 쓰는지 원문으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/grasshopper-self-study-order/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나</title>
+    <link>https://digitart.kr/notes/nanobanana-aerial-view-prompt.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/nanobanana-aerial-view-prompt.html</guid>
+    <description>나노바나나로 건축 조감도를 만들 때 카메라 높이, 내려다보는 각도, 화각, 한 컷에 담을 대지 범위를 적는 법과 조감도, 드론뷰, 액소노메트릭의 차이, 매스 모델에서 바꾸는 순서, 스케일 깨짐과 지어낸 주변 같은 실패를 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/nanobanana-aerial-view-prompt/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>경사로 기울기 1/12은 어디서 나왔나, 장애인 경사로 폭과 참, 손잡이 기준</title>
     <link>https://digitart.kr/notes/accessible-ramp-slope.html</link>
@@ -359,7 +386,7 @@
     <enclosure url="https://digitart.kr/notes/img/nanobanana-interior-prompt/og.jpg" type="image/jpeg" length="0"/>
   </item>
   <item>
-    <title>무량판 구조란 무엇이고, 우리 아파트가 무량판인지 어떻게 확인하나</title>
+    <title>무량판 구조 뜻과 장단점, 우리 아파트가 무량판인지 확인하는 법</title>
     <link>https://digitart.kr/notes/flat-slab-apartment-check.html</link>
     <guid isPermaLink="true">https://digitart.kr/notes/flat-slab-apartment-check.html</guid>
     <description>보 없이 기둥이 판을 바로 받치는 무량판 구조의 장단점과 2023년 국토교통부 전수조사 결과, 입주민이 발표 명단과 관리사무소 구조도면, 건축물대장으로 무엇을 확인할 수 있는지 정리했습니다.</description>

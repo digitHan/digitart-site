@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나 | 디지트</title>
+<meta name="description" content="나노바나나로 건축 조감도를 만들 때 카메라 높이, 내려다보는 각도, 화각, 한 컷에 담을 대지 범위를 적는 법과 조감도, 드론뷰, 액소노메트릭의 차이, 매스 모델에서 바꾸는 순서, 스케일 깨짐과 지어낸 주변 같은 실패를 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/nanobanana-aerial-view-prompt.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-15T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-15T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나 | 디지트">
+<meta property="og:description" content="나노바나나로 건축 조감도를 만들 때 카메라 높이, 내려다보는 각도, 화각, 한 컷에 담을 대지 범위를 적는 법과 조감도, 드론뷰, 액소노메트릭의 차이, 매스 모델에서 바꾸는 순서, 스케일 깨짐과 지어낸 주변 같은 실패를 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/nanobanana-aerial-view-prompt.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/nanobanana-aerial-view-prompt/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나", "description": "나노바나나로 건축 조감도를 만들 때 카메라 높이, 내려다보는 각도, 화각, 한 컷에 담을 대지 범위를 적는 법과 조감도, 드론뷰, 액소노메트릭의 차이, 매스 모델에서 바꾸는 순서, 스케일 깨짐과 지어낸 주변 같은 실패를 정리했습니다.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "image": "https://digitart.kr/notes/img/nanobanana-aerial-view-prompt/og.jpg", "url": "https://digitart.kr/notes/nanobanana-aerial-view-prompt.html", "mainEntityOfPage": "https://digitart.kr/notes/nanobanana-aerial-view-prompt.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나", "item": "https://digitart.kr/notes/nanobanana-aerial-view-prompt.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "조감도와 버드아이뷰는 같은 말인가요?", "acceptedAnswer": {"@type": "Answer", "text": "뜻은 같습니다. 조감(鳥瞰)은 새가 내려다본다는 말이고 버드아이뷰가 그 영어입니다. 다만 바로 위에서 수직으로 본 그림을 버드아이라고 부르는 경우도 있어, 프롬프트에는 '45도로 비스듬히'나 '바로 위에서 수직으로'처럼 각도를 함께 적습니다."}}, {"@type": "Question", "name": "배치도 한 장만 넣어도 조감도가 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "그림은 나오지만 층수와 높이는 모델이 정합니다. 배치도에는 높이 정보가 없기 때문입니다. 건물마다 층수를 적거나, 간단한 매스를 올려 조감 시점으로 캡처한 그림을 넣습니다."}}, {"@type": "Question", "name": "조감도는 어떤 비율과 해상도로 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "가로로 긴 대지는 16:9나 21:9를 씁니다. 나노바나나 3, 2.1, 2는 14가지 비율을 지원하고, 크기를 정하지 않으면 1K로 나오며 2K와 4K를 고를 수 있습니다. 나노바나나 3은 8K까지 냅니다. 패널 인쇄에 필요한 픽셀은 AI 렌더 이미지 해상도, A1 패널 인쇄에 몇 픽셀이 필요하나에 계산해 두었습니다."}}, {"@type": "Question", "name": "어느 나노바나나 모델로 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글 문서는 나노바나나 3(gemini-nano-banana-3)을 최신 모델로 소개하고, 나노바나나 2(gemini-3.1-flash-image) 설명에 새 프로젝트는 나노바나나 3을 쓰라고 적었습니다. 2026년 12월 기준입니다. 「건축 AI 백과사전 나노바나나 2」의 프롬프트는 나노바나나 2를 기준으로 썼습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.15 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>조감도 프롬프트에는 <strong>카메라 높이, 내려다보는 각도, 화각, 한 컷에 담을 대지 범위</strong> 네 가지를 적고, 각도는 &#x27;45도로 내려다본&#x27;처럼 숫자로 씁니다.</li><li>조감도와 드론뷰는 소점이 있는 투시이고, 액소노메트릭은 <mark>평행선이 끝까지 평행한 투영</mark>이라 프롬프트에 쓰는 말이 다릅니다.</li><li>매스 모델에서 바꿀 때는 <strong>모델에서 조감 시점을 먼저 잡고 캡처</strong>합니다. 나노바나나는 넣은 그림의 원근을 따르고, 적지 않은 주변은 지어서 채웁니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/nanobanana-aerial-view-prompt/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">나노바나나 조감도 프롬프트에는 무엇을 적나</a></li><li><a href="#s2">조감도, 투시도, 버드아이, 드론뷰, 액소노메트릭은 무엇이 다른가</a></li><li><a href="#s3">시점 높이와 내려다보는 각도는 어떻게 적나</a></li><li><a href="#s4">조감도 화각은 무엇을 바꾸나</a></li><li><a href="#s5">배치도나 매스 모델에서 조감도로 바꿀 때는 어떤 순서로 하나</a></li><li><a href="#s6">조감도에서 스케일이 깨지고 주변을 지어내는 실패는 어떻게 막나</a></li><li><a href="#s7">같은 건물의 눈높이 컷과 항공 컷은 어떻게 맞추나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">나노바나나 조감도 프롬프트에는 무엇을 적나</h2>
+<p>조감도 프롬프트에는 <strong>카메라가 얼마나 높이 떠 있는지, 몇 도로 내려다보는지, 화각이 넓은지 좁은지, 한 컷에 대지를 어디까지 담는지</strong> 네 가지를 적습니다. 건물, 재료, 빛을 적는 법은 눈높이 투시도와 같고, 조감도에서 달라지는 것은 이 네 칸입니다.</p>
+<p>구글 <a href="https://aistudio.google.com/docs/image-generation">AI 스튜디오 이미지 생성 문서</a>의 사진풍 장면 틀도 마지막 줄을 카메라 각도와 렌즈를 적는 자리로 둡니다. 같은 문서의 제품 사진 예시는 각도를 '⁠살짝 높인 45도 샷'⁠처럼 숫자로 적었습니다.</p>
+<p>「<a href="../ebooks/nanobanana-architecture.html">건축 AI 백과사전 나노바나나 2</a>」⁠의 항공 변주는 네 칸 가운데 마지막 칸을 특히 분명하게 적습니다. 01‑01 셀⁠(단독주택 × 모더니즘)⁠의 항공 컷 명령은 "⁠사적 정원 항공샷으로 빠져줘"⁠이고, 설명에는 사적 정원, 잔디 마당, 진입 드라이브가 한 컷에 들어온다고 적혀 있습니다. 05‑05 셀은 해안 풀데크, 인피니티 풀, 정원 진입을, 07‑03 셀은 도심 보행 거리, 인접 상점, 가로수를 한 컷에 담는다고 적었습니다. <mark>항공 컷은 건물 둘레에 무엇이 보이는지부터 정하는 컷</mark>입니다.</p>
+<p>네 칸을 모두 채운 조감도 프롬프트는 이런 모양입니다.</p>
+<blockquote class="call">
+<p>숲 가장자리 완만한 대지에 앉은 2층 흰 노출콘크리트 주택. 건물 높이의 서너 배 위에서 45도로 내려다본 3/4 항공 사진, 표준 화각. 앞마당 수영장과 잔디 마당, 숲 사이로 휘어 들어오는 진입로가 한 컷에 들어온다. 늦은 오후 측광, 16:9.</p>
+</blockquote>
+<h2 id="s2">조감도, 투시도, 버드아이, 드론뷰, 액소노메트릭은 무엇이 다른가</h2>
+<p>다섯 이름은 <mark>카메라가 어디에 있고 선이 어디로 모이는지</mark>로 나뉩니다. 눈높이 투시도, 드론뷰, 조감도는 같은 투시 그림에서 카메라 높이와 각도만 다르고, 액소노메트릭은 카메라 자리가 없는 평행 투영입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>이름</th>
+<th>카메라</th>
+<th>선</th>
+<th>프롬프트에 쓰는 말</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">눈높이 투시도</td>
+<td class="nw">사람 눈높이, 수평</td>
+<td class="nw">수직선은 수직</td>
+<td>길 건너 눈높이에서 본 3/4 뷰</td>
+<td class="nw">대표 컷, 입면</td>
+</tr>
+<tr>
+<td class="nw">드론뷰</td>
+<td>지붕보다 조금 위, 비스듬히</td>
+<td>수직선이 아래로 조금 모임</td>
+<td>낮게 뜬 드론에서 30도쯤 내려다본</td>
+<td>진입, 마당, 이웃과의 관계</td>
+</tr>
+<tr>
+<td class="nw">조감도</td>
+<td class="nw">건물보다 훨씬 높이</td>
+<td>수직선이 아래 소점으로 모임</td>
+<td>높은 곳에서 45도로 내려다본 항공 사진</td>
+<td class="nw">배치, 단지</td>
+</tr>
+<tr>
+<td class="nw">탑다운</td>
+<td class="nw">바로 위, 수직</td>
+<td class="nw">지붕 평면이 그대로</td>
+<td>바로 위에서 수직으로 내려다본</td>
+<td class="nw">지붕, 배치 패턴</td>
+</tr>
+<tr>
+<td class="nw">액소노메트릭</td>
+<td class="nw">없음, 평행 투영</td>
+<td>평행선이 끝까지 평행</td>
+<td>아이소메트릭, 평행 투영, 소점 없음</td>
+<td class="nw">다이어그램, 분해도</td>
+</tr>
+</tbody>
+</table></div>
+<p>버드아이⁠(bird's‑eye view)⁠는 조감⁠(鳥瞰)⁠에 해당하는 영어인데, 바로 위에서 내려다본 그림을 가리킬 때도 쓰입니다. 그래서 <u>'⁠버드아이' 한 단어만으로는 각도가 정해지지 않습니다.</u> 각도를 함께 적습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-aerial-view-prompt/fig_view_section.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-aerial-view-prompt/fig_view_section.jpg" alt="같은 건물을 보는 카메라 네 자리입니다. 높이가 올라가고 내려다보는 각도가 커질수록 입면은 줄고 지붕과 대지가 늘어납니다." loading="lazy" width="2400" height="1350"></a><figcaption>같은 건물을 보는 카메라 네 자리입니다. 높이가 올라가고 내려다보는 각도가 커질수록 입면은 줄고 지붕과 대지가 늘어납니다.</figcaption></figure>
+<p>조감도의 수직선은 눈높이 선 아래 세 번째 소점으로 모이고, 그 원리는 <a href="perspective-drawing-vanishing-points.html">투시도 그리는 법, 1소점, 2소점, 3소점은 언제 쓰나</a>에 정리했습니다. 액소노메트릭은 반대로 먼 모서리도 가까운 모서리와 같은 길이로 그려지고, 세 축이 서로 120도씩 벌어진 것이 아이소메트릭입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-aerial-view-prompt/fig_persp_axo.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-aerial-view-prompt/fig_persp_axo.jpg" alt="왼쪽 조감도는 수직선이 아래 한 점으로 모이고, 오른쪽 아이소메트릭은 같은 방향의 선이 모두 평행합니다." loading="lazy" width="2400" height="1350"></a><figcaption>왼쪽 조감도는 수직선이 아래 한 점으로 모이고, 오른쪽 아이소메트릭은 같은 방향의 선이 모두 평행합니다.</figcaption></figure>
+<h2 id="s3">시점 높이와 내려다보는 각도는 어떻게 적나</h2>
+<p>높이는 <mark class="nw">건물에 빗댄 말</mark>로, 각도는 숫자로 적습니다. '⁠지붕보다 조금 위', '⁠건물 높이의 서너 배 위'⁠처럼 씁니다. 미터로 적은 고도는 건물 크기를 모르면 기준이 없습니다.</p>
+<p>각도에 따라 보이는 것이 바뀝니다. 각도가 커질수록 입면은 줄고 지붕과 마당, 도로가 늘어나며, 수직으로 내려다보면 입면은 사라지고 지붕 평면만 남습니다. 드론뷰는 30도 안팎, 조감도는 45도쯤에서 시작해 조정합니다.</p>
+<p>방향도 적습니다. 책의 대표 컷은 [프레임] 칸에 '16:9 와이드, eye‑level, 3/4 앵글'⁠처럼 비율, 높이, 방향을 한 줄로 적었습니다. 항공 컷도 이 줄에서 높이와 각도만 바꾸고, 방향은 대표 컷과 같은 모서리 쪽으로 둡니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>눈높이 대표 컷</th>
+<th>항공 컷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">높이</td>
+<td class="nw">눈높이</td>
+<td>건물 높이의 서너 배 위</td>
+</tr>
+<tr>
+<td class="nw">각도</td>
+<td class="nw">수평</td>
+<td class="nw">45도로 내려다봄</td>
+</tr>
+<tr>
+<td class="nw">방향</td>
+<td class="nw">3/4 앵글</td>
+<td>같은 모서리 쪽 3/4</td>
+</tr>
+<tr>
+<td class="nw">담을 범위</td>
+<td class="nw">건물과 앞마당</td>
+<td>대지 경계, 진입로, 이웃 지붕</td>
+</tr>
+</tbody>
+</table></div>
+<p>비율은 담을 대지 모양에 맞춥니다. 구글 문서 기준으로 나노바나나 3, 2.1, 2는 <strong>14가지 비율</strong>을 지원하고, 프로와 첫 나노바나나는 10가지입니다. 비율을 정하지 않으면 넣은 그림 크기를 따르고, 그림 없이 글만 넣으면 1:1로 나옵니다. 크기를 정하지 않으면 1K로 나옵니다.</p>
+<div class="stats"><div><b>14가지</b><span>나노바나나 3, 2.1, 2의 비율</span></div><div><b>1:1</b><span>비율 없이 글만 넣었을 때</span></div><div><b>1K</b><span>크기를 정하지 않았을 때</span></div></div>
+
+<h2 id="s4">조감도 화각은 무엇을 바꾸나</h2>
+<p>화각은 <mark>한 컷에 담기는 대지의 넓이와 가장자리의 일그러짐</mark>을 정합니다. 구글 문서는 구도를 사진과 영화 용어로 정하라고 권하며 광각 샷을 예로 듭니다. 구글 클라우드 블로그의 <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana">나노바나나 3 프롬프트 가이드</a>(쿨란 다바자브 Khulan Davaajav)⁠는 50mm로 찍은 인물 사진 한 장에서 초점 거리를 24mm 로우앵글 광각이나 85mm 클로즈업으로 바꾸는 예를 듭니다. 렌즈를 mm로 적어도 됩니다.</p>
+<p>광각은 가까이에서 넓게 담아, 가장자리 건물이 바깥쪽으로 눕고 앞쪽 지붕이 크게 보입니다. 망원은 멀리서 좁게 잘라, 원근이 약해지고 수직선도 덜 모여 액소노메트릭에 가까워집니다.</p>
+<h2 id="s5">배치도나 매스 모델에서 조감도로 바꿀 때는 어떤 순서로 하나</h2>
+<p><strong>라이노나 스케치업에서 조감 시점을 먼저 잡고 캡처한 뒤</strong> 그 그림을 넣습니다. 프롬프트로 시점을 돌리게 하지 않습니다. 구글 문서는 그림을 넣고 바꿀 내용을 적으면 모델이 원래 그림의 스타일, 빛, 원근을 맞춘다고 설명합니다. 눈높이 캡처를 넣으면 눈높이 그림이 나온다는 뜻입니다.</p>
+<p>디지트도 전자책 작업에서 같은 일을 겪었습니다. 대표 컷을 넣고 드론 시점으로 바꿔 달라고 하면 구도가 원본에 묶여 바뀌지 않았고, 그림 없이 글로만 다시 돌리면 다른 건물이 나왔습니다.</p>
+<blockquote class="call">
+<p>시점은 프롬프트로 돌리지 않고, 모델에서 잡아 캡처합니다.</p>
+</blockquote>
+<p>순서는 다섯 단계입니다.</p>
+<ol>
+<li>시점: 모델에서 원하는 높이와 각도로 카메라를 놓고, 대지 경계와 도로, 이웃 건물 매스까지 켠 채 캡처합니다.</li>
+<li>첫 문장: '⁠이 매스 모델 조감 캡처를 늦은 오후의 항공 사진으로 바꿔줘'⁠처럼 무엇을 무엇으로 바꿀지 적습니다.</li>
+<li>고정 문장: 그대로 둘 것을 이름으로 적습니다. 매스, 층수, 대지 경계, 도로, 카메라 각도입니다.</li>
+<li>주변: '⁠캡처에 없는 주변 건물은 흰색 단순 매스로'⁠처럼 캡처 밖을 어떻게 둘지 적습니다.</li>
+<li>확인: 결과를 캡처와 겹쳐 층수, 창 칸 수, 도로 폭을 봅니다.</li>
+</ol>
+<p>3번은 구글 클라우드 블로그 가이드가 편집 문장 끝에 붙이라고 권하는 문장과 같은 역할입니다. 가이드의 예는 "Keep the architecture, lighting, rug, and camera angle unchanged. Change nothing else."⁠로, 건축과 빛, 카메라 각도를 이름으로 불러 고정합니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-aerial-view-prompt/fig_mass_to_aerial.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-aerial-view-prompt/fig_mass_to_aerial.jpg" alt="매스 모델에서 조감 시점을 잡아 캡처하고, 바꿀 것과 그대로 둘 것을 나눠 적은 뒤, 결과를 캡처와 겹쳐 확인합니다." loading="lazy" width="2400" height="1350"></a><figcaption>매스 모델에서 조감 시점을 잡아 캡처하고, 바꿀 것과 그대로 둘 것을 나눠 적은 뒤, 결과를 캡처와 겹쳐 확인합니다.</figcaption></figure>
+<p>2D 배치도만 넣으면 높이 정보가 없어 층수를 모델이 정합니다. 건물마다 '3층', '⁠지붕이 옆 동보다 한 층 낮은'⁠처럼 적거나, 짧게라도 매스를 올려 1번부터 가는 편이 안전합니다. 캡처를 깨끗하게 뜨는 요령은 <a href="sketchup-to-ai-render.html">스케치업 캡처를 AI 투시도로 바꿀 때 프롬프트 쓰는 순서</a>에, 모델 화면을 받아 형태를 지키는 다른 도구는 <a href="ai-architecture-render-tools.html">AI 건축 렌더링 도구 비교</a>에 정리했습니다.</p>
+<h2 id="s6">조감도에서 스케일이 깨지고 주변을 지어내는 실패는 어떻게 막나</h2>
+<p>조감도 실패는 크게 둘입니다. <strong>건물과 주변의 크기 관계가 어긋나는 스케일 깨짐</strong>, 그리고 <strong>적지 않은 주변을 모델이 그럴듯하게 지어 넣는 것</strong>입니다.</p>
+<p>스케일은 크기를 아는 물건으로 잡습니다. 차, 주차 칸, 차로, 가로수가 그런 기준입니다. 결과에서 차가 1층 높이만 하다면 크기가 어긋난 것입니다. 프롬프트에는 층수와 함께 '2차로 도로에 면한', '⁠주차 칸 여섯 개 앞마당'⁠처럼 크기를 아는 것을 하나 넣습니다.</p>
+<p>주변은 모델이 비워 두지 않습니다. 책 07‑03 셀⁠(상업 시설 × 한옥 모던)⁠의 대표 컷 [컨텍스트] 칸은 '⁠한옥 마을 거리, 식재 진입, 자연석 보행' 한 줄이고, 항공 명령의 설명도 도심 보행 거리, 인접 상점, 가로수까지입니다. 그런데 항공 컷에는 뒤쪽으로 여러 층짜리 흰 건물이 그려졌습니다. 가상의 셀이라면 문제가 없지만, <mark>실제 대지였다면 그 이웃은 지어낸 것</mark>입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-aerial-view-prompt/fig_book_aerial.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-aerial-view-prompt/fig_book_aerial.jpg" alt="책 07-03 셀의 항공 컷입니다. 노란 칸은 명령 설명에 적힌 가로수와 보행 거리, 점선 칸은 적지 않았는데 모델이 채운 이웃 건물입니다." loading="lazy" width="2400" height="1350"></a><figcaption>책 07‑03 셀의 항공 컷입니다. 노란 칸은 명령 설명에 적힌 가로수와 보행 거리, 점선 칸은 적지 않았는데 모델이 채운 이웃 건물입니다.</figcaption></figure>
+<p>구글 문서의 검색 연동 기능도 예로 드는 것은 날씨 지도, 주가 차트, 최근 사건이고, 실제 대지 주변을 재현한다는 설명은 없습니다. 실제 대지의 조감도라면 주변은 모델에서 가져와 캡처에 넣고, 모르는 부분은 흰색 매스나 흐린 원경으로 남겨 둡니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>틀린 모습</th>
+<th>흔한 원인</th>
+<th>고치는 문장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>층수가 늘거나 줄었음</td>
+<td>층수를 안 적음, 2D 배치도만 넣음</td>
+<td>3층 건물, 층수는 캡처 그대로</td>
+</tr>
+<tr>
+<td>차가 건물에 비해 큼</td>
+<td class="nw">크기 기준이 없음</td>
+<td>2차로 도로에 면한, 주차 칸 여섯 개</td>
+</tr>
+<tr>
+<td>없던 고층 건물이 뒤에 생김</td>
+<td class="nw">주변을 안 적음</td>
+<td>캡처에 없는 주변은 흰색 단순 매스</td>
+</tr>
+<tr>
+<td class="nw">눈높이 구도로 나옴</td>
+<td class="nw">눈높이 캡처를 넣음</td>
+<td>모델에서 조감 시점으로 다시 캡처</td>
+</tr>
+<tr>
+<td class="nw">수직 탑뷰가 나옴</td>
+<td>'⁠버드아이'⁠만 적음</td>
+<td>45도로 비스듬히 내려다본</td>
+</tr>
+<tr>
+<td>가장자리 건물이 바깥으로 누움</td>
+<td class="nw">화각이 너무 넓음</td>
+<td>멀리서 당겨 찍은, 표준 화각</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-aerial-view-prompt/fig_scale_check.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-aerial-view-prompt/fig_scale_check.jpg" alt="원본 매스와 결과를 겹쳤을 때 보는 세 곳입니다. 층수, 크기를 아는 차와 도로, 캡처에 없던 주변 건물을 차례로 확인합니다." loading="lazy" width="2400" height="1350"></a><figcaption>원본 매스와 결과를 겹쳤을 때 보는 세 곳입니다. 층수, 크기를 아는 차와 도로, 캡처에 없던 주변 건물을 차례로 확인합니다.</figcaption></figure>
+<blockquote class="call">
+<p>실제 대지의 조감도에서 주변은 모델이 그리게 두지 않고, 캡처에 넣은 만큼만 씁니다.</p>
+</blockquote>
+<h2 id="s7">같은 건물의 눈높이 컷과 항공 컷은 어떻게 맞추나</h2>
+<p>모델 없이 눈높이 대표 컷만 있고 같은 건물의 항공 컷이 필요하다면, <strong>대표 컷의 [건물], [재료] 줄은 그대로 두고 [프레임]과 [컨텍스트]만 바꿔 새로 만듭니다.</strong> 책의 생성 흐름도 V2 항공 컷을 대표 컷에서 시점만 바꾼 컷으로 둡니다.</p>
+<p>이렇게 만든 컷은 <u>같은 건물처럼 읽히는 컷</u>입니다. 책 01‑01 셀의 두 장을 나란히 놓으면 흰 노출콘크리트 2층 매스와 평지붕은 이어지지만, 정면 유리 칸 수와 마당 배치까지 같다고 보기는 어렵습니다.</p>
+<p>그래서 항공 명령에는 대표 컷에서 눈에 띄는 요소를 다시 불러 줍니다. 01‑01 항공 컷의 설명이 사적 정원과 진입 드라이브를, 05‑05가 인피니티 풀과 곡면 셀 외피를 다시 적은 것도 그 요소가 두 컷을 한 프로젝트로 묶기 때문입니다. 형태가 설계안과 같아야 하는 패널의 조감도는 매스 모델에서 시점을 잡아 만듭니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>조감도와 버드아이뷰는 같은 말인가요?</strong>
+뜻은 같습니다. 조감⁠(鳥瞰)⁠은 새가 내려다본다는 말이고 버드아이뷰가 그 영어입니다. 다만 바로 위에서 수직으로 본 그림을 버드아이라고 부르는 경우도 있어, 프롬프트에는 '45도로 비스듬히'⁠나 '⁠바로 위에서 수직으로'⁠처럼 각도를 함께 적습니다.</p>
+<p><strong>배치도 한 장만 넣어도 조감도가 나오나요?</strong>
+그림은 나오지만 층수와 높이는 모델이 정합니다. 배치도에는 높이 정보가 없기 때문입니다. 건물마다 층수를 적거나, 간단한 매스를 올려 조감 시점으로 캡처한 그림을 넣습니다.</p>
+<p><strong>조감도는 어떤 비율과 해상도로 만드나요?</strong>
+가로로 긴 대지는 16:9나 21:9를 씁니다. 나노바나나 3, 2.1, 2는 14가지 비율을 지원하고, 크기를 정하지 않으면 1K로 나오며 2K와 4K를 고를 수 있습니다. 나노바나나 3은 8K까지 냅니다. 패널 인쇄에 필요한 픽셀은 <a href="ai-render-resolution-print.html">AI 렌더 이미지 해상도, A1 패널 인쇄에 몇 픽셀이 필요하나</a>에 계산해 두었습니다.</p>
+<p><strong>어느 나노바나나 모델로 만드나요?</strong>
+구글 문서는 나노바나나 3⁠(gemini‑nano‑banana‑3)⁠을 최신 모델로 소개하고, 나노바나나 2⁠(gemini‑3.1‑flash‑image) 설명에 새 프로젝트는 나노바나나 3을 쓰라고 적었습니다. 2026년 12월 기준입니다. 「건축 AI 백과사전 나노바나나 2」⁠의 프롬프트는 나노바나나 2를 기준으로 썼습니다.</p>
+<p>이 글의 모델 이름, 비율, 해상도, 프롬프트 권장 사항은 2026년 12월 9일 구글 AI 스튜디오 이미지 생성 문서와 구글 클라우드 블로그 나노바나나 3 프롬프트 가이드 기준이고, 책 인용은 「건축 AI 백과사전 나노바나나 2」 초판 1쇄⁠(2026년 5월 8일 발행) 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/nanobanana-architecture.html"><img src="../ebooks/img/nanobanana-architecture/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[건축 AI 백과사전] 나노바나나 2</b><p>모더니즘에서 메가스트럭처까지 12개 건축 스타일과 단독주택에서 교육시설까지 8개 빌딩 타입이 만나는 96셀에 대표 컷, 변주 세 컷, 프롬프트를 담은 243쪽 건축 AI 이미지 전자책입니다. 요소별, 컨텍스트별 부록 두 권이 함께 있습니다.</p><a class="gbtn" href="../ebooks/nanobanana-architecture.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="ai-render-resolution-print.html"><img src="img/ai-render-resolution-print/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI 렌더 이미지 해상도, A1 패널 인쇄에 몇 픽셀이 필요하고 업스케일은 어떻게 하나</span></a><a href="ai-architecture-render-tools.html"><img src="img/ai-architecture-render-tools/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI 건축 렌더링 도구 비교, 무료로 어디까지 되나</span></a><a href="ai-virtual-staging-empty-room.html"><img src="img/ai-virtual-staging-empty-room/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>빈 방 사진으로 AI 인테리어 시안 만드는 법, 가구 배치와 마감 바꾸기</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

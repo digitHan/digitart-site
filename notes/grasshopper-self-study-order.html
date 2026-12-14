@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나 | 디지트</title>
+<meta name="description" content="그래스호퍼 독학은 컴포넌트 이름보다 데이터 구조가 먼저입니다. 아이템과 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터 순서로 단계마다 연습 과제를 정하고, 그래스호퍼 프라이머와 맥닐 공식 자료를 어디에 쓰는지 원문으로 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/grasshopper-self-study-order.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-15T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-15T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나 | 디지트">
+<meta property="og:description" content="그래스호퍼 독학은 컴포넌트 이름보다 데이터 구조가 먼저입니다. 아이템과 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터 순서로 단계마다 연습 과제를 정하고, 그래스호퍼 프라이머와 맥닐 공식 자료를 어디에 쓰는지 원문으로 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/grasshopper-self-study-order.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/grasshopper-self-study-order/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나", "description": "그래스호퍼 독학은 컴포넌트 이름보다 데이터 구조가 먼저입니다. 아이템과 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터 순서로 단계마다 연습 과제를 정하고, 그래스호퍼 프라이머와 맥닐 공식 자료를 어디에 쓰는지 원문으로 정리했습니다.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "image": "https://digitart.kr/notes/img/grasshopper-self-study-order/og.jpg", "url": "https://digitart.kr/notes/grasshopper-self-study-order.html", "mainEntityOfPage": "https://digitart.kr/notes/grasshopper-self-study-order.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나", "item": "https://digitart.kr/notes/grasshopper-self-study-order.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "그래스호퍼만 따로 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "그래스호퍼는 라이노 안에서 돌아가고 결과도 라이노 뷰포트에서 봅니다. 커브를 그리고 점을 찍어 가져오는 정도의 라이노 조작은 먼저 알아야 연습 과제가 막히지 않습니다. 라이노 기초 순서는 라이노 독학 순서에 있습니다."}}, {"@type": "Question", "name": "라이노 9의 그래스호퍼 2로 시작해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "라이노 9 새 기능 페이지는 그래스호퍼 2를 처음부터 다시 쓴 버전으로 소개하고, 그래스호퍼 1 컴포넌트를 그래스호퍼 2 캔버스에 놓아도 그대로 돌아간다고 밝혔습니다. 이 글의 컴포넌트 이름과 연습 과제는 그래스호퍼 1 기준입니다."}}, {"@type": "Question", "name": "데이터 트리가 너무 어려운데 건너뛰어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "커브를 나누거나 서피스를 쪼개는 순간 트리는 저절로 생기기 때문에 건너뛰기 어렵습니다. 처음에는 Param Viewer로 가지 수를 세고, Graft와 Flatten 두 개만 써 보는 것으로 충분합니다."}}, {"@type": "Question", "name": "코딩을 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "맥닐의 Essential Algorithms 안내서는 프로그래밍 배경이 거의 없는 설계자를 대상으로 하고, 모든 개념을 그래스호퍼로 그림처럼 설명한다고 밝힙니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="tools/index.html">설계 도구</a></div>
+  <div class="kicker"><i></i>설계 도구</div>
+  <h1>그래스호퍼 독학 순서, 무엇부터 어떤 자료로 익히나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.15 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>그래스호퍼 독학은 <strong>아이템, 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터</strong> 순서로 갑니다. 컴포넌트를 많이 아는 것보다 데이터가 몇 개씩 흐르는지 읽는 힘이 먼저입니다.</li><li>개수가 다른 리스트를 넣으면 기본값인 <mark>Longest List</mark>로 짝지어집니다. 값 10개, 5개, 2개를 넣으면 Shortest List는 점 2개, Longest List는 10개, Cross Reference는 100개를 만듭니다.</li><li>교재는 오픈 소스로 공개된 <strong>그래스호퍼 프라이머 3판</strong>과 맥닐 개발자 사이트의 데이터 구조 안내서를 함께 씁니다. 그래스호퍼 자체는 모든 라이노에 들어 있어 추가 라이선스가 없습니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/grasshopper-self-study-order/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">그래스호퍼 독학, 무엇부터 익히나</a></li><li><a href="#s2">아이템과 리스트는 무엇이 다른가</a></li><li><a href="#s3">시리즈와 도메인, 숫자 목록은 어떻게 만드나</a></li><li><a href="#s4">데이터 매칭, 개수가 다른 리스트는 어떻게 짝지어지나</a></li><li><a href="#s5">데이터 트리는 왜 생기고 어떻게 읽나</a></li><li><a href="#s6">어트랙터는 어떻게 만드나</a></li><li><a href="#s7">그래스호퍼 공부 자료, 어떤 순서로 보나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">그래스호퍼 독학, 무엇부터 익히나</h2>
+<p>그래스호퍼 독학은 <strong>데이터 구조</strong>부터 익힙니다. 순서는 아이템, 리스트, 시리즈와 도메인, 데이터 매칭, 트리, 어트랙터입니다. 그래스호퍼에서는 값 하나, 값 여러 개, 여러 묶음이 와이어를 타고 흐르고, 이 흐름을 읽어야 결과가 왜 그렇게 나왔는지 설명할 수 있습니다.</p>
+<p>교재도 같은 순서입니다. 그래스호퍼 프라이머⁠(Grasshopper Primer) 3판 기초 편은 알고리즘의 기본 재료, 리스트, 데이터 트리 순서로 장이 이어집니다. <span class="nw">맥닐⁠(McNeel)</span> 개발자 사이트의 안내서 Essential Algorithms and Data Structures for Grasshopper도 1장 알고리즘과 데이터, 2장 단일 아이템과 리스트, 3장 트리 데이터 구조로 나뉩니다.</p>
+<p>단계마다 연습 과제 하나씩만 끝까지 만들어 봅니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>익힐 것</th>
+<th>연습 과제</th>
+<th>됐는지 보는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">아이템과 리스트</td>
+<td>원 하나를 슬라이더로 키웠다 줄이기, 원 10개 나란히 놓기</td>
+<td>Panel에 0부터 9까지 번호가 보임</td>
+</tr>
+<tr>
+<td class="nw">2</td>
+<td class="nw">시리즈와 도메인</td>
+<td>Series와 Range로 같은 줄 원을 두 번 만들기</td>
+<td>Range 10단계에서 값 11개가 나옴</td>
+</tr>
+<tr>
+<td class="nw">3</td>
+<td class="nw">데이터 매칭</td>
+<td>점 5개와 반지름 3개로 원 만들기</td>
+<td>세 가지 매칭에서 원 개수가 다름</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">트리</td>
+<td>커브 여러 개를 나눠 점 묶음 만들기</td>
+<td>Param Viewer에 커브 수만큼 가지</td>
+</tr>
+<tr>
+<td class="nw">5</td>
+<td class="nw">어트랙터</td>
+<td>점 격자 원의 크기를 점 하나에서 거리로 바꾸기</td>
+<td>점을 옮기면 원 크기가 따라 바뀜</td>
+</tr>
+<tr>
+<td class="nw">6</td>
+<td class="nw">건축에 붙이기</td>
+<td>같은 방식으로 루버나 패널 크기 바꾸기</td>
+<td class="nw">매스 한 면에 적용</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-self-study-order/fig_order.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-self-study-order/fig_order.jpg" alt="그래스호퍼 독학 여섯 단계와 연습 과제" loading="lazy" width="2400" height="1350"></a><figcaption>그래스호퍼 독학 여섯 단계와 연습 과제</figcaption></figure>
+<p>그래스호퍼를 여는 법, 컴포넌트 이름 표시, 와이어 잇고 끊는 법은 <a href="grasshopper-first-launch.html">그래스호퍼 처음 켜기 노트</a>에 따로 정리했습니다. 라이노 자체가 처음이면 <a href="rhino-self-study-order.html">라이노 독학 순서</a>를 먼저 봅니다.</p>
+<h2 id="s2">아이템과 리스트는 무엇이 다른가</h2>
+<p>아이템은 값 하나, 리스트는 번호가 붙은 값 여러 개입니다. 숫자 슬라이더 하나는 아이템 하나를 내보내고, 커브를 10개로 나누는 컴포넌트는 점 리스트를 내보냅니다. 리스트에는 숫자, 점, 커브, 서피스, 메쉬 모두 담깁니다.</p>
+<p>처음 헷갈리는 곳은 번호입니다. 프라이머는 리스트 번호가 <mark class="nw">0부터 시작한다</mark>고 짚습니다. 손가락 다섯 개를 리스트로 담으면 번호는 0부터 4까지이고 개수는 5개입니다. List Item으로 "⁠세 번째 원"⁠을 꺼내려면 번호 2를 넣어야 합니다.</p>
+<p>리스트는 출력에 Panel을 붙여 확인합니다. Panel은 왼쪽에 번호, 오른쪽에 값을 보여 줍니다. 연습 과제 1은 슬라이더로 원 하나의 반지름을 바꿔 본 뒤, 점 10개로 원 10개를 만들어 Panel에 번호 0부터 9까지 찍히는지 보는 것입니다.</p>
+<blockquote class="call">
+<p>결과가 이상하면 컴포넌트를 바꾸기 전에 Panel을 붙여 값이 몇 개인지부터 셉니다.</p>
+</blockquote>
+<h2 id="s3">시리즈와 도메인, 숫자 목록은 어떻게 만드나</h2>
+<p>숫자 리스트는 Series나 Range로 만듭니다. Series는 시작값, 간격, 개수를 받아 숫자를 늘어놓고, Range는 도메인 하나를 정해진 단계 수로 고르게 나눕니다. 도메인은 아래 값과 위 값 두 개로 정한 숫자 구간입니다.</p>
+<p>두 컴포넌트의 차이는 개수에서 드러납니다. 프라이머 설명으로는 Range가 처음과 끝 값을 모두 남기기 때문에 <mark>단계 수보다 값이 하나 더</mark> 나옵니다. 0에서 20 사이 도메인을 10단계로 나누면 값은 11개입니다. 같은 원 10개를 만들 때 Series는 개수에 10을 넣고, Range는 단계에 9를 넣어야 맞습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>컴포넌트</th>
+<th>넣는 값</th>
+<th>원 10개를 만들 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">Series</td>
+<td>시작값, 간격, 개수</td>
+<td class="nw">개수 10</td>
+</tr>
+<tr>
+<td class="nw">Range</td>
+<td class="nw">도메인, 단계 수</td>
+<td>단계 9, 값은 10개</td>
+</tr>
+<tr>
+<td>Construct Domain</td>
+<td class="nw">아래 값, 위 값</td>
+<td>0에서 시작하지 않는 구간을 만들 때</td>
+</tr>
+</tbody>
+</table></div>
+<p>Range의 도메인 입력에 숫자 하나만 이으면 0부터 그 숫자까지로 봅니다. 5에서 20처럼 0이 아닌 값에서 시작하려면 Construct Domain으로 구간을 만듭니다. 도메인은 어트랙터 단계에서 다시 씁니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-self-study-order/fig_series_range.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-self-study-order/fig_series_range.jpg" alt="Series는 개수만큼, Range는 단계 수보다 하나 많은 값을 냅니다" loading="lazy" width="2400" height="1350"></a><figcaption>Series는 개수만큼, Range는 단계 수보다 하나 많은 값을 냅니다</figcaption></figure>
+<h2 id="s4">데이터 매칭, 개수가 다른 리스트는 어떻게 짝지어지나</h2>
+<p>개수가 다른 리스트가 들어오면 그래스호퍼는 Shortest List, Longest List, Cross Reference 중 한 규칙으로 짝을 짓고, 기본은 <strong>Longest List</strong>입니다.</p>
+<p>맥닐 지식 베이스는 점의 X 좌표 10개, Y 좌표 5개, Z 좌표 2개를 한 점 컴포넌트에 넣는 예를 듭니다.</p>
+<div class="stats"><div><b>2개</b><span>Shortest List, 가장 짧은 Z 리스트에서 멈춤</span></div><div><b>10개</b><span>Longest List, 짧은 리스트의 마지막 값을 다시 씀</span></div><div><b>100개</b><span>Cross Reference, 10 × 5 × 2 모든 조합</span></div></div>
+
+<p>지식 베이스는 Cross Reference를 두고 <u>결과 개수가 엄청나게 커질 수 있어 위험하다</u>고 적었습니다. 한편 Polyline처럼 여러 점을 한꺼번에 받아 선 하나를 만드는 입력은 리스트 입력이라 매칭에서 빠집니다.</p>
+<p>연습 과제 3은 점 5개와 반지름 3개를 원 컴포넌트에 넣고, Sets 탭의 Shortest List, Longest List, Cross Reference를 차례로 끼워 원 개수가 3개, 5개, 15개로 바뀌는지 보는 것입니다. 디지트 <a href="../class.html#b2">그래스호퍼 쌩초보 놀이터</a>도 9편과 10편 두 편을 데이터 매칭에 썼습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-self-study-order/fig_matching.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-self-study-order/fig_matching.jpg" alt="같은 두 리스트도 매칭 규칙에 따라 선 개수가 달라집니다" loading="lazy" width="2400" height="1350"></a><figcaption>같은 두 리스트도 매칭 규칙에 따라 선 개수가 달라집니다</figcaption></figure>
+<h2 id="s5">데이터 트리는 왜 생기고 어떻게 읽나</h2>
+<p>데이터 트리는 <mark>리스트 여러 개를 경로로 구분해 담은 구조</mark>입니다. 그래스호퍼를 만든 데이비드 <span class="nw">루텐⁠(David Rutten)⁠은</span> 맥닐 개발자 문서 The Why and How of Data Trees에서 "A data tree is an ordered collection of lists."⁠라고 정의했습니다. 리스트마다 붙는 이름이 <span class="nw">경로⁠(path)⁠이고</span>, 가장 단순한 경로는 {0}, 더 깊은 경로는 {2;4;6}⁠처럼 씁니다. 리스트 안의 순서는 {2;4;6}[10]처럼 대괄호 번호로 적습니다.</p>
+<p>트리는 일부러 만들지 않아도 생깁니다. 프라이머의 예에서 커브 10개를 Divide Curve로 10구간씩 나누면, 결과는 커브마다 점 11개씩 든 가지 10개입니다. 어느 커브에서 나온 점인지가 경로에 남습니다. 프라이머는 점 24개를 4열 6행 트리로 두면 한 줄이나 한 열만 골라 지우거나 잇기 쉽다고 설명합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>하고 싶은 일</th>
+<th>쓰는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>트리 모양을 눈으로 보기</td>
+<td>Param Viewer⁠(오른쪽 클릭 Draw Tree)</td>
+</tr>
+<tr>
+<td>아이템마다 가지를 하나씩 주기</td>
+<td class="nw">Graft Tree</td>
+</tr>
+<tr>
+<td>가지를 모두 한 리스트로 합치기</td>
+<td>Flatten Tree</td>
+</tr>
+<tr>
+<td class="nw">행과 열을 바꾸기</td>
+<td>Flip Matrix</td>
+</tr>
+<tr>
+<td>쓸모없는 경로 단계 줄이기</td>
+<td>Simplify Tree</td>
+</tr>
+</tbody>
+</table></div>
+<p>연습 과제 4는 커브 몇 개를 Divide Curve로 나눠 Param Viewer에서 가지 수가 커브 수와 같은지 보고, 그 점을 Flatten 전후로 Polyline에 넣어 비교하는 것입니다. 트리 그대로면 커브마다 폴리라인이 하나씩, Flatten 하면 하나만 나옵니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-self-study-order/fig_tree.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-self-study-order/fig_tree.jpg" alt="점 24개를 한 리스트와 가지 4개 트리로 담은 모습" loading="lazy" width="2400" height="1350"></a><figcaption>점 24개를 한 리스트와 가지 4개 트리로 담은 모습</figcaption></figure>
+<p><u>트리에서 막히면 와이어 모양부터 봅니다.</u> 프라이머 설명대로 Display 메뉴의 Draw Fancy Wires를 켜면 아이템은 회색 실선, 리스트는 회색 두 줄, 트리는 회색 두 줄 점선으로 그려집니다. 리스트가 와야 할 자리에 두 줄 점선이 들어와 있다면 그 앞 컴포넌트부터 확인합니다.</p>
+<h2 id="s6">어트랙터는 어떻게 만드나</h2>
+<p>어트랙터는 점 하나와의 거리로 주변 형상의 값을 바꾸는 방법입니다. 프라이머는 어트랙터를 다른 개체를 끌어당기거나 밀어내는 가상의 자석 같은 점이라고 설명하고, 크기, 회전, 색, 위치 어느 값이든 바꿀 수 있다고 적었습니다. 리스트, 도메인, 매칭이 한 정의에 모두 들어갑니다.</p>
+<p>연습 과제 5의 흐름은 다음과 같습니다.</p>
+<ol>
+<li>점 격자를 만들고 점마다 원을 놓습니다.</li>
+<li>라이노에서 점 하나를 찍어 그래스호퍼 Point 파라미터로 가져옵니다. 이 점이 어트랙터입니다.</li>
+<li>Distance로 격자 점마다 어트랙터까지 거리를 잽니다.</li>
+<li>Bounds로 거리 리스트의 최솟값과 최댓값 도메인을 구하고, Remap Numbers로 원하는 반지름 도메인에 옮깁니다.</li>
+<li>옮긴 값을 원의 반지름에 넣습니다. 라이노에서 어트랙터 점을 옮기면 원 크기가 따라 바뀝니다.</li>
+</ol>
+<p><mark>가까울수록 작게 할지 크게 할지</mark>는 반지름 도메인의 아래 값과 위 값 순서만 바꾸면 뒤집힙니다. 프라이머의 예제는 어트랙터로 원의 방향을 돌려, 원이 모두 점을 바라보게 만듭니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-self-study-order/fig_attractor.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-self-study-order/fig_attractor.jpg" alt="어트랙터까지 거리로 원의 반지름을 바꾸는 정의" loading="lazy" width="2400" height="1350"></a><figcaption>어트랙터까지 거리로 원의 반지름을 바꾸는 정의</figcaption></figure>
+<p>그 다음은 원 대신 루버 깊이나 패널 구멍 크기에 거리를 넣어 건축 요소에 붙입니다. 디지트 <a href="../class.html#p2">그래스호퍼 스피드 모델링</a>에 Point Attractor, Curve Attractor, Parametric Louver가 각각 1분 안팎 영상으로 있습니다.</p>
+<blockquote class="call">
+<p>어트랙터 정의가 돌아가면 독학 1차 목표는 끝난 것입니다. 플러그인은 그 다음에 깝니다.</p>
+</blockquote>
+<h2 id="s7">그래스호퍼 공부 자료, 어떤 순서로 보나</h2>
+<p>그래스호퍼 자체는 따로 사지 않습니다. 맥닐 그래스호퍼 소개 페이지는 <mark>모든 라이노에 그래스호퍼가 들어 있고 추가 라이선스나 구독이 필요 없다</mark>고 적었습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>자료</th>
+<th>만든 곳</th>
+<th>쓰는 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grasshopper Getting Started by David Rutten</td>
+<td class="nw">맥닐 영상 13편</td>
+<td>1단계, 화면과 첫 정의</td>
+</tr>
+<tr>
+<td>Jump Start Grasshopper</td>
+<td>맥닐 영상, 라자 <span class="nw">이사⁠(Rajaa Issa)</span></td>
+<td>1단계, 핵심 개념 개요</td>
+</tr>
+<tr>
+<td>그래스호퍼 프라이머 3판</td>
+<td>모드 <span class="nw">랩⁠(Mode Lab)</span>, 그래스호퍼 0.90076 기준</td>
+<td class="nw">1~5단계 교재</td>
+</tr>
+<tr>
+<td>Essential Algorithms and Data Structures for Grasshopper</td>
+<td>맥닐 개발자 사이트, PDF와 라이노 6 예제</td>
+<td class="nw">3~4단계 심화</td>
+</tr>
+<tr>
+<td>Grasshopper Masterclass with David Rutten</td>
+<td>맥닐 영상, 데이터 트리 6편</td>
+<td class="nw">4단계</td>
+</tr>
+<tr>
+<td>Grasshopper Data Stream Matching</td>
+<td class="nw">맥닐 지식 베이스</td>
+<td class="nw">3단계</td>
+</tr>
+</tbody>
+</table></div>
+<p>프라이머는 밥 <span class="nw">맥닐⁠(Bob McNeel)</span>, 스콧 <span class="nw">데이비슨⁠(Scott Davidson)⁠과</span> 맥닐 그래스호퍼 개발팀이 시작한 오픈 소스 프로젝트이고, 3판은 모드 랩이 썼습니다. 라이선스는 크리에이티브 커먼즈 BY‑NC‑SA 3.0이고, 언어 목록은 영어, 스페인어, 독일어, 러시아어입니다. 그래스호퍼 0.90076과 라이노 5 시절 책이라 화면 그림은 지금과 다르지만, 이 글에 나온 Series, Shortest List, Param Viewer, Remap Numbers 같은 이름은 라이노 8의 그래스호퍼 1에도 그대로 있습니다.</p>
+<p>Essential Algorithms 안내서는 그래스호퍼 화면과 기본 작업을 안다고 가정하므로, 1, 2단계를 지난 뒤에 폅니다. 질문은 맥닐 포럼⁠(discourse.mcneel.com)⁠의 그래스호퍼 분류에 올립니다. grasshopper3d.com 첫 화면도 이 사이트가 곧 중단된다고 알리며 토론을 맥닐 포럼으로 안내합니다.</p>
+<p>플러그인은 푸드포라이노⁠(Food4Rhino)⁠에 모여 있습니다. 맥닐 그래스호퍼 소개 페이지는 이곳에 무료와 유료 플러그인이 수천 개 있다고 적었습니다. 설치 폴더와 차단 해제는 <a href="grasshopper-plugin-install.html">그래스호퍼 플러그인 설치 노트</a>에, 레이디버그로 일조를 보는 순서는 <a href="grasshopper-ladybug-sun-analysis.html">레이디버그 일조 분석 노트</a>에 정리했습니다. 한국어 영상은 디지트 <a href="../class.html#b4">그래스호퍼 기본</a> 11편에 Set과 Bake, Domain 분할이 있습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>그래스호퍼만 따로 배울 수 있나요?</strong>
+그래스호퍼는 라이노 안에서 돌아가고 결과도 라이노 뷰포트에서 봅니다. 커브를 그리고 점을 찍어 가져오는 정도의 라이노 조작은 먼저 알아야 연습 과제가 막히지 않습니다. 라이노 기초 순서는 <a href="rhino-self-study-order.html">라이노 독학 순서</a>에 있습니다.</p>
+<p><strong>라이노 9의 그래스호퍼 2로 시작해야 하나요?</strong>
+라이노 9 새 기능 페이지는 그래스호퍼 2를 처음부터 다시 쓴 버전으로 소개하고, 그래스호퍼 1 컴포넌트를 그래스호퍼 2 캔버스에 놓아도 그대로 돌아간다고 밝혔습니다. 이 글의 컴포넌트 이름과 연습 과제는 그래스호퍼 1 기준입니다.</p>
+<p><strong>데이터 트리가 너무 어려운데 건너뛰어도 되나요?</strong>
+커브를 나누거나 서피스를 쪼개는 순간 트리는 저절로 생기기 때문에 건너뛰기 어렵습니다. 처음에는 Param Viewer로 가지 수를 세고, Graft와 Flatten 두 개만 써 보는 것으로 충분합니다.</p>
+<p><strong>코딩을 몰라도 되나요?</strong>
+맥닐의 Essential Algorithms 안내서는 프로그래밍 배경이 거의 없는 설계자를 대상으로 하고, 모든 개념을 그래스호퍼로 그림처럼 설명한다고 밝힙니다.</p>
+<p>이 글의 자료 이름과 버전, 매칭 예시는 2026년 12월 기준 그래스호퍼 프라이머 3판 원본 저장소, 맥닐 개발자 문서와 지식 베이스, 맥닐 영상 페이지, 라이노 9 새 기능 페이지, grasshopper3d.com 첫 화면, 라이노 8 그래스호퍼 1을 기준으로 합니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="rhino-command-shortcut-list.html"><img src="img/rhino-command-shortcut-list/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 단축키 모음, 자주 쓰는 명령 36개의 기본 키와 추천 별칭</span></a><a href="perspective-drawing-vanishing-points.html"><img src="img/perspective-drawing-vanishing-points/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>투시도 그리는 법, 1소점, 2소점, 3소점은 언제 쓰나</span></a><a href="net-dimension-centerline.html"><img src="img/net-dimension-centerline/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>안목치수와 중심선치수 차이, 설계 도면에서 어느 쪽으로 재나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

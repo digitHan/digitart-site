@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://digitart.kr/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://digitart.kr/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://digitart.kr/about.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://digitart.kr/class.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://digitart.kr/ad.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -8,12 +8,15 @@
   <url><loc>https://digitart.kr/interview.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://digitart.kr/ai/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://digitart.kr/ai/test/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://digitart.kr/privacy.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://digitart.kr/notes/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://digitart.kr/notes/ai/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://digitart.kr/notes/space/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://digitart.kr/privacy.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://digitart.kr/notes/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://digitart.kr/notes/ai/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://digitart.kr/notes/space/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://digitart.kr/notes/story/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://digitart.kr/notes/tools/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://digitart.kr/notes/tools/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://digitart.kr/notes/nanobanana-aerial-view-prompt.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://digitart.kr/notes/grasshopper-self-study-order.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://digitart.kr/notes/accessible-parking-stall.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://digitart.kr/notes/rhino-command-shortcut-list.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://digitart.kr/notes/ai-render-resolution-print.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://digitart.kr/notes/accessible-ramp-slope.html</loc><lastmod>2026-12-14</lastmod></url>

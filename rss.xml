@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 컨셉 키워드 모음 30개, 대지, 빛, 동선에서 고른 키워드는 실제 건물에서 어떤 형태가 됐나</title>
+    <link>https://digitart.kr/notes/architecture-concept-keywords.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-concept-keywords.html</guid>
+    <description>건축 컨셉 키워드 30개를 대지, 빛, 동선, 재료, 경계, 시간 여섯 축으로 묶고, 키워드마다 형태로 옮긴 동작과 실제 건물의 건축가, 완공 연도를 붙였습니다. 키워드를 고르는 기준과 추상어만 늘어놓는 실패도 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-concept-keywords/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>인체 치수 설계 기준은 무엇인가, 사이즈코리아 자료로 본 의자, 책상, 조리대 높이</title>
+    <link>https://digitart.kr/notes/human-body-dimensions-design.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/human-body-dimensions-design.html</guid>
+    <description>사이즈코리아 제8차 한국인 인체치수조사의 앉은오금높이, 팔꿈치높이 백분위를 VDT 작업관리지침의 의자 35~45cm, 책상 60~70cm, KS G 2010 학생용 책걸상 표, 편의증진법 작업대 0.7~0.9m와 나란히 놓고 어느 백분위로 잡는지 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/human-body-dimensions-design/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>인테리어 스타일 종류 12가지, AI 프롬프트에는 어떻게 적나</title>
+    <link>https://digitart.kr/notes/interior-style-types-ai-prompt.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/interior-style-types-ai-prompt.html</guid>
+    <description>모던, 미니멀, 미드센추리 모던부터 스칸디나비안, 재팬디, 와비사비, 인더스트리얼, 클래식, 프렌치, 한옥 모던까지 인테리어 스타일 12가지를 재료, 색, 가구로 비교하고, AI 이미지 프롬프트에 적는 영어 낱말과 두 스타일을 섞는 순서를 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/interior-style-types-ai-prompt/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>장애인 주차구역 크기와 설치 비율, 3.3m 폭은 어떻게 정해졌나</title>
     <link>https://digitart.kr/notes/accessible-parking-stall.html</link>

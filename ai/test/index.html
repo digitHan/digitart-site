@@ -6,7 +6,27 @@
 <title>내일짓기 부업 아이템 찾기</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
-<script>window.NAEIL_TRACK=function(n,d){if(n==='items_more'&&window.gtag)gtag('event','items_more',d||{});};</script>
+<script>
+/* 메타 픽셀: 첫 화면에서 '허용'을 누른 사람에게만 켠다. 답과 결과는 보내지 않는다.
+   주소의 # 뒤에는 공유용 답이 들어 있어 켜기 전에 떼고, 단추 글자 등을 자동으로 모으는 기능도 끈다 */
+window.DGPX=(function(){
+  const ID='1651860519211129', KEY='digit_ad_cookie'; let on=false, mem=null;
+  const get=()=>{ try{ return localStorage.getItem(KEY)||mem; }catch(e){ return mem; } };
+  const put=v=>{ mem=v; try{ localStorage.setItem(KEY,v); }catch(e){} };
+  const strip=()=>{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); };
+  function load(){
+    if(get()!=='yes') return; strip();
+    if(on){ fbq('consent','grant'); return; } on=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq.disablePushState=true; fbq('set','autoConfig',false,ID); fbq('init',ID); fbq('track','PageView');
+  }
+  function choose(v){ put(v); if(v==='yes') load(); else { if(on) fbq('consent','revoke'); ['_fbp','_fbc'].forEach(c=>['','; domain=.digitart.kr'].forEach(d=>document.cookie=c+'=; path=/; max-age=0'+d)); } }
+  function ev(n){ if(on && get()==='yes'){ strip(); fbq('trackCustom',n); } }
+  window.addEventListener('load',load);
+  return {get,choose,ev};
+})();
+window.NAEIL_TRACK=function(n,d){if(n==='items_more'&&window.gtag)gtag('event','items_more',d||{}); if(n==='complete')DGPX.ev('TestComplete'); if(n==='pay_pdf'||n==='pay_call')DGPX.ev('BuyClick');};
+</script>
 <meta name="description" content="28개 질문에 답하면 지금 시작하기 좋은 부업 아이템 3개를 골라 보여 주는 무료 테스트입니다.">
 <link rel="canonical" href="https://digitart.kr/ai/test/">
 <meta property="og:type" content="website">
@@ -82,6 +102,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .chip{font-size:16px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .lock{font-size:16px;color:var(--ink3);text-align:center;margin-top:14px}
+.adck{margin:12px 0 0;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink2);font-size:16px;line-height:1.55;word-break:keep-all}
+.adck a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.adck .bt{display:flex;gap:8px;margin-top:10px}
+.adck button{font:inherit;font-weight:700;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+.adck .bt button{flex:1}
+.adck.sm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px}
 .friendban{margin:12px 0 0;padding:14px 16px;font-size:16px;border-radius:18px;background:linear-gradient(135deg,rgba(123,224,195,.22),rgba(143,155,255,.18));border:1px solid rgba(123,224,195,.45)}
 .brand{font-weight:900;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .brand i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ff8fb1,#8f9bff);font-size:17px}
@@ -629,6 +655,19 @@ function head(q){ const d=D(q); return qhead(d.e||q.e||'✨', q.t, d.sub||q.h||'
 const lastQ = q => q===Q[Q.length-1];
 const okText = (q,t) => lastQ(q)? '결과 보기 🎁' : t;
 
+/* 광고 쿠키 고르기: 허용한 사람만 메타 픽셀을 켠다. 고르지 않으면 꺼진 채로 둔다 */
+function adBox(el, ask){
+  const v=DGPX.get(), more='<a href="/privacy.html#s2" target="_blank" rel="noopener">자세히</a>';
+  if(v && !ask){
+    el.className='adck sm';
+    el.innerHTML=`<span>광고 쿠키 ${v==='yes'?'허용함':'거절함'} (${more})</span><button type="button">바꾸기</button>`;
+    el.querySelector('button').onclick=()=>adBox(el,true); return;
+  }
+  el.className='adck';
+  el.innerHTML=`<b>광고 쿠키를 허용할까요? (선택)</b><br>허용하면 방문 기록이 미국 메타(인스타그램, 페이스북)로 가고, 디지트와 메타의 광고에 쓰여요. 테스트 답은 보내지 않아요. 거절해도 테스트는 똑같아요. 만 14세 미만은 거절을 눌러 주세요. ${more}<div class="bt"><button type="button" data-v="no">거절</button><button type="button" data-v="yes">허용</button></div>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ DGPX.choose(b.dataset.v); adBox(el); });
+}
+
 /* 시작 화면 */
 function start(){
   $('#top').classList.add('hide');
@@ -650,7 +689,9 @@ function start(){
       ${savedResult()? `<button class="cta ghost resume" id="resume" type="button">🔖 지난 결과 다시 보기</button>`:''}
       <div class="lock">🔒 답은 이 화면 밖으로 나가지 않아요</div>
     </div>
-    ${friend? `<div class="friendban">🤝 친구가 결과 비교 링크를 보냈어요. 끝까지 하면 둘이 고른 분야가 얼마나 겹치는지 보여 드려요.</div>`:''}`;
+    ${friend? `<div class="friendban">🤝 친구가 결과 비교 링크를 보냈어요. 끝까지 하면 둘이 고른 분야가 얼마나 겹치는지 보여 드려요.</div>`:''}
+    <div class="adck" id="adck"></div>`;
+  adBox(n.querySelector('#adck'));
   show(n);
   setTimeout(()=>{ const hero=$('#hero'); if(hero) tilt(hero,6); const rs=$('#resume'); if(rs) rs.onclick=()=>{ const o=savedResult(); if(!o||!openSaved(o.a)) toast('저장된 결과를 열지 못했어요'); }; const g=$('#go'); if(g) g.onclick=e=>{ track('start'); burst(e.clientX||200,e.clientY||500,['✨','💖','🎉','⭐'],16); setTimeout(next,250); }; }, RM?0:320);
 }

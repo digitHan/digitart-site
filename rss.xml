@@ -6,7 +6,34 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축 다이어그램 소스 사이트 13곳, 사람과 나무 컷아웃, 아이콘, 텍스처는 어디서 받나</title>
+    <link>https://digitart.kr/notes/architecture-diagram-source-sites.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-diagram-source-sites.html</guid>
+    <description>사람과 나무 컷아웃, 다이어그램 아이콘, 텍스처, 배경 사진을 받는 사이트 13곳의 무료 범위와 상업 사용, 출처 표기 조건을 2026년 12월 이용약관 기준으로 정리하고, 패널에 넣을 때 해상도와 스타일을 맞추는 법을 더했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-diagram-source-sites/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>단독주택 계단 법규, 돌음계단과 원형계단의 단너비는 어디서 재나</title>
+    <link>https://digitart.kr/notes/house-stair-winder-rules.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/house-stair-winder-rules.html</guid>
+    <description>단독주택 계단 기준은 연면적 200㎡를 넘어야 걸리고, 단높이와 단너비 숫자는 없습니다. 돌음계단 단너비를 재는 300 위치와 유효너비를 재는 법을 조문과 법제처 해석으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/house-stair-winder-rules/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 컨셉 모형은 어떻게 만드나, 재료와 축척, 매스 스터디 순서</title>
+    <link>https://digitart.kr/notes/architecture-concept-model.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-concept-model.html</guid>
+    <description>컨셉 모형, 매스 스터디 모형, 스터디 모형, 최종 모형이 무엇을 확인하는지 나누고, 우드락, 폼보드, 발사, 아크릴 같은 재료와 1:500, 1:200, 1:100 축척을 고르는 기준, 쌓기, 깎기, 띄우기, 접기로 키워드를 옮기는 순서와 사진 찍는 법을 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-concept-model/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 컨셉 키워드 모음 30개, 대지, 빛, 동선에서 고른 키워드는 실제 건물에서 어떤 형태가 됐나</title>
     <link>https://digitart.kr/notes/architecture-concept-keywords.html</link>

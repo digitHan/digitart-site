@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>아파트 층높이 2,400에 반자 2,200을 넣으면 10mm가 모자란다</title>
+    <link>https://digitart.kr/notes/apartment-floor-height-2400.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/apartment-floor-height-2400.html</guid>
+    <description>아파트 층높이 2,400, 슬래브 210, 반자높이 2,200은 모두 법의 최소값이지만 한 단면에 겹치면 10mm가 모자랍니다. 라멘구조에서 들어가는 이유와 층높이를 거꾸로 정하는 순서를 계산으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/apartment-floor-height-2400/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>주차장 면적 계산, 차로까지 나눠 얹으면 한 대에 20㎡가 든다</title>
+    <link>https://digitart.kr/notes/parking-area-per-car.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/parking-area-per-car.html</guid>
+    <description>일반형 직각주차 한 칸은 12.5㎡지만 차로 6m를 나눠 얹으면 양쪽 배치는 한 대에 20㎡, 한쪽 배치는 27.5㎡가 듭니다. 주차장 폭에 따라 한 대당 면적이 달라지는 이유와 계산 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/parking-area-per-car/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>층고 10cm, 여덟 층 쌓이면 비상용 승강기가 생긴다</title>
+    <link>https://digitart.kr/notes/floor-height-31m-line.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/floor-height-31m-line.html</guid>
+    <description>층고 3.8m 여덟 층은 30.4m, 3.9m 여덟 층은 31.2m로 비상용 승강기 기준인 31m를 넘습니다. 빠지는 예외와 정북 일조 10m 선까지, 층고를 건물 높이에서 거꾸로 나눠 정하는 방법을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/floor-height-31m-line/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>깃대형 대지 2m 접도, 사람은 지나가고 주차장 출입구는 못 들어간다</title>
+    <link>https://digitart.kr/notes/flag-lot-road-access.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/flag-lot-road-access.html</guid>
+    <description>깃대형 대지의 막대가 2m면 일반 건축물의 접도 기준은 채우지만, 8대 이하 부설주차장 출입구 3m에는 1m가 모자랍니다. 막대 폭을 접도, 보행 통로, 주차로 나눠 정하는 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/flag-lot-road-access/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>세대 경계벽 두께 200, 벽돌 한 장 190은 미장까지 발라야 채운다</title>
+    <link>https://digitart.kr/notes/party-wall-thickness-200.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/party-wall-thickness-200.html</guid>
+    <description>공동주택 세대 경계벽을 벽돌로 쌓으면 두께 200 이상이고 미장을 바른 뒤의 두께로 셉니다. 길이 190 벽돌 한 장 벽이 호텔 객실 사이에서는 맞고 아파트에서는 10이 모자라는 이유와 도면에 적는 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/party-wall-thickness-200/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 다이어그램 소스 사이트 13곳, 사람과 나무 컷아웃, 아이콘, 텍스처는 어디서 받나</title>
     <link>https://digitart.kr/notes/architecture-diagram-source-sites.html</link>

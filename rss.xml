@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>4인실 크기, 요양원과 병원은 면적보다 창에서 차이가 난다</title>
+    <link>https://digitart.kr/notes/four-bed-room-nursing-home-hospital.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/four-bed-room-nursing-home-hospital.html</guid>
+    <description>4인실 하한은 요양원 26.4㎡, 병원 25.2㎡로 1.2㎡ 차이입니다. 창은 3.78㎡와 2.52㎡로 1.5배가 납니다. 재는 범위와 예외, 침대 간격까지 나란히 비교했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/four-bed-room-nursing-home-hospital/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>아파트 이격거리, 대지 네 변에서 서로 다른 조문이 이긴다</title>
+    <link>https://digitart.kr/notes/apartment-setback-four-sides.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/apartment-setback-four-sides.html</guid>
+    <description>아파트를 대지경계선에서 얼마나 띄울지는 북쪽 변, 창이 난 변, 창이 없는 변마다 다른 조문이 정합니다. 2026년 11월 12일 시행 기준으로 높이별 거리를 비교하고 네 변을 정하는 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/apartment-setback-four-sides/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>용적률을 건폐율로 나누면 층수가 보인다, 제2종 일반주거는 4층 남짓</title>
+    <link>https://digitart.kr/notes/far-bcr-floor-count.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/far-bcr-floor-count.html</guid>
+    <description>시행령 상한으로 제2종일반주거지역은 250 ÷ 60, 약 4.17층입니다. 조례 값으로 다시 나누는 법, 소수점이 뜻하는 면적, 주차장이 섞일 때 층수가 늘어나는 계산을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/far-bcr-floor-count/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>11층 방화구획 600㎡, 10층과 같은 800㎡ 평면이 두 칸으로 나뉜다</title>
+    <link>https://digitart.kr/notes/fire-compartment-11th-floor.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/fire-compartment-11th-floor.html</guid>
+    <description>바닥 800㎡인 같은 평면도 스프링클러를 둔 새 건물에서 10층은 한 칸, 11층은 두 칸입니다. 스프링클러 없이 쓰던 기존 건물이면 네 칸입니다. 층 면적별 경계와 마감 조건을 계산했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/fire-compartment-11th-floor/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>어린이놀이터 위치, 같은 256㎡ 땅도 길쭉하면 쓸 자리가 절반이다</title>
+    <link>https://digitart.kr/notes/playground-setback-width.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/playground-setback-width.html</guid>
+    <description>150세대 이상 주택단지의 실외 어린이놀이터는 인접대지경계선, 단지 안 도로, 주차장에서 3m 이상 떨어져야 합니다. 같은 면적이라도 모양에 따라 놀이터를 놓을 자리가 얼마나 달라지는지 계산했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/playground-setback-width/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>주차장 기둥 간격 7.5m, 확장형 세 대는 30cm가 모자란다</title>
     <link>https://digitart.kr/notes/parking-column-spacing.html</link>

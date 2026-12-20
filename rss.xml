@@ -6,7 +6,16 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>8대 이하 주차장, 아홉 번째 차부터 대지 깊이를 4m 더 쓴다</title>
+    <link>https://digitart.kr/notes/nine-car-parking-depth.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/nine-car-parking-depth.html</guid>
+    <description>보도와 중앙선이 없는 4m 도로에 직각주차 한 줄을 대면 여덟 대까지는 대지 깊이 7m, 아홉 대부터는 11m가 필요합니다. 도로 너비와 중앙선에 따라 달라지는 깊이, 여덟 대와 아홉 대가 나뉘는 시설면적까지 계산했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/nine-car-parking-depth/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>4인실 크기, 요양원과 병원은 면적보다 창에서 차이가 난다</title>
     <link>https://digitart.kr/notes/four-bed-room-nursing-home-hospital.html</link>

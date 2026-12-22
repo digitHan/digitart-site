@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>계단 중간 난간을 빼려면 단을 낮춰야 하고 계단은 1.56m 길어진다</title>
+    <link>https://digitart.kr/notes/stair-middle-handrail-length.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/stair-middle-handrail-length.html</guid>
+    <description>너비 3m를 넘는 계단은 단높이 150mm 이하이면서 단너비 300mm 이상이어야 중간 난간을 뺄 수 있습니다. 층고 3.6m에서 계단이 1,560mm 길어지는 계산과 면적으로 비교하는 법을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/stair-middle-handrail-length/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>필로티 층수, 1층을 세는 법과 세지 않는 법이 함께 있다</title>
+    <link>https://digitart.kr/notes/piloti-floor-count.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/piloti-floor-count.html</guid>
+    <description>필로티 주차장 위에 주택 4개 층을 올리면 건축물은 5층, 주택으로 쓰는 층수는 4개 층입니다. 용도마다 다른 필로티 조건과 2026년 11월 12일 바뀐 면적 기준을 표로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/piloti-floor-count/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>지하층 비상탈출구, 거실이 커지면 오히려 없어도 되는 까닭</title>
+    <link>https://digitart.kr/notes/basement-emergency-exit.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/basement-emergency-exit.html</guid>
+    <description>지하층 거실이 50㎡ 이상이면 비상탈출구와 환기통이 필요하지만, 200㎡ 이상이면 직통계단이 2개소가 되어 빠질 수 있습니다. 그 사이 면적에서 무엇을 골라야 하는지 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/basement-emergency-exit/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>거실 채광창 1/10, 창 높이 1.2m면 깊이 12m 방도 통과한다</title>
+    <link>https://digitart.kr/notes/daylight-window-room-depth.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/daylight-window-room-depth.html</guid>
+    <description>채광창 1/10은 바닥면적에 대한 비율이라 방이 깊어도 창이 넓으면 맞습니다. 창 높이로 방 깊이의 한계를 구하는 식과, 이 기준이 걸리는 방과 예외를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/daylight-window-room-depth/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>근린생활시설 면적, 매장 260㎡ 카페가 312㎡로 세어지는 법</title>
+    <link>https://digitart.kr/notes/neighborhood-facility-area-cafe.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/neighborhood-facility-area-cafe.html</guid>
+    <description>카페의 용도를 정하는 면적에는 복도, 계단, 화장실의 몫도 들어갑니다. 매장 260㎡가 312㎡가 되어 제2종 근린생활시설이 되는 계산과, 300㎡에서 거꾸로 매장 크기를 구하는 법을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/neighborhood-facility-area-cafe/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>8대 이하 주차장, 아홉 번째 차부터 대지 깊이를 4m 더 쓴다</title>
     <link>https://digitart.kr/notes/nine-car-parking-depth.html</link>

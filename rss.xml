@@ -6,7 +6,16 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>오피스텔 창대 높이, 소방관 진입창 800과 추락방지 1,200이 부딪칠 때</title>
+    <link>https://digitart.kr/notes/officetel-window-sill-rescue-window.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/officetel-window-sill-rescue-window.html</guid>
+    <description>오피스텔의 소방관 진입창은 바닥에서 800 이내에 두는데, 1,200 이하에서 열리는 창에는 추락방지 시설이 붙습니다. 두 기준이 걸리는 층과 함께 푸는 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/officetel-window-sill-rescue-window/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>계단 중간 난간을 빼려면 단을 낮춰야 하고 계단은 1.56m 길어진다</title>
     <link>https://digitart.kr/notes/stair-middle-handrail-length.html</link>

@@ -6,7 +6,25 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>캔틸레버 슬래브 1.5m와 4.2m 방의 바닥 두께가 같다</title>
+    <link>https://digitart.kr/notes/cantilever-slab-thickness.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/cantilever-slab-thickness.html</guid>
+    <description>처짐 계산을 생략할 때 1방향 슬래브 최소 두께는 캔틸레버가 길이의 10분의 1, 양단 연속이 28분의 1입니다. 1.5m와 4.2m가 나란히 150이 되는 이유와 이 값을 쓸 수 없는 조건, 아파트 210 기준을 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/cantilever-slab-thickness/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>가각전제 3m는 어디서 어디까지인가, 잘린 변은 4.24m</title>
+    <link>https://digitart.kr/notes/corner-cut-setback.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/corner-cut-setback.html</guid>
+    <description>가각전제 3m는 두 도로경계선이 만나는 점에서 경계선을 따라 잰 길이입니다. 직각 모퉁이라면 잘린 변은 4.24m, 빠지는 면적은 4.5㎡입니다. 적용되는 도로 너비와 교차각, 그리는 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/corner-cut-setback/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>오피스텔 창대 높이, 소방관 진입창 800과 추락방지 1,200이 부딪칠 때</title>
     <link>https://digitart.kr/notes/officetel-window-sill-rescue-window.html</link>

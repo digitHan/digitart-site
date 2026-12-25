@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집(인페인팅)은 어디까지 믿어도 되나 | 디지트</title>
+<meta name="description" content="건물 사진에 걸린 전선, 주차된 차, 지나가는 사람, 간판을 포토샵 생성형 채우기, 구글 포토 매직 지우개, 나노바나나로 지우는 순서와 지운 자리에서 건물이 바뀌지 않았는지 보는 법, 지운 사진을 쓰면 안 되는 곳을 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/ai-photo-cleanup-inpainting.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집(인페인팅)은 어디까지 믿어도 되나 | 디지트">
+<meta property="og:description" content="건물 사진에 걸린 전선, 주차된 차, 지나가는 사람, 간판을 포토샵 생성형 채우기, 구글 포토 매직 지우개, 나노바나나로 지우는 순서와 지운 자리에서 건물이 바뀌지 않았는지 보는 법, 지운 사진을 쓰면 안 되는 곳을 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/ai-photo-cleanup-inpainting.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/ai-photo-cleanup-inpainting/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집(인페인팅)은 어디까지 믿어도 되나", "description": "건물 사진에 걸린 전선, 주차된 차, 지나가는 사람, 간판을 포토샵 생성형 채우기, 구글 포토 매직 지우개, 나노바나나로 지우는 순서와 지운 자리에서 건물이 바뀌지 않았는지 보는 법, 지운 사진을 쓰면 안 되는 곳을 정리했습니다.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "image": "https://digitart.kr/notes/img/ai-photo-cleanup-inpainting/og.jpg", "url": "https://digitart.kr/notes/ai-photo-cleanup-inpainting.html", "mainEntityOfPage": "https://digitart.kr/notes/ai-photo-cleanup-inpainting.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집(인페인팅)은 어디까지 믿어도 되나", "item": "https://digitart.kr/notes/ai-photo-cleanup-inpainting.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "간판 글자만 흐리게 하거나 지울 수도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 간판 판은 남기고 글자만 지우라고 적거나, 글자 부분만 선택해 채웁니다. 상호를 새로 넣어야 한다면 구글 AI 스튜디오 문서가 권하는 대로 글자를 먼저 정한 뒤 넣거나, 편집 프로그램에서 직접 얹는 편이 정확합니다."}}, {"@type": "Question", "name": "지운 사진을 원본인 척 다른 사람에게 보내도 표시가 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "도구마다 다릅니다. 구글은 매직 지우개로 고친 사진에 IPTC 기준 메타데이터를 넣는다고 밝혔고, 나노바나나 결과에는 SynthID 워터마크가 들어간다고 적었습니다. 표시에 기대기보다 받는 사람에게 'AI로 일부를 지운 사진'이라고 먼저 알립니다."}}, {"@type": "Question", "name": "여러 장의 답사 사진을 한꺼번에 정리해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "할 수 있지만 사진마다 지운 범위와 결과를 따로 확인합니다. 원본 파일 이름 뒤에 _clean을 붙여 따로 저장하면 나중에 어느 사진이 편집본인지 헷갈리지 않습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집⁠(인페인팅)⁠은 어디까지 믿어도 되나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.26 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>전선, 차, 사람, 간판은 AI 부분 편집으로 지울 수 있지만, 지운 자리는 원래 있던 벽이 아니라 <strong>AI가 주변을 보고 새로 그린 그림</strong>입니다.</li><li>지우는 방법은 <mark>범위를 칠하기, 문장으로 짚기, 마스크 넣기</mark> 세 가지이고, 지운 뒤에는 원본과 나란히 놓고 창 개수, 줄눈, 그림자를 셉니다.</li><li>매물 광고처럼 사실을 보여 줘야 하는 사진에는 원본을 씁니다. 공인중개사법 시행령은 <strong>입지조건을 빠뜨리거나 은폐, 축소해 소비자를 속이는 광고</strong>를 부당한 표시, 광고로 정합니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/ai-photo-cleanup-inpainting/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">건축 사진의 전선, 간판, 자동차는 AI로 지울 수 있나</a></li><li><a href="#s2">무엇을 지워도 되고 무엇은 남겨야 하나</a></li><li><a href="#s3">포토샵 생성형 채우기로 지울 때는 어떤 순서로 하나</a></li><li><a href="#s4">구글 포토 매직 지우개는 무엇을 알아서 지워 주나</a></li><li><a href="#s5">나노바나나로 지울 때 문장은 어떻게 적나</a></li><li><a href="#s6">지운 자리에서 건물이 바뀌지 않았는지 어떻게 확인하나</a></li><li><a href="#s7">지운 사진을 써도 되는 곳과 쓰면 안 되는 곳은 어디인가</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">건축 사진의 전선, 간판, 자동차는 AI로 지울 수 있나</h2>
+<p>지울 수 있습니다. 포토샵 생성형 <span class="nw">채우기⁠(Generative Fill)</span>, 구글 포토 매직 <span class="nw">지우개⁠(Magic Eraser)</span>, 구글 제미나이의 <span class="nw">나노바나나⁠(Nano Banana)</span> 모두 사진 일부를 골라 없애고 그 자리를 채웁니다. 다만 채운 자리는 카메라가 찍은 벽이 아닙니다.</p>
+<p>구글은 2021년 10월 19일 <a href="https://blog.google/products/photos/magic-eraser/">매직 지우개를 소개한 글</a>에서 이 도구가 배경의 사람, 전선과 전봇대 같은 방해 요소를 찾아 지울 것을 제안하고, 지운 뒤에는 그 요소가 없었다면 픽셀이 어떻게 보였을지 예측한다고 설명했습니다. <mark>지운 자리는 예측으로 그린 그림</mark>이라는 점이 이 글 전체의 전제입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>대표 도구</th>
+<th>지울 곳을 정하는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">범위 칠하기</td>
+<td>포토샵 생성형 채우기, 구글 포토 매직 지우개</td>
+<td>올가미나 붓으로 감싸거나 동그라미를 그림</td>
+</tr>
+<tr>
+<td class="nw">문장으로 짚기</td>
+<td>나노바나나⁠(제미나이 앱, AI 스튜디오)</td>
+<td>"1층 앞 흰색 승용차"⁠처럼 위치와 모양을 글로 적음</td>
+</tr>
+<tr>
+<td class="nw">마스크 넣기</td>
+<td>나노바나나 3 API</td>
+<td>같은 크기의 흑백 그림에서 흰 곳만 고침</td>
+</tr>
+</tbody>
+</table></div>
+<div class="stats"><div><b>3가지</b><span>칠하기, 문장, 마스크</span></div><div><b>2K</b><span>나노바나나 3 바이너리 마스크 편집 상한</span></div></div>
+
+<figure class="fig dia"><a class="dz" href="img/ai-photo-cleanup-inpainting/fig_three_ways.jpg" target="_blank" rel="noopener"><img src="img/ai-photo-cleanup-inpainting/fig_three_ways.jpg" alt="지울 곳을 칠하기, 문장, 마스크로 정하는 세 방법을 같은 상가주택 사진 위에 나란히 그렸습니다." loading="lazy" width="2400" height="1350"></a><figcaption>지울 곳을 칠하기, 문장, 마스크로 정하는 세 방법을 같은 상가주택 사진 위에 나란히 그렸습니다.</figcaption></figure>
+<h2 id="s2">무엇을 지워도 되고 무엇은 남겨야 하나</h2>
+<p>지우기 전에 그 물체가 가린 면이 얼마나 넓은지 봅니다. 물체를 지우면 그 뒤에 있던 면은 사진에 없으니 AI가 주변을 보고 새로 그립니다. 가린 면이 넓을수록 AI가 지어내는 부분도 넓어집니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>요소</th>
+<th>지운 뒤 AI가 새로 그려야 하는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지나가는 사람, 주차된 차</td>
+<td>보도, 도로, 1층 벽 아랫부분</td>
+</tr>
+<tr>
+<td>건물 앞을 가로지르는 전선</td>
+<td>전선 뒤 외벽과 창틀 한 줄</td>
+</tr>
+<tr>
+<td class="nw">전봇대</td>
+<td>기둥 뒤 외벽 한 줄과 1층 출입구 일부</td>
+</tr>
+<tr>
+<td class="nw">건물에 붙은 간판</td>
+<td>간판 아래 외벽 전체</td>
+</tr>
+<tr>
+<td class="nw">실외기, 배관</td>
+<td>외벽 마감과 설비 자리</td>
+</tr>
+</tbody>
+</table></div>
+<p>실외기와 배관은 건물에 달린 설비라, 지우면 가린 면을 새로 그리는 데서 그치지 않고 건물 모습 자체가 달라집니다.</p>
+<p>간판이 1층 띠를 다 덮고 있었다면 그 아래가 유리인지 타일인지는 사진에 없습니다. 지운 결과에 나온 벽은 AI가 고른 재료입니다. 간판 자리를 새 디자인으로 바꿔 보는 일은 건물 외관 리모델링 시안에 정리했습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-photo-cleanup-inpainting/fig_remove_map.jpg" target="_blank" rel="noopener"><img src="img/ai-photo-cleanup-inpainting/fig_remove_map.jpg" alt="상가주택 입면에서 가린 면이 좁은 차, 사람, 전선과 가린 면이 넓은 간판, 전봇대, 건물에 달린 설비인 실외기와 배관을 나눠 표시했습니다." loading="lazy" width="2400" height="1350"></a><figcaption>상가주택 입면에서 가린 면이 좁은 차, 사람, 전선과 가린 면이 넓은 간판, 전봇대, 건물에 달린 설비인 실외기와 배관을 나눠 표시했습니다.</figcaption></figure>
+<h2 id="s3">포토샵 생성형 채우기로 지울 때는 어떤 순서로 하나</h2>
+<p>지울 물체보다 조금 넓게 선택하고, <mark>프롬프트 칸을 비운 채 생성</mark>을 누릅니다. 어도비의 <a href="https://www.adobe.com/learn/photoshop/web/remove-unwanted-objects-generative-fill">생성형 채우기로 물체 지우기 튜토리얼</a>은 내용을 지울 때는 글 프롬프트가 필요 없다고 적고, 선택 범위와 지울 물체 사이에 여유를 두면 결과가 나은 경우가 많다고 설명합니다.</p>
+<ul>
+<li><strong>선택:</strong> 차는 바퀴 아래 그림자까지, 전선은 선 양옆으로 몇 픽셀 더 넓게 잡습니다.</li>
+<li><strong>생성:</strong> 같은 튜토리얼은 한 번에 결과 세 가지를 만들어 고르게 하고, 어떤 결과가 나올지 정확히 알 수 없다고도 적었습니다.</li>
+<li><strong>고르기:</strong> 세 장 중 창틀 선과 줄눈이 끊기지 않은 것을 고릅니다. 모두 어긋나면 다시 생성합니다.</li>
+</ul>
+<p>같은 튜토리얼에 따르면 결과는 선택 모양의 마스크가 붙은 생성형 <span class="nw">레이어⁠(Generative layer)⁠로</span> 따로 들어가고, 이 레이어를 끄거나 지우면 원래 물체가 다시 보입니다. <u>원본 레이어는 지우지 않고 PSD로 함께 저장합니다.</u> 나중에 기록용 사진이 필요할 때 다시 찍을 수 없는 경우가 많기 때문입니다.</p>
+<h2 id="s4">구글 포토 매직 지우개는 무엇을 알아서 지워 주나</h2>
+<p>구글이 2021년 소개 글에서 밝힌 기능으로는, 배경의 사람과 전선, 전봇대처럼 흔한 방해 요소를 먼저 찾아 제안합니다. 같은 글에 따르면 제안된 요소를 한꺼번에 지우거나 하나씩 지울 수 있고, 지울 것을 직접 동그라미 치거나 붓으로 칠해도 됩니다. 쓸 수 있는 기기와 메뉴 위치는 그 뒤로 바뀌어 왔으니 쓰는 휴대폰의 구글 포토 편집 메뉴에서 확인합니다.</p>
+<p>휴대폰에서 바로 끝나서 답사 사진을 정리할 때 편합니다. <mark>제안을 한꺼번에 받기보다 하나씩 눌러 지우면</mark>, 옥상 난간 위의 안테나나 벽에 붙은 배관처럼 건물에 달린 것이 제안에 섞였을 때 그 항목만 빼고 지울 수 있습니다.</p>
+<p>지운 사진에는 표시가 남습니다. 구글은 2024년 10월 24일 <a href="https://blog.google/products/photos/ai-editing-transparency/">AI 편집 표시 글</a>에서 매직 지우개로 고친 사진에는 생성형 AI로 편집했다는 IPTC⁠(국제언론통신위원회) 기준 메타데이터가 들어가고, 구글 포토 앱 안에서도 이 정보를 보여 준다고 밝혔습니다.</p>
+<h2 id="s5">나노바나나로 지울 때 문장은 어떻게 적나</h2>
+<p>지울 것을 위치와 모양으로 하나만 짚고, 지운 자리에 보여야 할 모습을 함께 적습니다. 구글 <a href="https://aistudio.google.com/docs/image-generation">AI 스튜디오 이미지 생성 문서</a>는 그림을 넣고 글로 요소를 더하거나 지우거나 고칠 수 있다고 설명하고, 요소를 더하고 지울 때 모델이 원래 그림의 스타일, 빛, 원근을 맞춘다고 적었습니다.</p>
+<blockquote class="call">
+<p>넣은 사진에서 1층 출입구 앞에 주차된 흰색 승용차와 그 그림자만 지워줘. 그 자리는 왼쪽과 같은 회색 보도블록이 이어지게 하고, 건물 외벽, 창, 출입구, 간판, 카메라 각도는 그대로 둬.</p>
+</blockquote>
+<p>구글 클라우드 블로그의 <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana">나노바나나 3 프롬프트 가이드</a>(2026년 12월 9일 게시)⁠는 "no cars"⁠보다 "empty cobblestone street"⁠처럼 원하는 모습을 적고, 부정형은 제외와 제거⁠("remove the mug")⁠에 남겨 두라고 권합니다. 지우기 문장은 그래서 '⁠지워줘'⁠와 '⁠빈 보도블록이 이어지게'⁠를 한 문장에 같이 씁니다. 그대로 둘 것을 적는 문장 틀은 나노바나나 야경, 날씨 프롬프트에 따로 정리했습니다.</p>
+<p>글로 짚기 어려우면 사진 위에 빨간 동그라미를 그려 넣습니다. 구글 클라우드의 <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-edit-images">Gemini 이미지 편집 문서</a>는 손으로 그린 동그라미, 상자, 화살표로 대상을 가리키는 편집을 나노바나나 3의 기본 부분 편집 방식으로 소개하고, 모델이 그린 표시 자국도 지운다고 적었습니다.</p>
+<p>주변 픽셀을 꼭 지켜야 하면 마스크를 씁니다. 구글 클라우드 <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/mask-edit-images">바이너리 마스크 편집 문서</a>는 흰 곳을 고치고 검은 곳을 지키는 방식이 건축 마감 같은 작업에 맞는다고 하면서도, 해상도는 <strong>2K⁠(약 420만 화소)⁠까지</strong>이고 모든 경우에 픽셀 단위로 똑같이 지켜 준다고 보장하지는 않는다고 밝혔습니다. <mark>마스크 밖의 그림자는 마스크에 넣지 않으면 바뀌지 않는다</mark>는 문장도 있습니다. 차를 지울 때 바닥 그림자까지 흰색으로 칠해야 그림자만 남는 일을 막습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-photo-cleanup-inpainting/fig_mask_shadow.jpg" target="_blank" rel="noopener"><img src="img/ai-photo-cleanup-inpainting/fig_mask_shadow.jpg" alt="차와 그림자를 함께 칠한 마스크와 차만 칠한 마스크를 비교해, 그림자가 남는 경우를 표시했습니다." loading="lazy" width="2400" height="1350"></a><figcaption>차와 그림자를 함께 칠한 마스크와 차만 칠한 마스크를 비교해, 그림자가 남는 경우를 표시했습니다.</figcaption></figure>
+<h2 id="s6">지운 자리에서 건물이 바뀌지 않았는지 어떻게 확인하나</h2>
+<p>원본과 결과를 같은 크기로 나란히 놓거나 겹쳐 놓고, <mark class="nw">지운 범위 밖부터</mark> 셉니다. 구글 AI 스튜디오 문서는 그림을 여러 레이어로 나누는 레이어 분해 기능을 설명하면서, 모델이 맨 아래 배경 레이어를 화면 전체에 걸쳐 다시 만들기 때문에 <u>지운 물체 밖의 건드리지 않은 픽셀도 바뀔 수 있다</u>고 적었습니다. 그대로 남아야 하는 곳이 있으면 원본을 두고, 앞쪽 레이어 범위를 조금 넓힌 마스크 안에만 배경 레이어를 섞으라고 권합니다. 이 설명은 레이어 분해 기능에 대한 것이지만, 다른 방식으로 지운 결과도 지운 범위 밖을 함께 보면 놓치는 곳이 줄어듭니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 곳</th>
+<th>보는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">창과 출입구</td>
+<td>층마다 개수와 위치, 문틀 모양이 원본과 같은지</td>
+</tr>
+<tr>
+<td class="nw">줄눈과 패널 이음</td>
+<td>지운 자리 양옆에서 줄이 이어지고 간격이 같은지</td>
+</tr>
+<tr>
+<td class="nw">그림자</td>
+<td>지운 차, 전봇대의 그림자가 바닥에 남지 않았는지</td>
+</tr>
+<tr>
+<td class="nw">글자</td>
+<td>남긴 간판과 번지수 판의 글자가 바뀌지 않았는지</td>
+</tr>
+<tr>
+<td class="nw">지운 범위 밖</td>
+<td>옆 건물, 하늘, 가로수가 달라지지 않았는지</td>
+</tr>
+</tbody>
+</table></div>
+<p>틀린 곳이 있으면 그 결과를 넣고 다시 고치기보다 원본에서 범위를 좁혀 다시 지웁니다. 포토샵이라면 생성형 레이어의 마스크를 지운 범위에 맞게 다듬는 편이 빠릅니다.</p>
+<figure class="fig dia"><a class="dz" href="img/ai-photo-cleanup-inpainting/fig_check.jpg" target="_blank" rel="noopener"><img src="img/ai-photo-cleanup-inpainting/fig_check.jpg" alt="원본과 지운 결과를 나란히 놓고 창 개수, 줄눈, 그림자, 지운 범위 밖을 확인하는 순서를 번호로 표시했습니다." loading="lazy" width="2400" height="1350"></a><figcaption>원본과 지운 결과를 나란히 놓고 창 개수, 줄눈, 그림자, 지운 범위 밖을 확인하는 순서를 번호로 표시했습니다.</figcaption></figure>
+<p>정리한 사진은 다음 작업의 출발점이 됩니다. 전자책 「<a href="../ebooks/before-after-100.html">비포⁠&amp;⁠애프터 100</a>」⁠의 프롬프트는 내 사진이나 모델 캡처를 넣기 전 그림으로 두고 바꾸는 방식이라, 전선과 차를 걷어 낸 정면 사진을 넣으면 하늘을 바꾸는 09 Sky Replacement 같은 쪽을 그대로 이어 쓸 수 있습니다.</p>
+<h2 id="s7">지운 사진을 써도 되는 곳과 쓰면 안 되는 곳은 어디인가</h2>
+<p>설계 시안, 포트폴리오 배경, 발표 자료처럼 분위기를 보여 주는 곳에는 쓸 수 있습니다. 실제 건물의 상태를 증명해야 하는 곳에는 원본을 씁니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>쓰는 곳</th>
+<th>지운 사진</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>외관 시안, 발표 자료</td>
+<td>씀, 'AI 편집' 표시</td>
+<td>방향을 보여 주는 그림</td>
+</tr>
+<tr>
+<td>포트폴리오 배경 사진</td>
+<td class="nw">씀, 원본 보관</td>
+<td class="nw">작품 설명이 주인공</td>
+</tr>
+<tr>
+<td class="nw">부동산 매물 광고</td>
+<td class="nw">원본을 씀</td>
+<td>시행령이 입지조건을 빠뜨리거나 은폐하는 광고를 금지</td>
+</tr>
+<tr>
+<td>답사 기록, 건물 조사</td>
+<td class="nw">원본과 함께만</td>
+<td>무엇을 지웠는지 남겨야 함</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95/%EC%A0%9C18%EC%A1%B0%EC%9D%982">공인중개사법 제18조의2</a> 제4항 제2호는 개업공인중개사가 중개대상물의 가격 등 내용을 사실과 다르게 거짓으로 표시, 광고하거나 사실을 과장되게 하는 표시, 광고를 하지 못하게 합니다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C17%EC%A1%B0%EC%9D%982">같은 법 시행령 제17조의2</a> 제4항 제3호는 중개대상물의 입지조건, 생활여건, 가격 및 거래조건 등 선택에 중요한 영향을 미칠 수 있는 사실을 빠뜨리거나 은폐, 축소하는 등의 방법으로 소비자를 속이는 표시, 광고를 부당한 표시, 광고로 정합니다. 조문이 사진을 따로 적지는 않았지만, <mark>매물 광고에는 지운 사진 대신 원본을 씁니다.</mark></p>
+<blockquote class="call">
+<p>지운 사진은 보여 주는 그림이고, 기록과 광고에는 원본을 씁니다.</p>
+</blockquote>
+<p>구글 AI 스튜디오 문서도 편집 기능 첫머리에 올리는 그림의 권리를 갖추고, 남을 속이거나 해치는 이미지를 만들지 말라고 적었습니다. 나노바나나로 만든 그림에는 모두 SynthID 워터마크가 들어간다고도 밝혔습니다. 지운 사진을 상업적으로 쓸 때의 저작권은 <a href="ai-architecture-image-copyright.html">AI로 만든 건축 이미지, 저작권은 누구에게 있나</a>에 정리했습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>간판 글자만 흐리게 하거나 지울 수도 있나요?</strong>
+됩니다. 간판 판은 남기고 글자만 지우라고 적거나, 글자 부분만 선택해 채웁니다. 상호를 새로 넣어야 한다면 구글 AI 스튜디오 문서가 권하는 대로 글자를 먼저 정한 뒤 넣거나, 편집 프로그램에서 직접 얹는 편이 정확합니다.</p>
+<p><strong>지운 사진을 원본인 척 다른 사람에게 보내도 표시가 남나요?</strong>
+도구마다 다릅니다. 구글은 매직 지우개로 고친 사진에 IPTC 기준 메타데이터를 넣는다고 밝혔고, 나노바나나 결과에는 SynthID 워터마크가 들어간다고 적었습니다. 표시에 기대기보다 받는 사람에게 'AI로 일부를 지운 사진'⁠이라고 먼저 알립니다.</p>
+<p><strong>여러 장의 답사 사진을 한꺼번에 정리해도 되나요?</strong>
+할 수 있지만 사진마다 지운 범위와 결과를 따로 확인합니다. 원본 파일 이름 뒤에 _clean을 붙여 따로 저장하면 나중에 어느 사진이 편집본인지 헷갈리지 않습니다.</p>
+<p>이 글의 도구 설명은 2026년 12월 확인한 구글 AI 스튜디오 이미지 생성 문서와 구글 클라우드 문서⁠(2026년 12월 11일 갱신), 어도비 튜토리얼, 구글 블로그 글, 법령은 국가법령정보센터 현행본⁠(공인중개사법과 같은 법 시행령 2026년 8월 28일 시행) 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/before-after-100.html"><img src="../ebooks/img/before-after-100/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[건축 AI 백과사전] 비포⁠&amp;⁠애프터 100 2판</b><p>스케치업 캡처, 평면도, 빈 방 사진을 AI 이미지로 바꾸는 나노바나나 프롬프트 100개를 넣기 전 그림과 나온 그림으로 나란히 보여 주는 120쪽 전자책입니다. 4개 파트, 10개 주제로 나눴습니다.</p><a class="gbtn" href="../ebooks/before-after-100.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="interior-style-types-ai-prompt.html"><img src="img/interior-style-types-ai-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>인테리어 스타일 종류 12가지, AI 프롬프트에는 어떻게 적나</span></a><a href="nanobanana-aerial-view-prompt.html"><img src="img/nanobanana-aerial-view-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>나노바나나 건축 조감도 프롬프트, 시점 높이와 각도, 화각은 어떻게 적나</span></a><a href="ai-render-resolution-print.html"><img src="img/ai-render-resolution-print/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI 렌더 이미지 해상도, A1 패널 인쇄에 몇 픽셀이 필요하고 업스케일은 어떻게 하나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

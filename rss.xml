@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>공동주택 계단 법규, 주택건설기준과 건축법 중 무엇을 따르나</title>
+    <link>https://digitart.kr/notes/apartment-stair-rules.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/apartment-stair-rules.html</guid>
+    <description>사업계획승인을 받는 공동주택의 공용 계단은 유효폭 1,200 이상, 단높이 180 이하, 단너비 260 이상이고 높이 2m마다 계단참을 둡니다. 주택건설기준 규정과 피난방화규칙 제15조가 어떻게 다르고 무엇이 먼저인지 조문으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/apartment-stair-rules/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>문 폭 규격은 몇 mm인가, 방문, 현관문, 장애인 출입문 유효폭과 피난 출입구 비교</title>
+    <link>https://digitart.kr/notes/door-width-standards.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/door-width-standards.html</guid>
+    <description>장애인 출입문 통과유효폭 0.9m, 피난계단 출입구 0.9m, 공연장 관람실 출구 1.5m처럼 법령이 숫자로 정한 문 폭을 한 표로 비교하고, 유효폭과 문틀 바깥 치수가 왜 다른지, 방문과 현관문 폭은 어디에 정해져 있는지 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/door-width-standards/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축가, 건축사, 건축기사는 무엇이 다른가</title>
+    <link>https://digitart.kr/notes/architect-vs-engineer-titles.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architect-vs-engineer-titles.html</guid>
+    <description>건축사는 건축사법 시험에 합격해 설계와 공사감리를 맡는 자격, 건축기사는 국가기술자격법의 기사 종목이고, 건축가는 법이 정한 자격 이름이 아닙니다. 조문과 큐넷 정보로 차이를 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architect-vs-engineer-titles/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>거실 채광 창 면적과 환기 창 면적, 천장 높이 기준은 얼마이고 어떻게 재나</title>
+    <link>https://digitart.kr/notes/daylight-ventilation-ceiling-height.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/daylight-ventilation-ceiling-height.html</guid>
+    <description>주택 거실의 채광 창은 바닥면적의 10분의 1, 환기 창은 20분의 1 이상이고, 거실 반자높이는 2.1m 이상입니다. 어떤 방에 걸리는지, 창이 작아도 되는 예외, 천장 높이를 재는 위치와 가중평균까지 건축법 시행령과 피난방화규칙 조문으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/daylight-ventilation-ceiling-height/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가</title>
+    <link>https://digitart.kr/notes/architecture-rendering-meaning.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-rendering-meaning.html</guid>
+    <description>건축 렌더링의 뜻을 블렌더 매뉴얼과 국어사전 정의로 짚고, 투시도, 조감도, CG, 스케치, 사진과 비교표로 나눈 뒤 렌더링 과정 8단계, 실시간 렌더와 오프라인 렌더, AI 생성 이미지와의 차이를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-rendering-meaning/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축 파사드 디자인 하는 법, 입면 비례와 개구부, 재료를 정하는 순서</title>
     <link>https://digitart.kr/notes/facade-design-process.html</link>

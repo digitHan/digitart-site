@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가 | 디지트</title>
+<meta name="description" content="건축 렌더링의 뜻을 블렌더 매뉴얼과 국어사전 정의로 짚고, 투시도, 조감도, CG, 스케치, 사진과 비교표로 나눈 뒤 렌더링 과정 8단계, 실시간 렌더와 오프라인 렌더, AI 생성 이미지와의 차이를 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/architecture-rendering-meaning.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가 | 디지트">
+<meta property="og:description" content="건축 렌더링의 뜻을 블렌더 매뉴얼과 국어사전 정의로 짚고, 투시도, 조감도, CG, 스케치, 사진과 비교표로 나눈 뒤 렌더링 과정 8단계, 실시간 렌더와 오프라인 렌더, AI 생성 이미지와의 차이를 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/architecture-rendering-meaning.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/architecture-rendering-meaning/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가", "description": "건축 렌더링의 뜻을 블렌더 매뉴얼과 국어사전 정의로 짚고, 투시도, 조감도, CG, 스케치, 사진과 비교표로 나눈 뒤 렌더링 과정 8단계, 실시간 렌더와 오프라인 렌더, AI 생성 이미지와의 차이를 정리했습니다.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "image": "https://digitart.kr/notes/img/architecture-rendering-meaning/og.jpg", "url": "https://digitart.kr/notes/architecture-rendering-meaning.html", "mainEntityOfPage": "https://digitart.kr/notes/architecture-rendering-meaning.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가", "item": "https://digitart.kr/notes/architecture-rendering-meaning.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "렌더링과 투시도는 같은 말인가요?", "acceptedAnswer": {"@type": "Answer", "text": "다른 말입니다. 투시도는 어떤 시점에서 본 모습을 평면에 나타낸 그림이라 손으로도 그리고, 렌더링은 3D 장면을 컴퓨터가 계산해 이미지로 만드는 과정입니다. 이 글에서는 컴퓨터로 계산한 투시도를 렌더링 투시도라고 부릅니다."}}, {"@type": "Question", "name": "CG와 렌더링은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "표준국어대사전은 CG를 컴퓨터로 데이터를 도형 형태로 바꾸어 그림으로 출력하는 방법으로 풉니다. 이 글은 이 풀이에 따라 CG를 넓은 말로, 렌더링을 그 안에서 3D 장면을 이미지로 계산하는 단계로 봅니다."}}, {"@type": "Question", "name": "조감도와 부감도는 다른 그림인가요?", "acceptedAnswer": {"@type": "Answer", "text": "표준국어대사전은 두 말을 같은 뜻으로 묶었습니다. 둘 다 높은 곳에서 내려다본 상태의 그림이나 지도입니다."}}, {"@type": "Question", "name": "실시간 렌더로 뽑은 이미지는 최종 투시도로 못 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓸 수 있습니다. 브이레이처럼 실시간과 오프라인을 한 흐름에 둔 프로그램도 있습니다. 다만 블렌더 매뉴얼처럼 화면 미리보기와 최종 렌더의 품질 설정이 다를 수 있으니, 패널에 넣을 한 장은 최종 렌더 설정으로 다시 뽑아 확인합니다."}}, {"@type": "Question", "name": "AI로 만든 건축 이미지도 렌더링이라고 부르나요?", "acceptedAnswer": {"@type": "Answer", "text": "블렌더 매뉴얼의 정의는 3D 장면에서 2D 이미지를 만드는 과정이고, AI 생성 이미지는 3D 장면의 형상, 재질, 빛을 계산하는 과정을 거치지 않습니다. 글과 참고 이미지를 받아 그린 생성 이미지라서, 형태를 지키려면 모델 캡처를 함께 넣습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="tools/index.html">설계 도구</a></div>
+  <div class="kicker"><i></i>설계 도구</div>
+  <h1>건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.27 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>렌더링은 3D 장면의 <strong>형상, 재질, 빛, 카메라</strong>를 계산해 2D 이미지 한 장으로 만드는 과정이고, 투시도와 조감도는 그 그림을 어디서 보느냐에 붙인 이름입니다.</li><li>CG는 사전에서 컴퓨터로 데이터를 그림으로 출력하는 방법이라 이 글은 렌더링을 그 안의 한 갈래로 보고, 스케치는 손으로 빨리 그린 간단한 그림, 사진은 <mark>실제 빛을 렌즈로 담은 영상</mark>입니다.</li><li>실시간 렌더는 화면을 돌리는 대로 바로 그리고 오프라인 렌더는 한 프레임에 <strong>몇 시간</strong>이 걸리기도 하며, AI 생성 이미지는 3D 장면 없이 글과 이미지를 받아 그립니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/architecture-rendering-meaning/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">건축 렌더링이란 무엇인가</a></li><li><a href="#s2">렌더링, 투시도, 조감도, CG, 스케치, 사진은 무엇이 다른가</a></li><li><a href="#s3">건축 렌더링은 어떤 순서로 만드나</a></li><li><a href="#s4">실시간 렌더와 오프라인 렌더는 무엇이 다른가</a></li><li><a href="#s5">렌더링과 AI 생성 이미지는 무엇이 다른가</a></li><li><a href="#s6">설계 단계마다 어떤 이미지를 쓰나</a></li><li><a href="#s7">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">건축 렌더링이란 무엇인가</h2>
+<p>건축 렌더링은 3D 모델로 만든 장면을 2D 이미지 한 장으로 계산해 내는 과정입니다. <a href="https://docs.blender.org/manual/en/latest/render/introduction.html">블렌더 공식 매뉴얼</a>은 렌더링을 "3차원 장면에서 2차원 이미지를 만드는 과정"⁠으로 정의하고, 그 이미지가 <mark>형상, 재질, 조명, 카메라 설정</mark>을 합쳐 정해진다고 적었습니다. 정지 이미지와 애니메이션 모두 렌더링으로 뽑습니다.</p>
+<p>국어사전의 뜻은 조금 다릅니다. <a href="https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=%EB%A0%8C%EB%8D%94%EB%A7%81">표준국어대사전</a>은 렌더링을 공업 분야 말로 올리고 "⁠아직 제품화되지 않고 계획 단계에 있는 공업 제품을, 누구나 그 외관을 이해할 수 있도록 실물 그대로 그린 완성 예상도"⁠라고 풀었습니다. 컴퓨터가 계산한 그림이든 손으로 그린 그림이든, 아직 없는 물건의 완성된 모습을 미리 보여 준다는 점은 같습니다.</p>
+<p>건축에서 렌더링을 하는 이유도 여기에 있습니다. <span class="nw">카오스⁠(Chaos)⁠의</span> <a href="https://www.chaos.com/3d-rendering-software">3D 렌더링 소프트웨어 설명</a>은 건축 렌더링 소프트웨어가 시공 전에 건물 설계를 눈으로 보게 해 주고, 클라이언트와의 소통을 돕고, 문제를 일찍 찾게 한다고 적었습니다. 같은 페이지는 형태와 색, 재료를 확정하기 전에 여러 번 바꿔 볼 수 있다는 점도 장점으로 들었습니다. 설계 수업의 중간 크리틱에서 쓰는 이미지와 공모전 패널의 대표 이미지가 모두 이 쓰임에 들어갑니다.</p>
+<p>건축 현장에서는 같은 영어 단어가 전혀 다른 뜻으로도 쓰입니다. <a href="https://dictionary.cambridge.org/dictionary/english/rendering">케임브리지 사전</a>은 rendering의 뜻 가운데 하나로 "⁠벽에 바른 회반죽이나 시멘트 층"⁠을 건축 전문어로 올렸습니다. 그래서 외벽 마감을 다루는 영어 글의 rendering은 이미지가 아니라 <u class="nw">벽에 바른 미장 층</u>을 뜻할 수 있습니다.</p>
+<div class="stats"><div><b>2D</b><span>렌더링이 내놓는 결과, 이미지와 영상</span></div><div><b>4가지</b><span>렌더 결과를 정하는 것, 형상, 재질, 빛, 카메라</span></div></div>
+
+<h2 id="s2">렌더링, 투시도, 조감도, CG, 스케치, 사진은 무엇이 다른가</h2>
+<p>이 글은 여섯 말을 두 축으로 나눠 봅니다. 사전 풀이에서 투시도와 조감도는 <mark class="nw">어디서 본 모습인지</mark>를 담은 그림이고, 렌더링, CG, 스케치, 사진은 무엇으로 만드는지가 뜻의 중심입니다. 두 축을 겹치면 "⁠렌더링 투시도", "⁠손스케치 조감도"⁠처럼 부를 수 있습니다. 아래 표의 정의 칸은 사전과 공식 문서에서 옮겼고, 만드는 방법과 가리키는 축 칸은 이 글의 정리입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>용어</th>
+<th>사전, 공식 문서의 정의</th>
+<th>만드는 방법⁠(이 글의 정리)</th>
+<th>가리키는 축⁠(이 글의 정리)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">렌더링</td>
+<td>3D 장면에서 2D 이미지를 만드는 과정⁠(블렌더)</td>
+<td>컴퓨터가 빛과 재질을 계산</td>
+<td class="nw">방법</td>
+</tr>
+<tr>
+<td class="nw">투시도</td>
+<td>어떤 시점에서 본 물체의 형태를 평면상에 나타낸 그림</td>
+<td class="nw">손, 컴퓨터 모두</td>
+<td class="nw">시점</td>
+</tr>
+<tr>
+<td class="nw">조감도</td>
+<td>높은 곳에서 내려다본 상태의 그림이나 지도, 같은 말 부감도</td>
+<td>손, 컴퓨터, 항공 사진</td>
+<td class="nw">시점</td>
+</tr>
+<tr>
+<td class="nw">CG</td>
+<td>컴퓨터로 데이터를 도형 형태로 바꾸어 그림으로 출력하는 방법</td>
+<td class="nw">컴퓨터</td>
+<td class="nw">방법 전체</td>
+</tr>
+<tr>
+<td class="nw">스케치</td>
+<td>세부가 많지 않은, 간단하고 빨리 그린 그림⁠(케임브리지)</td>
+<td class="nw">손 또는 태블릿</td>
+<td class="nw">방법</td>
+</tr>
+<tr>
+<td class="nw">사진</td>
+<td>물체의 형상을 감광막 위에 나타나도록 찍은 영상</td>
+<td>렌즈로 실제 빛을 담음</td>
+<td class="nw">방법</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/architecture-rendering-meaning/fig_terms_axes.jpg" target="_blank" rel="noopener"><img src="img/architecture-rendering-meaning/fig_terms_axes.jpg" alt="여섯 용어를 가로는 만드는 방법, 세로는 보는 자리로 놓으면 렌더링 투시도, 손스케치 조감도처럼 겹치는 칸이 생깁니다." loading="lazy" width="2400" height="1350"></a><figcaption>여섯 용어를 가로는 만드는 방법, 세로는 보는 자리로 놓으면 렌더링 투시도, 손스케치 조감도처럼 겹치는 칸이 생깁니다.</figcaption></figure>
+<p>표준국어대사전은 투시도를 미술 용어로, 조감도는 높은 곳에서 내려다본 그림이나 지도로 풀었고, 조감도와 부감도를 같은 말로 묶었습니다. CG는 같은 사전에 "⁠시지"⁠라는 표제어로 올라 있고, 뜻풀이가 컴퓨터 그래픽스와 같습니다. 사전은 컴퓨터 그래픽스가 "⁠주로 캐드나 애니메이션 작성 따위에 이용"⁠된다고 덧붙였습니다. 이 글은 이 풀이에 따라 렌더링을 CG 안에 들어가는 한 갈래로 봅니다.</p>
+<blockquote class="call">
+<p>투시도와 조감도는 보는 자리의 이름이고, 렌더링은 만드는 방법의 이름입니다.</p>
+</blockquote>
+<p>사진은 나머지와 출발점이 다릅니다. 사전 풀이처럼 실제 물체에서 오는 빛을 렌즈로 모아 담기 때문에, 지어진 건물이 있어야 찍을 수 있습니다. 렌더링과 스케치는 아직 없는 건물도 그릴 수 있습니다. 조감도를 높은 데서 찍은 항공 사진으로 만들 수 있는 것도 같은 이유로, 대지와 주변 건물이 이미 있을 때만 가능합니다. 카메라 높이에 따라 눈높이 투시도, 드론뷰, 조감도가 어떻게 나뉘는지는 <a href="nanobanana-aerial-view-prompt.html">나노바나나 건축 조감도 프롬프트</a>에, 소점으로 투시도를 손으로 그리는 법은 <a href="perspective-drawing-vanishing-points.html">투시도 그리는 법</a>에 따로 정리했습니다.</p>
+<h2 id="s3">건축 렌더링은 어떤 순서로 만드나</h2>
+<p>카오스의 설명을 따르면 렌더링은 모델을 불러와 이미지로 내보내기까지 8단계를 거칩니다. 카오스의 같은 페이지는 순서를 모델 가져오기, 장면 구성, 재질 지정, 조명과 셰이딩, 카메라 설정, 렌더링, 후보정, 출력으로 나눴습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>단계</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">모델 가져오기</td>
+<td>모델링 프로그램에서 만든 3D 모델을 불러옴</td>
+</tr>
+<tr>
+<td class="nw">2</td>
+<td class="nw">장면 구성</td>
+<td>모델을 가상의 대지와 환경 안에 놓음</td>
+</tr>
+<tr>
+<td class="nw">3</td>
+<td class="nw">재질 지정</td>
+<td>표면마다 콘크리트, 유리, 목재 같은 성질을 줌</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">조명</td>
+<td>해, 하늘, 실내등의 위치와 세기를 정함</td>
+</tr>
+<tr>
+<td class="nw">5</td>
+<td class="nw">카메라</td>
+<td>위치, 각도, 초점거리로 구도를 정함</td>
+</tr>
+<tr>
+<td class="nw">6</td>
+<td class="nw">렌더링</td>
+<td>CPU나 그래픽카드의 계산으로 빛을 흉내 내 이미지나 애니메이션을 만듦</td>
+</tr>
+<tr>
+<td class="nw">7</td>
+<td class="nw">후보정</td>
+<td>색, 피사계 심도 같은 효과를 다듬음</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">출력</td>
+<td>고해상도 이미지, 영상, VR 경험으로 내보냄</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/architecture-rendering-meaning/fig_steps.jpg" target="_blank" rel="noopener"><img src="img/architecture-rendering-meaning/fig_steps.jpg" alt="모델을 가져와 출력하기까지 8단계입니다. 노란 칸 6번이 컴퓨터가 빛을 계산하는 단계입니다." loading="lazy" width="2400" height="1350"></a><figcaption>모델을 가져와 출력하기까지 8단계입니다. 노란 칸 6번이 컴퓨터가 빛을 계산하는 단계입니다.</figcaption></figure>
+<p>투시도인지 조감도인지는 5번 카메라 단계에서 정해집니다. 같은 모델과 재질, 빛을 두고 카메라만 높이 올리면 조감도가 됩니다. 블렌더 매뉴얼도 렌더 이미지의 모습을 정하는 요소로 카메라, 조명, 재질, 월드 환경을 차례로 들고, 카메라가 시점과 화면 구성, 원근을 정하며 초점거리와 피사계 심도까지 맡는다고 적었습니다. 카오스 설명은 렌더링 소프트웨어가 "⁠가상의 카메라처럼" 빛과 재질, 질감을 흉내 내 결과를 만든다고 적었습니다.</p>
+<p>6번 단계 결과물이 이미지 한 장으로 끝나지는 않습니다. 블렌더 매뉴얼은 렌더링이 깊이, 표면 법선, 개체 마스크 같은 <mark class="nw">추가 이미지 데이터</mark>를 함께 뽑아 합성 단계에서 쓸 수 있다고 적었습니다. 매뉴얼은 이런 렌더 패스가 합성 단계에서 렌더의 요소를 하나씩 따로 조정하게 해 준다고 설명합니다. 블렌더에는 <span class="nw">프리스타일⁠(Freestyle)⁠이라는</span> 선 렌더 기능도 있어, 형상에서 외곽선을 뽑아 건축 도면풍 그림을 만들 수 있다고 매뉴얼에 나옵니다.</p>
+<h2 id="s4">실시간 렌더와 오프라인 렌더는 무엇이 다른가</h2>
+<p>실시간 렌더는 장면을 돌리고 고치는 그 순간 이미지를 바로 다시 그리는 방식이고, 오프라인 렌더는 계산을 걸어 두고 결과가 나올 때까지 기다리는 방식입니다. 카오스의 <a href="https://www.chaos.com/real-time-rendering">실시간 렌더링 설명</a>은 실시간 렌더가 렌더 대기열 없이 즉시 이미지를 만든다고 하면서, 전통적인 오프라인 렌더는 <mark class="nw">한 프레임에 몇 시간</mark>이 걸리기도 한다고 비교했습니다.</p>
+<p>블렌더는 두 방식을 엔진 이름으로 나눠 둡니다. 매뉴얼에 따르면 <span class="nw">이브이⁠(EEVEE)⁠는</span> 빠르고 상호작용하는 렌더를 위한 실시간 엔진으로 래스터화 같은 기법으로 빛과 반사를 근사하고, <span class="nw">사이클스⁠(Cycles)⁠는</span> 빛이 표면과 재질에 닿는 움직임을 흉내 내는 물리 기반 패스 트레이싱 엔진이라 사실적인 이미지와 정확한 간접광에 쓰입니다. 모델링과 배치를 볼 때 쓰는 <span class="nw">워크벤치⁠(Workbench)</span> 엔진은 빛과 재질보다 형상이 잘 보이게 하는 데 맞춰져 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>실시간 렌더</th>
+<th>오프라인 렌더</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">기다리는 시간</td>
+<td>거의 없음, 돌리는 대로 보임</td>
+<td>한 장이나 한 프레임마다 기다림</td>
+</tr>
+<tr>
+<td class="nw">빛 계산</td>
+<td>근사 기법을 섞어 속도를 냄</td>
+<td>빛의 경로를 따라가며 계산</td>
+</tr>
+<tr>
+<td>블렌더 엔진⁠(이 글의 대응)</td>
+<td class="nw">이브이</td>
+<td class="nw">사이클스</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/architecture-rendering-meaning/fig_realtime_offline.jpg" target="_blank" rel="noopener"><img src="img/architecture-rendering-meaning/fig_realtime_offline.jpg" alt="실시간 렌더는 모델을 고치는 순간 화면이 따라오고, 오프라인 렌더는 계산을 걸어 두고 기다린 뒤 한 장을 받습니다." loading="lazy" width="2400" height="1350"></a><figcaption>실시간 렌더는 모델을 고치는 순간 화면이 따라오고, 오프라인 렌더는 계산을 걸어 두고 기다린 뒤 한 장을 받습니다.</figcaption></figure>
+<p>두 방식의 경계는 흐려지고 있습니다. 카오스 <a href="https://www.chaos.com/vray">브이레이 소개 페이지</a>는 브이레이를 "⁠실시간과 오프라인 렌더를 한 작업 흐름에" 담은 프로그램으로 소개하고, CPU, GPU, 둘을 섞은 방식 가운데 고를 수 있다고 적었습니다. <a href="https://www.chaos.com/enscape">엔스케이프 소개 페이지</a>는 레빗, 스케치업, 라이노, 아키캐드, 벡터웍스 안에서 바뀐 것을 바로 본다고 적었습니다. 블렌더 매뉴얼도 뷰포트 렌더가 반응 속도를 지키려고 최종 렌더와 다른 품질이나 샘플 설정을 쓸 수 있다고 적었습니다. <u>화면에서 본 것과 최종 렌더가 조금 다를 수 있다</u>는 뜻입니다. 프로그램별 가격, 무료 조건, 그래픽카드 사양은 <a href="architecture-render-software-compare.html">건축 렌더링 프로그램 비교</a>에 따로 모았습니다.</p>
+<h2 id="s5">렌더링과 AI 생성 이미지는 무엇이 다른가</h2>
+<p>전통 렌더는 3D 장면을 받아 빛을 계산하고, AI 생성 이미지는 3D 장면 없이 글과 이미지를 받아 그림을 만듭니다. 구글의 <a href="https://aistudio.google.com/docs/image-generation">나노바나나 이미지 생성 문서</a>는 제미나이가 글, 이미지, 영상 또는 그 조합을 받아 대화하듯 이미지를 만들고 고친다고 소개합니다. 입력에 형상, 재질, 카메라 값이 따로 들어가지 않습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>비교</th>
+<th>전통 렌더</th>
+<th>AI 생성 이미지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">받는 것</td>
+<td>3D 모델, 재질, 빛, 카메라</td>
+<td class="nw">글, 참고 이미지</td>
+</tr>
+<tr>
+<td class="nw">형태를 정하는 것</td>
+<td class="nw">모델</td>
+<td class="nw">문장과 올린 그림</td>
+</tr>
+<tr>
+<td class="nw">시점 바꾸기</td>
+<td>카메라를 옮겨 다시 렌더</td>
+<td>문장을 바꿔 다시 생성</td>
+</tr>
+<tr>
+<td class="nw">표시</td>
+<td>프로그램 설정에 따름</td>
+<td>나노바나나는 모든 결과에 SynthID 워터마크</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig dia"><a class="dz" href="img/architecture-rendering-meaning/fig_render_vs_ai.jpg" target="_blank" rel="noopener"><img src="img/architecture-rendering-meaning/fig_render_vs_ai.jpg" alt="전통 렌더는 모델에서 출발해 이미지와 데이터를 함께 내고, AI 생성은 문장과 참고 그림에서 출발해 이미지를 냅니다." loading="lazy" width="2400" height="1350"></a><figcaption>전통 렌더는 모델에서 출발해 이미지와 데이터를 함께 내고, AI 생성은 문장과 참고 그림에서 출발해 이미지를 냅니다.</figcaption></figure>
+<p>차이는 고칠 때 드러납니다. 렌더는 모델에서 창 하나를 지우고 다시 돌리면 그 창만 빠집니다. AI 생성은 같은 문서의 이미지 편집 설명처럼 이미지를 넣고 문장으로 요소를 더하거나 빼거나 바꾸는 방식이라, 고칠 내용을 문장으로 적어 지시합니다. 같은 문서는 생성된 모든 이미지에 구글의 <mark class="nw">SynthID 워터마크</mark>가 들어간다고 적었습니다.</p>
+<blockquote class="call">
+<p>AI 이미지는 3D 장면 없이 그린 그림이라, 형태를 지키려면 모델 캡처를 함께 넣습니다.</p>
+</blockquote>
+<p>두 방식을 이어 쓸 수도 있습니다. 라이노나 스케치업 렌더를 AI에 넣어 빛과 주변만 바꾸는 순서는 <a href="sketchup-to-ai-render.html">스케치업 캡처를 AI 투시도로 바꿀 때 프롬프트 쓰는 순서</a>에, 입력 방식별 AI 도구 비교는 <a href="ai-architecture-render-tools.html">AI 건축 렌더링 도구 비교</a>에 정리했습니다. 평면도와 손스케치를 입체 이미지로 바꾸는 과정은 전자책 「<a href="../ebooks/ai-visualization-masterclass.html">[나노바나나] AI 시각화 마스터 클래스</a>」 7장에서 다룹니다.</p>
+<h2 id="s6">설계 단계마다 어떤 이미지를 쓰나</h2>
+<p>아래는 이 글의 정리입니다. 기준은 지금 정해진 것이 얼마나 많은지입니다. 형태가 정해지지 않은 초기에는 스케치와 AI 생성 이미지로 방향을 넓게 보고, 모델이 생긴 뒤에는 실시간 렌더로 고치며 확인하고, 마지막 한 장은 오프라인 렌더로 뽑는 흐름입니다. 건물이 지어진 뒤에는 사진이 그 자리를 넘겨받습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>정해진 것</th>
+<th>맞는 이미지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">아이디어</td>
+<td class="nw">컨셉, 대략의 매스</td>
+<td>손스케치, AI 생성 이미지</td>
+</tr>
+<tr>
+<td class="nw">설계 검토</td>
+<td class="nw">3D 모델</td>
+<td class="nw">실시간 렌더</td>
+</tr>
+<tr>
+<td class="nw">발표, 공모전 패널</td>
+<td class="nw">모델, 재질, 빛</td>
+<td>오프라인 렌더, 필요하면 AI 후보정</td>
+</tr>
+<tr>
+<td class="nw">준공 뒤</td>
+<td class="nw">실제 건물</td>
+<td class="nw">건축 사진</td>
+</tr>
+</tbody>
+</table></div>
+<p>패널에 넣을 이미지라면 출력 크기도 함께 봅니다. A1 패널에 필요한 픽셀 수는 <a href="ai-render-resolution-print.html">AI 렌더 이미지 해상도</a>에 계산해 두었습니다.</p>
+<h2 id="s7">자주 묻는 질문</h2>
+<p><strong>렌더링과 투시도는 같은 말인가요?</strong>
+다른 말입니다. 투시도는 어떤 시점에서 본 모습을 평면에 나타낸 그림이라 손으로도 그리고, 렌더링은 3D 장면을 컴퓨터가 계산해 이미지로 만드는 과정입니다. 이 글에서는 컴퓨터로 계산한 투시도를 렌더링 투시도라고 부릅니다.</p>
+<p><strong>CG와 렌더링은 어떻게 다른가요?</strong>
+표준국어대사전은 CG를 컴퓨터로 데이터를 도형 형태로 바꾸어 그림으로 출력하는 방법으로 풉니다. 이 글은 이 풀이에 따라 CG를 넓은 말로, 렌더링을 그 안에서 3D 장면을 이미지로 계산하는 단계로 봅니다.</p>
+<p><strong>조감도와 부감도는 다른 그림인가요?</strong>
+표준국어대사전은 두 말을 같은 뜻으로 묶었습니다. 둘 다 높은 곳에서 내려다본 상태의 그림이나 지도입니다.</p>
+<p><strong>실시간 렌더로 뽑은 이미지는 최종 투시도로 못 쓰나요?</strong>
+쓸 수 있습니다. 브이레이처럼 실시간과 오프라인을 한 흐름에 둔 프로그램도 있습니다. 다만 블렌더 매뉴얼처럼 화면 미리보기와 최종 렌더의 품질 설정이 다를 수 있으니, 패널에 넣을 한 장은 최종 렌더 설정으로 다시 뽑아 확인합니다.</p>
+<p><strong>AI로 만든 건축 이미지도 렌더링이라고 부르나요?</strong>
+블렌더 매뉴얼의 정의는 3D 장면에서 2D 이미지를 만드는 과정이고, AI 생성 이미지는 3D 장면의 형상, 재질, 빛을 계산하는 과정을 거치지 않습니다. 글과 참고 이미지를 받아 그린 생성 이미지라서, 형태를 지키려면 모델 캡처를 함께 넣습니다.</p>
+<p>이 글의 정의와 설명은 2026년 12월 13일에 연 블렌더 공식 매뉴얼, 카오스 공식 페이지, 구글 제미나이 이미지 생성 문서, 표준국어대사전, 케임브리지 사전 기준입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/ai-visualization-masterclass.html"><img src="../ebooks/img/ai-visualization-masterclass/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[나노바나나] AI 시각화 마스터 클래스</b><p>나노바나나 Flash와 Pro로 건축 이미지를 만드는 방법을 모델 고르기와 문장형 프롬프트부터 매스 스터디, 대화형 편집, 서치 그라운딩, 평면도의 3D 전환까지 7챕터 43강, 125쪽에 정리한 건축 AI 시각화 전자책입니다.</p><a class="gbtn" href="../ebooks/ai-visualization-masterclass.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="rhino-make2d-drawings.html"><img src="img/rhino-make2d-drawings/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 Make2D로 평면, 입면, 단면 도면을 뽑는 순서</span></a><a href="corner-cut-setback.html"><img src="img/corner-cut-setback/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>가각전제 3m는 어디서 어디까지인가, 잘린 변은 4.24m</span></a><a href="cantilever-slab-thickness.html"><img src="img/cantilever-slab-thickness/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>캔틸레버 슬래브 1.5m와 4.2m 방의 바닥 두께가 같다</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

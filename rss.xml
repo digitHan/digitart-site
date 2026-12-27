@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>AI 조경 시안, 마당과 정원 사진 한 장으로 조경 계획 이미지 만드는 법</title>
+    <link>https://digitart.kr/notes/ai-landscape-garden-mockup.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/ai-landscape-garden-mockup.html</guid>
+    <description>마당, 정원, 옥상 사진 한 장으로 잔디와 데크, 자갈 바닥을 바꾸고 교목, 관목, 지피식물을 차례로 넣고 계절까지 바꾸는 AI 조경 시안 프롬프트를 정리했습니다. 건물과 담장을 지키는 문장, 식물 이름 정확도의 한계, 옥상 정원 흙 깊이 기준도 함께 담았습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/ai-landscape-garden-mockup/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건폐율과 용적률은 어떻게 계산하나, 연면적에 들어가는 면적과 빠지는 면적</title>
+    <link>https://digitart.kr/notes/floor-area-ratio-coverage.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/floor-area-ratio-coverage.html</guid>
+    <description>건폐율은 건축면적을, 용적률은 연면적을 대지면적으로 나눈 비율입니다. 용도지역별 상한(국토계획법 시행령 제84조, 제85조)과 서울 조례 숫자, 용적률을 셀 때 연면적에서 빠지는 지하층과 부속 주차 면적까지 건축법 시행령 제119조로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/floor-area-ratio-coverage/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나</title>
+    <link>https://digitart.kr/notes/grasshopper-data-tree.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/grasshopper-data-tree.html</guid>
+    <description>그래스호퍼 데이터 트리는 경로(path)가 붙은 리스트 여러 개를 담는 구조입니다. 경로 읽는 법, 트리끼리 짝지어지는 규칙, 리스트가 꼬이는 이유와 Graft, Flatten, Simplify, Path Mapper를 쓰는 때를 맥닐 공식 문서와 그래스호퍼 프라이머로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/grasshopper-data-tree/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>발코니 확장과 서비스면적, 건축법상 발코니 기준 1.5m는 어디서 재나</title>
+    <link>https://digitart.kr/notes/balcony-extension-rules.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/balcony-extension-rules.html</guid>
+    <description>발코니는 외벽 중심선에서 1.5m까지는 바닥면적에 들어가지 않고, 넘는 부분만 들어갑니다. 건축법 시행령 제2조 제14호, 제119조, 제46조 제4항과 발코니 고시로 확장 절차, 대피공간, 방화판, 단열 기준을 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/balcony-extension-rules/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나</title>
+    <link>https://digitart.kr/notes/nanobanana-interior-materials-prompt.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/nanobanana-interior-materials-prompt.html</guid>
+    <description>나노바나나로 실내 이미지를 만들 때 바닥, 벽, 천장, 가구 소재를 면마다 어떤 말로 적는지, 무광과 유광 같은 광택과 질감, 반사는 어떻게 쓰는지, 재료 샘플 사진을 넣을 때 역할을 어떻게 나누는지 구글 공식 문서의 예문과 함께 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/nanobanana-interior-materials-prompt/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>공동주택 계단 법규, 주택건설기준과 건축법 중 무엇을 따르나</title>
     <link>https://digitart.kr/notes/apartment-stair-rules.html</link>

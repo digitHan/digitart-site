@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나 | 디지트</title>
+<meta name="description" content="그래스호퍼 데이터 트리는 경로(path)가 붙은 리스트 여러 개를 담는 구조입니다. 경로 읽는 법, 트리끼리 짝지어지는 규칙, 리스트가 꼬이는 이유와 Graft, Flatten, Simplify, Path Mapper를 쓰는 때를 맥닐 공식 문서와 그래스호퍼 프라이머로 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/grasshopper-data-tree.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나 | 디지트">
+<meta property="og:description" content="그래스호퍼 데이터 트리는 경로(path)가 붙은 리스트 여러 개를 담는 구조입니다. 경로 읽는 법, 트리끼리 짝지어지는 규칙, 리스트가 꼬이는 이유와 Graft, Flatten, Simplify, Path Mapper를 쓰는 때를 맥닐 공식 문서와 그래스호퍼 프라이머로 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/grasshopper-data-tree.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/grasshopper-data-tree/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나", "description": "그래스호퍼 데이터 트리는 경로(path)가 붙은 리스트 여러 개를 담는 구조입니다. 경로 읽는 법, 트리끼리 짝지어지는 규칙, 리스트가 꼬이는 이유와 Graft, Flatten, Simplify, Path Mapper를 쓰는 때를 맥닐 공식 문서와 그래스호퍼 프라이머로 정리했습니다.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://digitart.kr/notes/img/grasshopper-data-tree/og.jpg", "url": "https://digitart.kr/notes/grasshopper-data-tree.html", "mainEntityOfPage": "https://digitart.kr/notes/grasshopper-data-tree.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나", "item": "https://digitart.kr/notes/grasshopper-data-tree.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Graft와 Flatten은 서로 반대인가요?", "acceptedAnswer": {"@type": "Answer", "text": "방향은 반대지만 서로를 되돌리지는 않습니다. Flatten은 가지 정보를 모두 지우고 값을 리스트 하나에 이어 붙이고, Graft는 값마다 새 가지를 만듭니다. Flatten 한 트리를 Graft 하면 값마다 가지가 하나씩 생길 뿐, 지워진 원래 가지 구조로 돌아가지는 않습니다."}}, {"@type": "Question", "name": "Simplify를 습관처럼 켜 두어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "루텐 문서는 입력이 바뀌어도 트리 모양이 흔들리지 않도록 0을 일부러 남긴다고 설명하고, 특정 모양에 기대는 컴포넌트는 그 모양이 바뀌면 제대로 동작하지 않는다고 적었습니다. 그래서 Simplify는 경로 깊이가 맞지 않는 곳에만 골라 쓰는 편이 안전합니다."}}, {"@type": "Question", "name": "Flip Matrix가 오류를 냅니다.", "acceptedAnswer": {"@type": "Answer", "text": "Essential Algorithms 3장은 가지 깊이가 서로 다른 트리는 뒤집을 논리적인 방법이 없어 Flip이 실패한다고 설명합니다. Param Viewer로 경로를 펼쳐 깊이가 다른 가지가 섞였는지 먼저 봅니다. 가지마다 값 개수만 다르면 뒤집히지만 일부 가지에 null이 들어갑니다."}}, {"@type": "Question", "name": "트리 구조를 손으로 직접 입력할 수도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Essential Algorithms 3장은 어떤 파라미터 안에서도 데이터와 트리 구조를 직접 정할 수 있다고 설명합니다. 다만 한 번 정하면 바꾸기 어려워 상수처럼 고정된 입력에 맞는 방법이라고 적었습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="tools/index.html">설계 도구</a></div>
+  <div class="kicker"><i></i>설계 도구</div>
+  <h1>그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.28 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>데이터 트리는 <strong>경로가 붙은 리스트들의 모음</strong>입니다. 그래스호퍼 안에서는 아이템 하나도, 리스트 하나도 가지 하나짜리 트리이고, {0;2}[3]⁠은 경로 {0;2} 가지의 네 번째 값입니다.</li><li>리스트가 꼬이는 까닭은 컴포넌트가 <mark>가지 순서대로 짝을 짓고, 모자라면 마지막 가지와 마지막 값을 되풀이</mark>하기 때문입니다. 커브마다 다른 값을 주려면 값 리스트를 Graft 해 가지 수를 맞춥니다.</li><li>Graft는 값마다 가지를 하나씩, Flatten은 모든 가지를 리스트 하나로 합치고, Simplify는 겹친 가지를 지워 늘어난 경로를 정리합니다. 셋으로 안 되는 재배치는 <strong>Path Mapper</strong>로 경로를 직접 고쳐 씁니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/grasshopper-data-tree/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">그래스호퍼 데이터 트리란 무엇인가</a></li><li><a href="#s2">경로 {0;2}[3]⁠은 어떻게 읽나</a></li><li><a href="#s3">경로에 0이 왜 자꾸 붙나</a></li><li><a href="#s4">리스트는 왜 꼬이나, 트리끼리 짝짓는 규칙</a></li><li><a href="#s5">Graft, Flatten, Simplify는 언제 쓰나</a></li><li><a href="#s6">Path Mapper는 언제 쓰나</a></li><li><a href="#s7">트리가 꼬였을 때 무엇부터 보나</a></li><li><a href="#s8">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">그래스호퍼 데이터 트리란 무엇인가</h2>
+<p>데이터 트리는 <mark><span class="nw">경로⁠(path)⁠라는</span> 이름이 붙은 리스트 여러 개를 순서대로 담은 구조</mark>입니다. <span class="nw">그래스호퍼⁠(Grasshopper)⁠를</span> 만든 데이비드 <span class="nw">루텐⁠(David Rutten)⁠은</span> <span class="nw">맥닐⁠(McNeel)</span> 개발자 문서 The Why and How of Data Trees에서 "A data tree is an ordered collection of lists."⁠라고 정의하고, 한 트리 안의 두 리스트는 같은 경로를 가질 수 없다고 적었습니다. 경로는 리스트의 주소이고, 대괄호 번호는 리스트 안 값의 주소입니다.</p>
+<p>그래스호퍼에는 데이터를 담는 방식이 트리 하나뿐입니다. 맥닐 개발자 사이트의 안내서 Essential Algorithms and Data Structures for Grasshopper 3장은 아이템 하나를 가지 하나에 값 하나인 트리로, 리스트를 가지 하나에 값 여러 개인 트리로 설명합니다. 아이템, 리스트, 트리는 가지 수와 깊이만 다른 같은 구조로 봐야 합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>가지 수</th>
+<th>가지 안 값</th>
+<th>흔히 생기는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">아이템</td>
+<td class="nw">1</td>
+<td class="nw">1개</td>
+<td class="nw">숫자 슬라이더 하나</td>
+</tr>
+<tr>
+<td class="nw">리스트</td>
+<td class="nw">1</td>
+<td class="nw">여러 개</td>
+<td>커브 1개를 Divide Curve로 나눈 점</td>
+</tr>
+<tr>
+<td class="nw">트리</td>
+<td class="nw">여러 개</td>
+<td class="nw">가지마다 여러 개</td>
+<td>커브 여러 개를 Divide Curve로 나눈 점</td>
+</tr>
+</tbody>
+</table></div>
+<p>트리는 일부러 만들지 않아도 생깁니다. 그래스호퍼 프라이머⁠(Grasshopper Primer)⁠의 예에서 커브 10개를 10구간씩 나누면 가지 10개에 점이 11개씩 담기고, 가지 하나가 커브 하나에 대응합니다. 리스트 번호와 매칭 기본기는 <a href="grasshopper-self-study-order.html">그래스호퍼 독학 순서</a>에 정리했고, 이 글은 트리가 결과를 꼬이게 만드는 지점을 다룹니다.</p>
+<h2 id="s2">경로 {0;2}[3]⁠은 어떻게 읽나</h2>
+<p>경로는 중괄호 안에 세미콜론으로 나눈 0 이상의 정수이고, 뒤에 붙는 대괄호 숫자가 가지 안 번호입니다. {0;2}[3]⁠은 경로 {0;2} 가지의 번호 3, 곧 네 번째 값입니다. 경로 숫자와 번호 모두 0부터 셉니다.</p>
+<p>경로의 숫자 하나하나는 데이터가 거쳐 온 단계의 기록입니다. 루텐 문서의 예는 박스, 닫힌 원기둥, 삼각기둥 폴리서피스 3개를 면으로 분해하고⁠(면 6개, 3개, 5개), 면마다 아이소커브를 그린 뒤, 아이소커브를 같은 간격의 점으로 나누는 정의입니다. 이때 세 번째 폴리서피스의 다섯 번째 면, 그 면의 일곱 번째 아이소커브 위 열한 번째 점은 {2;4;6}⁠[10]⁠으로 적습니다. <mark>가장 오래된 단계가 맨 앞</mark>에 오고, 뒤로 갈수록 최근 단계입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-data-tree/fig_path.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-data-tree/fig_path.jpg" alt="경로의 숫자 하나하나는 폴리서피스, 면, 아이소커브, 점으로 내려온 단계의 기록입니다" loading="lazy" width="2400" height="1350"></a><figcaption>경로의 숫자 하나하나는 폴리서피스, 면, 아이소커브, 점으로 내려온 단계의 기록입니다</figcaption></figure>
+<p>이 기록이 있어야 원하는 묶음을 골라낼 수 있습니다. 루텐은 점을 한 리스트에 모두 넣으면 쓸모가 없고, 두 번째 폴리서피스의 점만, 또는 폴리서피스마다 첫 면의 점만 고를 수 있어야 한다고 설명합니다. 같은 문서는 경로를 생물 분류에 견주어 {2;4;4}⁠와 {2;4;6}⁠이 {2;3;5}⁠보다 가까운 사이라고 적었습니다.</p>
+<blockquote class="call">
+<p>경로는 앞에서부터 읽고, 앞자리가 많이 같을수록 같은 부모에서 나온 가까운 가지입니다.</p>
+</blockquote>
+<h2 id="s3">경로에 0이 왜 자꾸 붙나</h2>
+<p>컴포넌트를 거칠 때마다 경로가 길어지고 0이 늘어나는 것은 그래스호퍼가 일부러 그렇게 만든 동작입니다. 루텐 문서는 값 하나로 리스트를 만드는 종류의 컴포넌트가 실제로 리스트를 하나만 내보내더라도 <mark>모든 경로에 정수 하나를 덧붙인다</mark>고 설명합니다. 나중에 입력이 바뀌어 리스트가 여러 개 나올 때 리스트가 엉키지 않게 하려는 것이고, 문서의 표현으로는 경제성보다 일관성을 택한 결과입니다.</p>
+<div class="stats"><div><b>{0;0;0;0;0}</b><span>루텐 문서가 든 0이 줄줄이 붙은 경로</span></div><div><b>{0;0}</b><span>같은 구분을 담는 짧은 경로</span></div></div>
+
+<p>Essential Algorithms 3장의 루버 예제가 이 흐름을 그대로 보여 줍니다. 커브 하나를 나누면 경로 앞에 0이 붙은 점 11개 리스트가 되고, 점마다 세운 수직선을 다시 나누면 또 0이 붙어 가지 11개, 가지마다 점 6개인 트리가 됩니다. 점에서 선을 세우는 것처럼 값 하나로 값 하나를 만드는 단계에서는 경로가 늘지 않습니다.</p>
+<h2 id="s4">리스트는 왜 꼬이나, 트리끼리 짝짓는 규칙</h2>
+<p>리스트가 꼬이는 원인은 대부분 <strong>짝짓기 규칙</strong>입니다. 입력 두 개의 구조가 다르면 컴포넌트는 가지 순서대로 짝을 짓고, 가지가 모자란 쪽은 마지막 가지를, 값이 모자란 가지는 마지막 값을 되풀이합니다. Essential Algorithms 3장이 정리한 기본 경우는 다음과 같습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>입력 조합</th>
+<th>그래스호퍼가 하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">아이템과 트리</td>
+<td>아이템을 트리의 모든 값에 되풀이, 결과는 트리와 같은 구조</td>
+</tr>
+<tr>
+<td class="nw">짧은 리스트와 트리</td>
+<td>리스트를 가지마다 통째로 되풀이, 모자라면 리스트 마지막 값 반복</td>
+</tr>
+<tr>
+<td class="nw">긴 리스트와 트리</td>
+<td>가지마다 마지막 값을 반복해 리스트 길이에 맞춤, 결과 구조가 바뀜</td>
+</tr>
+<tr>
+<td class="nw">트리와 트리</td>
+<td>가지끼리 순서대로, 가지가 적은 쪽은 마지막 가지 반복</td>
+</tr>
+</tbody>
+</table></div>
+<p>리스트끼리는 맥닐 위키의 Data Stream Matching 문서와 그래스호퍼 API 설명이 기본값이라고 밝힌 Longest List로 짝지어지고, 트리는 같은 원리를 가지 단위로 한 번 더 적용합니다.</p>
+<p>흔히 꼬이는 장면은 이렇습니다. 열린 커브 3개를 3구간씩 나누면 가지 3개에 점이 4개씩 생깁니다. 여기에 높이 1, 2, 3을 담은 리스트로 점을 위로 옮기면, 짧은 리스트와 트리 규칙에 따라 리스트가 가지마다 되풀이됩니다. 그래서 커브마다 높이가 하나씩 정해지지 않고, 커브 안의 점 4개가 1, 2, 3, 3으로 계단처럼 올라갑니다. 높이 리스트를 <mark>Graft 하면 가지 3개에 값 1개씩인 트리</mark>가 되고, 트리와 트리 규칙으로 가지끼리 짝지어져 첫 커브의 점은 모두 1, 둘째는 2, 셋째는 3만큼 올라갑니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-data-tree/fig_matching.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-data-tree/fig_matching.jpg" alt="같은 높이 리스트도 Graft 여부에 따라 점과 짝지어지는 방식이 달라집니다" loading="lazy" width="2400" height="1350"></a><figcaption>같은 높이 리스트도 Graft 여부에 따라 점과 짝지어지는 방식이 달라집니다</figcaption></figure>
+<p>3장도 한 리스트의 값마다 다른 리스트 전체를 더하려면 첫 리스트를 Graft 해서 넣으라고 설명하고, 덧창 예제에서는 사각형과 경첩이 제대로 짝지어지도록 Graft를 씁니다. <u>겉보기에 같은 트리라도 한쪽에 뿌리 쪽 단계가 하나 더 있으면 결과가 의도와 달라질 수 있습니다.</u> 3장이 컴포넌트에 넣기 전에 입력마다 구조를 먼저 보라고 거듭 말하는 이유입니다.</p>
+<h2 id="s5">Graft, Flatten, Simplify는 언제 쓰나</h2>
+<p>Graft, Flatten, Simplify는 트리 모양을 바꾸는 기본 도구이고, 행과 열을 바꾸는 Flip Matrix가 함께 쓰입니다. 프라이머가 커브 8개를 나눠 만든 트리⁠(가지 8개, 점 6개씩)⁠에 하나씩 적용한 결과는 이렇습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>하는 일</th>
+<th>가지 8개, 점 6개씩에 적용하면</th>
+<th>쓰는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">Graft Tree</td>
+<td>값마다 가지를 하나씩 만듦</td>
+<td>가지 8개 아래 하위 가지 6개, 가지마다 점 1개</td>
+<td>값 하나를 상대 가지 하나와 짝지을 때</td>
+</tr>
+<tr>
+<td>Flatten Tree</td>
+<td>가지 정보를 모두 지우고 한 리스트로</td>
+<td>가지 1개, 점 48개</td>
+<td>여러 묶음을 한 번에 이을 때</td>
+</tr>
+<tr>
+<td>Simplify Tree</td>
+<td class="nw">겹친 가지를 지움</td>
+<td>가지 8개, 점 6개씩 그대로, 빈 첫 가지 제거</td>
+<td>0이 늘어 다른 트리와 깊이가 안 맞을 때</td>
+</tr>
+<tr>
+<td>Flip Matrix</td>
+<td class="nw">행과 열을 바꿈</td>
+<td>가지 6개, 점 8개씩</td>
+<td>격자 점을 가로줄에서 세로줄로 바꿀 때</td>
+</tr>
+</tbody>
+</table></div>
+<p>경로로 보면 차이가 더 분명합니다. 값 3개씩 든 가지 {0;0}, {0;1}⁠을 Graft 하면 가지마다 하위 가지가 생겨 {0;0;0}⁠부터 {0;1;2}⁠까지 가지 6개가 됩니다. 프라이머 그림에서도 Graft 뒤의 경로는 원래 경로 뒤에 자리가 하나 늘어납니다. Flatten은 번호가 가장 낮은 가지부터 차례로 값을 이어 붙입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-data-tree/fig_ops.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-data-tree/fig_ops.jpg" alt="같은 트리에 Graft, Flatten, Flip Matrix를 적용했을 때 경로와 개수" loading="lazy" width="2400" height="1350"></a><figcaption>같은 트리에 Graft, Flatten, Flip Matrix를 적용했을 때 경로와 개수</figcaption></figure>
+<p>세 가지는 따로 컴포넌트를 놓지 않고 입력이나 출력을 오른쪽 클릭해 고를 수도 있습니다. 프라이머는 이때 순서를 짚습니다.</p>
+<blockquote class="call">
+<p>입력에서 Flatten 하면 계산 전에, 출력에서 Flatten 하면 계산이 끝난 뒤에 펴집니다.</p>
+</blockquote>
+<p>Flip Matrix는 조건이 있습니다. 3장 설명으로 가지마다 값 개수가 다르면 뒤집은 트리 일부에 null이 들어가고, <mark>가지 깊이가 서로 다르면 뒤집지 못합니다</mark>.</p>
+<h2 id="s6">Path Mapper는 언제 쓰나</h2>
+<p>Path Mapper는 경로를 글자 규칙으로 직접 바꿔 쓰는 컴포넌트이고, Graft, Flatten, Flip으로 풀리지 않는 재배치에 씁니다. 프라이머는 이것을 경로와 번호 사이의 대응을 글자 마스크와 패턴으로 정하는 <span class="nw">어휘⁠(lexical)</span> 연산이라고 소개합니다. 3장은 Path Mapper가 가장 직관적이지 않고 <mark>데이터를 잃을 수도 있지만</mark>, 어떤 경우에는 유일한 해법이라고 적었습니다.</p>
+<p>규칙은 원본 <span class="nw">마스크⁠(Source)⁠와</span> 대상 <span class="nw">마스크⁠(Target)</span> 한 쌍입니다. 원본 {A;B}⁠(i)⁠를 대상 {i}⁠(B)⁠로 바꾸면, 앞자리 A는 대상에 없으니 사라지고 가지 번호 B와 가지 안 번호 i가 자리를 바꿉니다. 3장의 Path Mapper 예제도 경로의 마지막 정수와 값 번호를 맞바꾸는 방법으로 트리를 뒤집습니다. Flip Matrix가 하는 행과 열 바꾸기를 글자로 적은 셈입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/grasshopper-data-tree/fig_pathmapper.jpg" target="_blank" rel="noopener"><img src="img/grasshopper-data-tree/fig_pathmapper.jpg" alt="Path Mapper의 원본 마스크 {A;B}(i)와 대상 마스크 {i}(B)는 행과 열을 바꿉니다" loading="lazy" width="2400" height="1350"></a><figcaption>Path Mapper의 원본 마스크 {A;B}⁠(i)⁠와 대상 마스크 {i}⁠(B)⁠는 행과 열을 바꿉니다</figcaption></figure>
+<p>Path Mapper를 오른쪽 클릭하면 미리 만든 매핑이 있습니다. 메뉴에는 Trim Mapping도 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>매핑</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Null Mapping</td>
+<td>트리를 바꾸지 않고 편집기에 지금 경로를 채움</td>
+</tr>
+<tr>
+<td>Flatten Mapping</td>
+<td>트리 전체를 한 리스트로</td>
+</tr>
+<tr>
+<td>Graft Mapping</td>
+<td>모든 값을 각자 가지로</td>
+</tr>
+<tr>
+<td>Reverse Mapping</td>
+<td class="nw">트리를 뒤집음</td>
+</tr>
+<tr>
+<td>Renumber Mapping</td>
+<td>가지 번호를 다시 매김</td>
+</tr>
+</tbody>
+</table></div>
+<p>대상 마스크에는 item⁠_⁠count⁠(지금 가지의 값 개수), path⁠_⁠count⁠(전체 가지 수), path⁠_⁠index⁠(지금 가지의 순번)⁠를 쓸 수 있습니다. 대상 마스크를 {path⁠_⁠index}⁠로 두면 가지마다 자기 순번이 새 경로가 되어, 0이 줄줄이 붙은 경로가 {0}, {1}, {2}⁠처럼 짧아집니다.</p>
+<h2 id="s7">트리가 꼬였을 때 무엇부터 보나</h2>
+<p>꼬인 트리는 구조를 눈으로 확인하는 데서 시작합니다. 아래 순서로 봅니다.</p>
+<ol>
+<li>Param Viewer⁠(Params 탭 Util)⁠를 출력에 잇고 오른쪽 클릭 Draw Tree를 켭니다. 가지마다 경로와 값 개수가 보입니다.</li>
+<li>Tree Statistics⁠(Sets 탭 Tree)⁠로 모든 <span class="nw">경로⁠(P)</span>, 가지마다 <span class="nw">길이⁠(L)</span>, 가지 <span class="nw">수⁠(C)⁠를</span> 따로 뽑아 봅니다.</li>
+<li>한 컴포넌트에 들어가는 입력끼리 가지 수와 경로 깊이를 비교합니다. 한쪽에만 0이 더 붙었으면 Simplify로 정리합니다.</li>
+<li>값 하나를 가지 하나에 대응시키려면 짧은 쪽을 Graft, 모든 값을 한 묶음으로 쓰려면 Flatten 합니다.</li>
+<li>값이 너무 적어 쓸모없는 가지는 Prune Tree로 지웁니다. 프라이머 예제는 3차 NURBS 커브를 만들 수 없는 점 4개 미만 가지를 최솟값 4로 걸러 냅니다.</li>
+</ol>
+<p><u>Panel을 붙였다면 값보다 리스트마다 맨 위에 찍힌 경로를 먼저 읽습니다.</u> 프라이머 설명으로 이 경로는 Param Viewer에 나오는 경로와 같습니다. 디지트 <a href="../class.html#g1">그래스호퍼 파라메트릭 특강</a>은 14강 데이터트리의 이해, 15강 브랜치와 연산의 상관관계, 16강 데이터매칭을 이어서 다루고, 30강에서 Relative Item을 따로 짚습니다.</p>
+<h2 id="s8">자주 묻는 질문</h2>
+<p><strong>Graft와 Flatten은 서로 반대인가요?</strong>
+방향은 반대지만 서로를 되돌리지는 않습니다. Flatten은 가지 정보를 모두 지우고 값을 리스트 하나에 이어 붙이고, Graft는 값마다 새 가지를 만듭니다. Flatten 한 트리를 Graft 하면 값마다 가지가 하나씩 생길 뿐, 지워진 원래 가지 구조로 돌아가지는 않습니다.</p>
+<p><strong>Simplify를 습관처럼 켜 두어도 되나요?</strong>
+루텐 문서는 입력이 바뀌어도 트리 모양이 흔들리지 않도록 0을 일부러 남긴다고 설명하고, 특정 모양에 기대는 컴포넌트는 그 모양이 바뀌면 제대로 동작하지 않는다고 적었습니다. 그래서 Simplify는 경로 깊이가 맞지 않는 곳에만 골라 쓰는 편이 안전합니다.</p>
+<p><strong>Flip Matrix가 오류를 냅니다.</strong>
+Essential Algorithms 3장은 가지 깊이가 서로 다른 트리는 뒤집을 논리적인 방법이 없어 Flip이 실패한다고 설명합니다. Param Viewer로 경로를 펼쳐 깊이가 다른 가지가 섞였는지 먼저 봅니다. 가지마다 값 개수만 다르면 뒤집히지만 일부 가지에 null이 들어갑니다.</p>
+<p><strong>트리 구조를 손으로 직접 입력할 수도 있나요?</strong>
+Essential Algorithms 3장은 어떤 파라미터 안에서도 데이터와 트리 구조를 직접 정할 수 있다고 설명합니다. 다만 한 번 정하면 바꾸기 어려워 상수처럼 고정된 입력에 맞는 방법이라고 적었습니다.</p>
+<p>이 글의 정의, 짝짓기 규칙, 컴포넌트 설명은 2026년 12월 기준 맥닐 개발자 문서 The Why and How of Data Trees와 Essential Algorithms and Data Structures for Grasshopper 3장, 그래스호퍼 프라이머 3판 1.5장, 맥닐 위키 Data Stream Matching을 기준으로 합니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="architecture-rendering-meaning.html"><img src="img/architecture-rendering-meaning/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가</span></a><a href="rhino-make2d-drawings.html"><img src="img/rhino-make2d-drawings/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 Make2D로 평면, 입면, 단면 도면을 뽑는 순서</span></a><a href="corner-cut-setback.html"><img src="img/corner-cut-setback/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>가각전제 3m는 어디서 어디까지인가, 잘린 변은 4.24m</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

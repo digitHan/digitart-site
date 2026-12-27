@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나 | 디지트</title>
+<meta name="description" content="나노바나나로 실내 이미지를 만들 때 바닥, 벽, 천장, 가구 소재를 면마다 어떤 말로 적는지, 무광과 유광 같은 광택과 질감, 반사는 어떻게 쓰는지, 재료 샘플 사진을 넣을 때 역할을 어떻게 나누는지 구글 공식 문서의 예문과 함께 정리했습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/nanobanana-interior-materials-prompt.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나 | 디지트">
+<meta property="og:description" content="나노바나나로 실내 이미지를 만들 때 바닥, 벽, 천장, 가구 소재를 면마다 어떤 말로 적는지, 무광과 유광 같은 광택과 질감, 반사는 어떻게 쓰는지, 재료 샘플 사진을 넣을 때 역할을 어떻게 나누는지 구글 공식 문서의 예문과 함께 정리했습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/nanobanana-interior-materials-prompt.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/nanobanana-interior-materials-prompt/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나", "description": "나노바나나로 실내 이미지를 만들 때 바닥, 벽, 천장, 가구 소재를 면마다 어떤 말로 적는지, 무광과 유광 같은 광택과 질감, 반사는 어떻게 쓰는지, 재료 샘플 사진을 넣을 때 역할을 어떻게 나누는지 구글 공식 문서의 예문과 함께 정리했습니다.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://digitart.kr/notes/img/nanobanana-interior-materials-prompt/og.jpg", "url": "https://digitart.kr/notes/nanobanana-interior-materials-prompt.html", "mainEntityOfPage": "https://digitart.kr/notes/nanobanana-interior-materials-prompt.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나", "item": "https://digitart.kr/notes/nanobanana-interior-materials-prompt.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "재료 이름은 영어로 적어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 스튜디오 문서는 최상의 성능을 내는 언어 목록에 한국어(ko-KR)를 넣었습니다. 책도 한국어 문장에 영어 핵심 용어를 섞어 쓰고, 카라라 마블(carrara marble slab)처럼 영어를 괄호로 덧붙이기도 합니다."}}, {"@type": "Question", "name": "같은 오크라고 적었는데 컷마다 나무 색이 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "오크 앞에 washed처럼 톤을 말하는 낱말을 붙이거나, 색을 HEX 값으로 적습니다. 책 트러블슈팅도 워시드 오크가 너무 옅게 나올 때 톤(washed)을 분명히 적어 고칩니다."}}, {"@type": "Question", "name": "바닥이 거울처럼 번쩍여요.", "acceptedAnswer": {"@type": "Answer", "text": "마감 낱말을 무광이나 honed 쪽으로 바꾸고, 바닥에 무엇이 비치는지를 적지 않았는지 봅니다. 구글 문서는 없앨 것을 '없음'으로 적기보다 원하는 장면을 긍정문으로 그리라고 권하므로, '빛을 부드럽게 퍼뜨리는 무광 오크 마루'처럼 원하는 바닥을 적어 다시 돌려 봅니다."}}, {"@type": "Question", "name": "나노바나나 2와 3 중 어디에 맞는 내용인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 13일 확인한 AI 스튜디오 문서는 새 프로젝트에 나노바나나 3을 쓰라고 안내합니다. 이 글의 구글 예문은 그 문서와 나노바나나 3 가이드에서, 책 셀과 부록은 나노바나나 2 기준으로 가져왔습니다. 같은 문장이라도 모델에 따라 결과는 다를 수 있습니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.28 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>재료는 <strong>면 이름, 재료 이름, 마감 낱말</strong> 세 가지를 묶어 &#x27;바닥은 무광 오크 마루&#x27;처럼 바닥, 벽, 천장, 가구마다 따로 적습니다.</li><li>광택은 matte, polished, honed, brushed처럼 <mark>구글 예문에 실제로 쓰인 낱말</mark>을 재료 이름 앞에 붙이고, 반사는 무엇이 어느 면에 비치는지 장면으로 적습니다.</li><li>재료 샘플 사진을 함께 넣을 때는 <strong>이미지마다 번호와 역할</strong>을 정하고, 샘플에서 질감만 가져오고 빛과 배경은 가져오지 말라고 적습니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/nanobanana-interior-materials-prompt/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">나노바나나 인테리어 프롬프트에 재료와 마감은 어떻게 적나</a></li><li><a href="#s2">바닥, 벽, 천장은 재료를 어떻게 나눠 적나</a></li><li><a href="#s3">무광, 유광 같은 광택과 질감은 어떤 낱말로 적나</a></li><li><a href="#s4">바닥과 벽의 반사는 프롬프트에 어떻게 적나</a></li><li><a href="#s5">가구 소재와 직물은 어떻게 적나</a></li><li><a href="#s6">재료 샘플 사진을 넣어 질감을 맞출 수 있나</a></li><li><a href="#s7">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">나노바나나 인테리어 프롬프트에 재료와 마감은 어떻게 적나</h2>
+<p>면 이름, 재료 이름, 마감 낱말 세 가지를 한 덩어리로 묶어 '⁠바닥은 무광 오크 마루, 벽은 매끈한 마이크로시멘트'⁠처럼 면마다 적습니다. 재료 이름만 늘어놓으면 그 재료가 바닥에 깔리는지 벽에 붙는지, 반짝이는지 아닌지는 모델이 정하게 됩니다.</p>
+<p>구글 <a href="https://aistudio.google.com/docs/image-generation">AI 스튜디오 이미지 생성 문서</a>의 제품 사진 예문이 이 묶음을 보여 줍니다. 피사체는 'minimalist ceramic coffee mug in matte black', 컵이 놓인 면은 'polished concrete surface'⁠입니다. 컵에도 받침 면에도 <mark class="nw">재료와 마감이 짝으로</mark> 붙었습니다. 같은 문서는 장면을 자세히 적을수록 결과를 더 잘 다룰 수 있다고 하고, 막연한 이름 대신 재료와 무늬, 모양을 적은 예로 은빛 잎 무늬를 새긴 판금 갑옷을 들었습니다.</p>
+<p>구글 클라우드 블로그의 <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana">나노바나나 3 프롬프트 가이드</a>(쿨란 다바자브 Khulan Davaajav) 예문도 같은 모양입니다. 무광 도자기 에스프레소 잔을 적은 문장은 잔이 놓인 자리까지 'travertine counter'⁠(트래버틴 상판)⁠로 적었습니다. 여섯 칸을 잇는 전체 순서는 <a href="nanobanana-interior-prompt.html">나노바나나 인테리어 프롬프트는 어떤 순서로 쓰나</a>에 정리했고, 이 글은 그 가운데 재료 칸과 가구 소재를 넓혀 봅니다.</p>
+<blockquote class="call">
+<p>재료는 면 이름, 재료 이름, 마감 낱말을 한 덩어리로 적습니다.</p>
+</blockquote>
+<h2 id="s2">바닥, 벽, 천장은 재료를 어떻게 나눠 적나</h2>
+<p>면마다 재료를 따로 적고, 바닥은 <mark>깔린 모양과 판의 크기나 방향</mark>까지 적습니다. 「<a href="../ebooks/nanobanana-interior.html">인테리어AI 백과사전 나노바나나 2</a>」 셀의 [재료] 칸도 면 이름을 붙였습니다. 미니멀 거실 셀⁠(01‑01)⁠은 '⁠워시드 오크 바닥, 마이크로시멘트 벽, 무광 페인트 천장'⁠이고, 콘크리트 브루탈리즘 주방과 다이닝 셀⁠(15‑03)⁠은 '⁠노출 콘크리트 바닥과 벽, 모놀리식 콘크리트 아일랜드, 블랙 메탈 캐비닛'⁠입니다. 15‑03은 <u>붙박이 가구의 재료까지 재료 칸에</u> 넣었습니다.</p>
+<p>아래 표의 '⁠적는 말'⁠은 이 글이 만든 예시이고, 생성해 결과를 확인한 문장은 아닙니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>면</th>
+<th>함께 적을 것</th>
+<th>적는 말 (예)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">바닥</td>
+<td>재료, 마감, 깔린 모양, 판 크기나 방향</td>
+<td>폭 넓은 무광 오크 마루를 창과 나란히 / 큰 판 연회색 포세린 타일</td>
+</tr>
+<tr>
+<td class="nw">벽</td>
+<td>재료, 질감, 어디까지 덮는지</td>
+<td>손자국이 옅게 남은 흰 석회 미장 / 허리 높이까지 세로 홈 목재</td>
+</tr>
+<tr>
+<td class="nw">천장</td>
+<td>재료, 마감, 구조가 드러나는지</td>
+<td>무광 흰 페인트 평천장 / 거푸집 자국이 남은 노출 콘크리트</td>
+</tr>
+<tr>
+<td class="nw">붙박이</td>
+<td>상판과 문짝 재료를 따로</td>
+<td>트래버틴 상판에 짙은 오크 문짝</td>
+</tr>
+</tbody>
+</table></div>
+<p>한 컷에 재료를 몇 개 적을지는 두 문서 모두 정하지 않습니다. AI 스튜디오 문서는 요소가 많은 장면이면 프롬프트를 단계로 나누라고 권하고, 배경을 먼저 만든 뒤 앞쪽에 물체를 놓는 예를 들었습니다. 면이 많은 실내라면 면마다 한 덩어리씩 끊어 적는 방식이 이 권고와 맞습니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-interior-materials-prompt/fig_surfaces.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-interior-materials-prompt/fig_surfaces.jpg" alt="실내 한 장면의 바닥, 벽, 천장, 붙박이장, 소파에 면마다 적는 재료와 마감의 예를 붙였습니다." loading="lazy" width="2400" height="1350"></a><figcaption>실내 한 장면의 바닥, 벽, 천장, 붙박이장, 소파에 면마다 적는 재료와 마감의 예를 붙였습니다.</figcaption></figure>
+<h2 id="s3">무광, 유광 같은 광택과 질감은 어떤 낱말로 적나</h2>
+<p>광택은 재료 이름 바로 앞에 붙이는 낱말 하나로 정합니다. 구글 두 문서의 예문에 나온 낱말만 모아도 실내 재료에 옮겨 쓸 말이 여럿입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>낱말</th>
+<th>구글 예문에서 붙은 대상</th>
+<th>실내에서 적는 말 (예)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">matte</td>
+<td>도자기 머그, 에스프레소 잔</td>
+<td>무광 타일, 무광 가죽</td>
+</tr>
+<tr>
+<td class="nw">polished</td>
+<td class="nw">콘크리트 면</td>
+<td>매끈하게 간 콘크리트 바닥</td>
+</tr>
+<tr>
+<td class="nw">honed</td>
+<td class="nw">트래버틴</td>
+<td>광을 내지 않고 간 돌 상판</td>
+</tr>
+<tr>
+<td class="nw">brushed</td>
+<td class="nw">크롬 돔 펜던트</td>
+<td>결을 낸 금속 손잡이</td>
+</tr>
+<tr>
+<td class="nw">fluted</td>
+<td>트래버틴 에스프레소 바</td>
+<td>세로 홈을 판 아일랜드 앞판</td>
+</tr>
+<tr>
+<td class="nw">smoked</td>
+<td class="nw">오크 선반</td>
+<td class="nw">스모크드 오크 선반</td>
+</tr>
+<tr>
+<td class="nw">satin</td>
+<td class="nw">캔 라벨 잉크</td>
+<td>은은한 광의 도장 문짝</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 낱말이 결과를 얼마나 바꾸는지는 두 문서 모두 말하지 않습니다. 확인되는 것은 구글이 예문에서 재료 앞에 이런 말을 붙였다는 데까지입니다.</p>
+<p>책의 트러블슈팅 쪽⁠(42쪽)⁠도 질감 문제를 마감 낱말 하나로 고칩니다. 스타일과 재료 13가지 케이스 가운데 콘크리트가 너무 거칠면 'polished concrete', 마블이 가짜 같으면 'real marble veining', 가죽 광택이 과하면 'matte leather'⁠를 덧붙입니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-interior-materials-prompt/fig_finish.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-interior-materials-prompt/fig_finish.jpg" alt="광택 낱말 다섯 개를 카드로 놓고, 구글 예문에서 그 낱말이 붙은 재료를 아래에 적었습니다." loading="lazy" width="2400" height="1350"></a><figcaption>광택 낱말 다섯 개를 카드로 놓고, 구글 예문에서 그 낱말이 붙은 재료를 아래에 적었습니다.</figcaption></figure>
+<h2 id="s4">바닥과 벽의 반사는 프롬프트에 어떻게 적나</h2>
+<p>'⁠반사'⁠라는 낱말 하나보다 <mark>무엇이 어느 면에 비치는지</mark>를 장면으로 적습니다. 비칠 대상⁠(창, 조명, 가구)⁠과 비치는 면⁠(광택 바닥, 대리석 벽, 거울, 유리)⁠을 한 문장에 묶습니다.</p>
+<p>책 부록 「디테일 및 요소 프롬프트 백과사전」⁠의 소재 파트 마블 요소⁠(C‑4, 부록 48쪽)⁠는 칸 구성이 본책 셀과 다릅니다. [소재] 카라라 마블⁠(carrara marble slab), [질감] 마블 베이닝, 광택, [빛] 샹들리에에 반사처럼 질감 칸이 따로 있고, 반사는 <mark class="nw">빛 칸에 적었습니다.</mark> 결과 그림에서도 대리석 벽면에 샹들리에 불빛이 비칩니다. 반사는 비칠 빛이 있어야 생기므로, 광원을 적는 법은 나노바나나 인테리어 조명 프롬프트에서 함께 봅니다.</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-interior-materials-prompt/fig_marble.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-interior-materials-prompt/fig_marble.jpg" alt="부록 마블 요소 쪽에서 [질감] 칸과 [빛] 칸의 '샹들리에에 반사'가 그림 어디에 나왔는지 노란 칸으로 짚었습니다." loading="lazy" width="2400" height="1350"></a><figcaption>부록 마블 요소 쪽에서 [질감] 칸과 [빛] 칸의 '⁠샹들리에에 반사'⁠가 그림 어디에 나왔는지 노란 칸으로 짚었습니다.</figcaption></figure>
+<p>예를 들면 이렇게 적어 볼 수 있습니다. '⁠바닥은 광택 있게 간 연회색 대리석이고, 창과 소파 다리가 바닥에 흐릿하게 비친다.' 비칠 것과 흐린 정도를 같이 적은 예시이며, 생성해 본 문장은 아닙니다.</p>
+<p>이미 만든 그림에서 광택 바닥 위 가구를 바꿀 때는 바닥에 비친 모습도 바뀔 대상에 넣습니다. 구글 가이드는 마스크로 물건을 바꾸는 편집에서 옛 물건과 함께 <u>그림자와 반사까지 여유 있게 덮으라고</u> 적었습니다. 덮지 않으면 옛 물건의 그림자가 남는다는 설명입니다.</p>
+<h2 id="s5">가구 소재와 직물은 어떻게 적나</h2>
+<p>가구 종류 앞에 소재와 색을 붙이고, 색을 정확히 맞춰야 하면 HEX 값을 괄호로 적습니다. AI 스튜디오 문서의 예문에는 'mustard velvet armchair'⁠(겨자색 벨벳 안락의자)⁠와 'brown leather chesterfield sofa'⁠(갈색 가죽 체스터필드 소파)⁠가 나옵니다. 색, 소재, 가구 종류 순서입니다.</p>
+<p>구글 가이드는 '⁠브랜드 빨강' 같은 막연한 말을 HEX 값으로 바꾸라고 권하고, 직물에도 그렇게 적었습니다. 갤러리 편집 예문은 코발트색 소파를 'warm terracotta bouclé (#C86D49)'⁠로 다시 씌우고 초록 대리석 받침을 'honed travertine'⁠으로 바꾸게 한 뒤, 무라노 유리 램프와 테라조 바닥, 낮빛, 카메라 각도는 그대로 두라는 문장으로 끝납니다. <mark>바꿀 소재와 지킬 소재를 모두 이름으로</mark> 불렀습니다. 같은 가이드의 8턴 예시도 6턴에서 쿠션을 코발트 울에서 코냑색 가죽으로 바꿉니다.</p>
+<p>이 모양을 한국어로 옮기면 이런 편집 문장이 됩니다⁠(예시). '⁠소파만 따뜻한 테라코타색 부클레⁠(#C86D49)⁠로 다시 씌워줘. 오크 바닥, 석회 미장 벽, 조명, 카메라 각도는 그대로 두고 다른 것은 바꾸지 마.' 바닥과 벽 마감을 차례로 바꾸는 순서는 <a href="ai-virtual-staging-empty-room.html">빈 방 사진으로 AI 인테리어 시안 만드는 법</a>에 정리했습니다.</p>
+<blockquote class="call">
+<p>가구 소재를 바꾸는 편집 문장에는 지킬 재료도 이름으로 적습니다.</p>
+</blockquote>
+<h2 id="s6">재료 샘플 사진을 넣어 질감을 맞출 수 있나</h2>
+<p>넣을 수 있고, 이미지마다 번호와 역할을 정해 <mark>샘플에서 무엇을 가져올지</mark> 적습니다. AI 스튜디오 문서는 참조 이미지를 최대 14장까지 섞어 한 장을 만들 수 있다고 적었습니다.</p>
+<div class="stats"><div><b>14장</b><span>AI 스튜디오 문서의 참조 이미지 최대 수</span></div><div><b>13가지</b><span>책 트러블슈팅의 스타일과 재료 케이스</span></div><div><b>10개</b><span>책 부록 소재 파트의 요소 수</span></div></div>
+
+<p>구글 가이드는 참조 이미지에 역할을 붙이고 베끼지 말아야 할 것도 적으라고 합니다. 인물, 팔레트, 소품, 장소를 번호 매긴 역할로 나눠야 원하지 않는 배경이나 빛이 번지지 않는다는 설명입니다. 바꿀 대상은 위치⁠('⁠왼쪽 펜던트 램프'), 번호⁠('image 2'), 색 표시⁠('⁠빨간 원')⁠로 하나만 짚으라고도 권합니다.</p>
+<p>돌 샘플로 주방 상판을 바꾸는 경우라면 이렇게 적어 볼 수 있습니다⁠(예시, 생성해 보지 않은 문장). '⁠이미지 1은 주방 사진이다. 이미지 2는 돌 샘플 사진이고, 돌의 색과 결만 가져온다. 이미지 1의 아일랜드 상판만 이미지 2의 돌로 바꾸고, 이미지 2의 빛과 배경은 가져오지 않는다. 나머지는 이미지 1 그대로 둔다.'</p>
+<figure class="fig dia"><a class="dz" href="img/nanobanana-interior-materials-prompt/fig_reference.jpg" target="_blank" rel="noopener"><img src="img/nanobanana-interior-materials-prompt/fig_reference.jpg" alt="방 사진, 직물 샘플, 돌 샘플 세 장에 번호를 붙이고 장마다 가져올 것과 가져오지 않을 것을 나눴습니다." loading="lazy" width="2400" height="1350"></a><figcaption>방 사진, 직물 샘플, 돌 샘플 세 장에 번호를 붙이고 장마다 가져올 것과 가져오지 않을 것을 나눴습니다.</figcaption></figure>
+<h2 id="s7">자주 묻는 질문</h2>
+<p><strong>재료 이름은 영어로 적어야 하나요?</strong>
+AI 스튜디오 문서는 최상의 성능을 내는 언어 목록에 <span class="nw">한국어⁠(ko‑KR)⁠를</span> 넣었습니다. 책도 한국어 문장에 영어 핵심 용어를 섞어 쓰고, 카라라 마블⁠(carrara marble slab)⁠처럼 영어를 괄호로 덧붙이기도 합니다.</p>
+<p><strong>같은 오크라고 적었는데 컷마다 나무 색이 달라요.</strong>
+오크 앞에 washed처럼 톤을 말하는 낱말을 붙이거나, 색을 HEX 값으로 적습니다. 책 트러블슈팅도 워시드 오크가 너무 옅게 나올 때 <span class="nw">톤⁠(washed)⁠을</span> 분명히 적어 고칩니다.</p>
+<p><strong>바닥이 거울처럼 번쩍여요.</strong>
+마감 낱말을 무광이나 honed 쪽으로 바꾸고, 바닥에 무엇이 비치는지를 적지 않았는지 봅니다. 구글 문서는 없앨 것을 '⁠없음'⁠으로 적기보다 원하는 장면을 긍정문으로 그리라고 권하므로, '⁠빛을 부드럽게 퍼뜨리는 무광 오크 마루'⁠처럼 원하는 바닥을 적어 다시 돌려 봅니다.</p>
+<p><strong>나노바나나 2와 3 중 어디에 맞는 내용인가요?</strong>
+2026년 12월 13일 확인한 AI 스튜디오 문서는 새 프로젝트에 나노바나나 3을 쓰라고 안내합니다. 이 글의 구글 예문은 그 문서와 나노바나나 3 가이드에서, 책 셀과 부록은 나노바나나 2 기준으로 가져왔습니다. 같은 문장이라도 모델에 따라 결과는 다를 수 있습니다.</p>
+<p>이 글의 구글 문서 내용은 2026년 12월 13일 확인한 구글 AI 스튜디오 이미지 생성 문서와 구글 클라우드 블로그 나노바나나 3 프롬프트 가이드, 책 인용은 「인테리어AI 백과사전 나노바나나 2」 초판 1쇄⁠(2026년 5월 11일 발행)⁠와 부록 기준이며, 작은따옴표 안 한국어 프롬프트는 이 글이 만든 예시입니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/nanobanana-interior.html"><img src="../ebooks/img/nanobanana-interior/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[인테리어AI 백과사전] 나노바나나 2</b><p>인테리어 스타일 15개와 공간 8개를 엮은 셀 120개에 히어로 컷, 6칸 프롬프트, 한 줄 편집 명령 변주 3컷을 담고, 베이스 프롬프트와 편집 워크플로우 30패턴까지 312쪽에 정리한 전자책입니다.</p><a class="gbtn" href="../ebooks/nanobanana-interior.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="ai-landscape-garden-mockup.html"><img src="img/ai-landscape-garden-mockup/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI 조경 시안, 마당과 정원 사진 한 장으로 조경 계획 이미지 만드는 법</span></a><a href="ai-photo-cleanup-inpainting.html"><img src="img/ai-photo-cleanup-inpainting/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집⁠(인페인팅)⁠은 어디까지 믿어도 되나</span></a><a href="interior-style-types-ai-prompt.html"><img src="img/interior-style-types-ai-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>인테리어 스타일 종류 12가지, AI 프롬프트에는 어떻게 적나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

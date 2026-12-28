@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목 | 디지트</title>
+<meta name="description" content="AI에게 라이노 모델링을 맡길 때 쓰는 지시서 한 장을 일곱 칸으로 나눠 칸마다 설명합니다. 같은 층고가 600mm 어긋나는 이유, 잘못 쓴 지시와 고친 지시, 복사해 쓰는 틀과 채우는 순서를 담았습니다.">
+<link rel="canonical" href="https://digitart.kr/notes/ai-rhino-modeling-brief.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목 | 디지트">
+<meta property="og:description" content="AI에게 라이노 모델링을 맡길 때 쓰는 지시서 한 장을 일곱 칸으로 나눠 칸마다 설명합니다. 같은 층고가 600mm 어긋나는 이유, 잘못 쓴 지시와 고친 지시, 복사해 쓰는 틀과 채우는 순서를 담았습니다.">
+<meta property="og:url" content="https://digitart.kr/notes/ai-rhino-modeling-brief.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/ai-rhino-modeling-brief/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목", "description": "AI에게 라이노 모델링을 맡길 때 쓰는 지시서 한 장을 일곱 칸으로 나눠 칸마다 설명합니다. 같은 층고가 600mm 어긋나는 이유, 잘못 쓴 지시와 고친 지시, 복사해 쓰는 틀과 채우는 순서를 담았습니다.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://digitart.kr/notes/img/ai-rhino-modeling-brief/og.jpg", "url": "https://digitart.kr/notes/ai-rhino-modeling-brief.html", "mainEntityOfPage": "https://digitart.kr/notes/ai-rhino-modeling-brief.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목", "item": "https://digitart.kr/notes/ai-rhino-modeling-brief.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "지시서는 길수록 좋습니까?", "acceptedAnswer": {"@type": "Answer", "text": "길이보다 검산할 값이 있는지가 먼저입니다. 건물마다 같은 규칙은 파일로 따로 두면 지시서가 짧아집니다."}}, {"@type": "Question", "name": "\"모르면 물어봐\"라고 적으면 충분합니까?", "acceptedAnswer": {"@type": "Answer", "text": "그 한 줄에만 맡기지 않는 편이 안전합니다. 미정 값을 이름으로 적고, 첫 단계에서 멈추게 하고, 보고에서 추정값을 확인합니다."}}, {"@type": "Question", "name": "렌더를 시킬 때도 같은 지시서를 씁니까?", "acceptedAnswer": {"@type": "Answer", "text": "렌더는 따로 씁니다. 라이노 캡처를 첫 번째 이미지로 넣고 카메라 구도, 건물 형태, 비례, 부재 개수와 위치를 그대로 두라는 문장을 맨 앞에 씁니다."}}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+.fbtn{margin:26px 0 0}.body .fbtn{margin:30px 0 8px}
+.fbtn a{display:inline-block;font-size:18px;font-weight:800;padding:15px 24px;background:var(--accent);color:#111}.fbtn a:hover{filter:brightness(1.08)}
+@media(max-width:760px){.fbtn a{display:block;text-align:center;font-size:17px;padding:15px 14px}}
+.body pre{margin:26px 0 30px;padding:24px 28px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font-family:inherit;text-wrap:pretty}
+.body pre code{font-family:inherit;font-size:17px;line-height:1.75;color:#e6e6e7}
+@media(max-width:760px){.body pre{padding:20px 18px}.body pre code{font-size:16px}}
+</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2026.12.28 씀</p><p class="fbtn"><a href="../free/ai-modeling-brief.html" data-ga="free_page_click" data-material="modeling_brief_2701" data-spot="top" data-book="ai-modeling-claude-code">모델링 지시서 3종 PDF 받기</a></p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>지시서에는 만들 모양과 함께 <mark>다 만든 뒤 재 볼 숫자</mark>를 적습니다. 지붕 높이와 부재 개수처럼 답을 미리 아는 값이면 됩니다.</li><li>층고 3,600은 재는 면을 안 적으면 3층 건물에서 <strong>600mm</strong>까지 어긋날 수 있고, 루버 간격 300은 읽는 법에 따라 <strong>40개도 34개도</strong> 됩니다.</li><li>정하지 않은 값은 비우지 말고 &quot;미정&quot;이라고 적고, AI가 레벨표를 보고한 뒤 <mark>한 번 멈추게</mark> 합니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/ai-rhino-modeling-brief/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">지시서에는 답을 아는 숫자를 같이 적습니다</a></li><li><a href="#s2">복사해 쓰는 지시서 한 장</a></li><li><a href="#s3">일곱 칸은 왜 필요하고, 빠지면 무엇이 틀어지나</a></li><li><a href="#s4">잘못 쓴 지시와 고친 지시</a></li><li><a href="#s5">내 건물 값은 이 순서로 채웁니다</a></li><li><a href="#s6">1차본은 라이노에서 직접 잽니다</a></li><li><a href="#s7">자주 묻는 질문</a></li></ol></div>
+  <div class="body"><h2 id="s1">지시서에는 답을 아는 숫자를 같이 적습니다</h2>
+<p>AI에게 라이노 모델링을 시키는 지시서는 목표, 조건, 단계, 규칙, 검수, 보고, 제한의 <strong>일곱 칸</strong>이면 됩니다. 이 글은 그중 검수 칸에 숫자를 넣는 방법에 무게를 둡니다. "3층 건물을 만들어줘"⁠에는 맞았는지 재 볼 값이 없지만, "⁠지붕 슬래브 윗면이 Z 11,400"⁠에는 있습니다.</p>
+<p>이미 지어진 명작을 모델링할 때는 완공 사진이 답입니다. 내 설계안에는 그런 사진이 없어서, 미리 계산한 숫자가 답을 대신합니다. 그 숫자가 없으면 화면이 그럴듯한지만 보게 됩니다. 지시서를 쓰는 시간은 <mark>내가 먼저 계산해 두는 시간</mark>이기도 합니다.</p>
+<p>이 글은 Rhino 8을 쓰고, 클로드 코드 같은 AI가 MCP로 라이노에 연결되어 있다는 전제로 씁니다. 연결 전이라면 <a href="claude-code-rhino.html">클로드 코드로 라이노 모델링</a>의 설치 순서를 먼저 따라 합니다. 사진 한 장으로 형태를 얻는 방식은 <a href="ai-3d-model-generators.html">3D 모델을 만드는 AI 도구 비교</a>에 있습니다.</p>
+<h2 id="s2">복사해 쓰는 지시서 한 장</h2>
+<p>예를 들어 바깥 크기 12,000 × 9,000인 3층 건물을 맡긴다고 하겠습니다. 대괄호 안이 예시 건물의 값이니 내 값으로 바꿔 씁니다.</p>
+<pre><code>목표: 3층 건물의 슬래브, 외벽, 파라펫, 창, 계단, 남측 루버를 라이노에 모델링해줘.
+가구와 조경은 만들지 마.
+
+조건: 단위는 mm. 1층 슬래브 윗면이 Z 0, 남서쪽 외벽 바깥 모서리가 원점이야.
+외벽 바깥면은 가로(X, 동서) [12000], 세로(Y, 남북) [9000]. 슬래브 두께는 [200].
+층고는 슬래브 윗면에서 위층 슬래브 윗면까지야.
+1층 [4200], 2층 [3600], 3층 [3600].
+파라펫 윗면은 지붕 슬래브 윗면보다 [1100] 위.
+루버는 폭 [50], 깊이 [150], 중심 간격 [300].
+첫 루버 중심은 X [150], 마지막 중심은 X [11850].
+미정: [외벽과 파라펫 두께, 창 크기, 계단 위치와 슬래브 개구부, 루버 높이와 벽에서 띄울 거리]
+
+단계: 아래 순서대로 해줘.
+1. 레벨표와 루버 개수, 미정 값의 후보를 보고하고 멈춰줘.
+2. 내가 확인하면 슬래브, 외벽, 파라펫을 만들어줘.
+3. 창과 계단을 만들어줘.
+4. 루버는 스크립트로 반복해서 만들어줘.
+
+규칙: 레이어는 재료별로 나눠줘. 슬래브, 외벽, 루버는 닫힌 솔리드로 만들어줘.
+조건에 없는 치수를 썼으면 추정이라고 적어줘.
+
+검수: 모델에서 직접 재서 아래 값과 비교해줘.
+슬래브 윗면 2층 Z [4200], 3층 Z [7800], 지붕 Z [11400].
+파라펫 윗면 Z [12500], 루버 [40]개.
+네 방향 입면을 캡처해서 떠 있거나 겹친 부재를 찾아줘.
+
+보고: 파일 경로, 잰 값, 추정한 값, 남은 문제를 8줄 안에 적어줘.
+
+제한: 내가 확인한 뒤 [40]분 안에 1차본. 넘으면 멈추고 어디까지 했는지 적어줘.
+</code></pre>
+<p>검수 칸의 숫자는 조건 칸에서 나옵니다. 4,200 + 3,600 + 3,600 = <strong>11,400</strong>이고, 파라펫 1,100을 더하면 <strong>12,500</strong>입니다. 지붕 값만 재면 한 층이 200 높고 다른 층이 200 낮을 때 맞은 것처럼 보이므로 층마다 적습니다. 조건을 바꾸면 검수 칸도 다시 계산합니다.</p>
+<p class="fbtn"><a href="../free/ai-modeling-brief.html" data-ga="free_page_click" data-material="modeling_brief_2701" data-spot="mid" data-book="ai-modeling-claude-code">지시서 틀을 PDF로 받기</a></p>
+<h2 id="s3">일곱 칸은 왜 필요하고, 빠지면 무엇이 틀어지나</h2>
+<p><strong>목표</strong>에는 만들 것과 만들지 않을 것을 적습니다. 목표에 적은 부재는 <mark class="nw">검수할 목록</mark>이 됩니다. 파라펫을 목표에 적지 않으면 빠진 채로 와도 지시를 어긴 것이 아닙니다. 만들지 않을 것까지 적어야 남는 부재도 가려낼 수 있습니다.</p>
+<p><strong>조건</strong>은 숫자보다 <mark class="nw">재는 면</mark>이 중요합니다. 층고 3,600을 슬래브 윗면에서 위층 슬래브 밑면까지로 읽으면 층마다 슬래브 두께 200이 더해집니다. 세 층이면 지붕 높이는 12,000이 되어 600이 어긋납니다. 지시서에 적은 숫자는 그대로라서 지시서만 다시 읽어서는 찾기 어렵습니다. 평면 치수에도 같은 문제가 있으며 <a href="net-dimension-centerline.html">안목치수와 중심선치수</a>에서 다룹니다.</p>
+<p><strong>미정</strong>은 조건 칸 안에 따로 둡니다. 빈칸만 보면 내가 깜빡한 값인지, AI에게 맡긴 값인지, 아직 고민 중인 값인지 구별할 수 없습니다. 디지트 교재도 비워 두면 AI가 그럴듯한 숫자를 지어 넣는다고 적고, 정하지 않은 값은 "⁠미정"⁠으로 쓰게 합니다.</p>
+<p><strong>단계</strong>는 작업 순서이면서 멈출 자리입니다. 벽과 창, 계단은 모두 층 레벨을 물려받습니다. 레벨표에서 틀린 값은 표 한 줄로 고치지만, 창까지 만든 뒤에는 그 층에 붙은 부재를 모두 옮겨야 합니다. 그래서 첫 단계는 <mark class="nw">보고하고 멈추기</mark>입니다.</p>
+<p><strong>규칙</strong>에는 건물이 바뀌어도 같은 말을 적습니다. 클로드 코드를 쓴다면 작업 폴더의 CLAUDE.md로 옮겨 매번 붙이지 않아도 됩니다.</p>
+<p><strong>검수</strong>는 대상, 재는 방법, 맞는 값이 한 줄에 있어야 합니다. "⁠잘 됐는지 확인해줘"⁠라고만 쓰면 무엇을 통과로 볼지도 AI가 정하게 됩니다.</p>
+<p><strong>보고와 제한</strong>은 중간 상태를 남기는 칸입니다. 잰 값과 추정한 값을 나눠 받고, 추정한 줄부터 확인합니다.</p>
+<h2 id="s4">잘못 쓴 지시와 고친 지시</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>잘못 쓴 지시</th>
+<th>틀어지는 곳</th>
+<th>고친 지시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1층 4,200, 2층과 3층 3,600으로 올려줘</td>
+<td>재는 면에 따라 지붕 높이가 달라짐</td>
+<td>층고는 모두 슬래브 윗면끼리, 1층 4,200, 2층과 3층 3,600. 지붕 슬래브 윗면은 Z 11,400</td>
+</tr>
+<tr>
+<td>루버를 300 간격으로 채워줘</td>
+<td>중심 간격인지 빈틈인지 모름</td>
+<td>중심 간격 300, 첫 중심 X 150, 마지막 X 11,850, 모두 40개</td>
+</tr>
+<tr>
+<td class="nw">창은 적당히 넣어줘</td>
+<td>추정값이 설계값처럼 남음</td>
+<td>창 크기는 미정, 후보를 표로 보여주고 멈춰줘</td>
+</tr>
+<tr>
+<td>모델이 이상해, 다시 해줘</td>
+<td>맞는 부분까지 바뀔 수 있음</td>
+<td>2층 슬래브 윗면이 Z 4,400이야. 4,200으로 내리고, 위층도 같이 옮겨서 3층 윗면은 7,800, 지붕 윗면은 11,400에 맞춰줘</td>
+</tr>
+</tbody>
+</table></div>
+<p>루버 줄을 계산해 보면 차이가 큽니다. 중심 간격이 300이면 (11,850 - 150) ÷ 300 + 1 = <strong>40개</strong>입니다. 300을 루버 사이 빈틈으로 읽으면 폭 50이 더해져 중심 간격은 350이 되고, 같은 구간에 <strong>34개</strong>만 들어갑니다. 간격과 함께 <mark class="nw">시작, 끝, 개수</mark>를 적으면 하나가 어긋날 때 바로 알 수 있습니다.</p>
+<p>개수뿐 아니라 방향의 수도 숫자로 정할 수 있습니다. 디지트가 스타벅스 다자이후를 라이노로 지을 때 1차본은 각재 방향이 제각각이었습니다. 사선 방향 4개와 줄기 1개로 고정하고 무작위를 없앤 뒤에야 규칙 있는 짜임이 됐습니다.</p>
+<h2 id="s5">내 건물 값은 이 순서로 채웁니다</h2>
+<p>위에서 아래로 쓰지 말고 검산할 값을 먼저 만듭니다.</p>
+<ol>
+<li>도면이나 스케치에서 숫자로 읽히는 값만 표에 옮깁니다.</li>
+<li>값마다 재는 면을 적습니다. 층고는 어느 면끼리인지, 벽은 바깥면인지 중심선인지 씁니다.</li>
+<li>나머지 값은 "⁠미정"⁠에 모읍니다.</li>
+<li>층고를 더해 지붕 높이를, 반복 부재는 개수를 손으로 계산합니다. 이 값이 검수 칸에 들어갑니다.</li>
+<li>다른 부재가 기대는 것부터 단계를 세우고, 첫 단계 끝에 멈춤을 넣습니다.</li>
+<li>목표와 제한을 적고, 여러 건물에 되풀이할 말은 규칙으로 옮깁니다.</li>
+</ol>
+<p>디지트가 명작 7채를 지을 때 쓴 '⁠건물 모델링 지시서'⁠는 도면과 사진을 찾는 리서치로 시작하고, 캡처를 참고 사진과 비교해 최소 2회 고치게 합니다. 내 설계안에 쓸 때는 리서치 줄을 <strong>내 치수표 정리</strong>로, 사진 비교를 <strong>레벨과 개수 검산</strong>으로 바꿉니다.</p>
+<h2 id="s6">1차본은 라이노에서 직접 잽니다</h2>
+<p>AI의 보고와 별개로 사람이 확인할 때 쓰는 명령입니다.</p>
+<ul>
+<li><strong>BoundingBox</strong>: 선택한 객체를 감싸는 상자의 크기를 확인합니다. 출력을 None으로 두면 크기만 명령행에 나옵니다. 루버 높이는 미정이라 빼고 재면, 예시 건물의 높이는 1층 슬래브 두께까지 더해 12,700입니다.</li>
+<li><strong>SelOpenPolysrf</strong>와 <strong>SelOpenSrf</strong>: 앞의 것은 열린 폴리서피스를, 뒤의 것은 열린 서피스를 모두 선택합니다. 솔리드로 시킨 벽이 선택되면 그 벽부터 확인합니다.</li>
+<li><strong>ShowEdges</strong>: Naked edges를 고르면 다른 모서리와 이어지지 않은 열린 모서리를 표시합니다.</li>
+</ul>
+<p>숫자가 맞아도 위치와 모양은 틀릴 수 있어 캡처도 같이 확인합니다. 교재의 낙수장 1차본은 폭포가 집 앞에 떨어졌습니다. 이때 쓴 수정 문장은 지하 평면에서 폭포 끝 선이 거실 아래를 지나니 그 선에 맞추라는 내용입니다. <mark>어디가, 어느 도면과, 어떻게 다른지</mark>가 한 문장에 있습니다. 고칠 때는 파일을 새 번호로 저장하고 한 번에 하나씩 시킵니다.</p>
+<h2 id="s7">자주 묻는 질문</h2>
+<p><strong>지시서는 길수록 좋습니까?</strong>
+길이보다 검산할 값이 있는지가 먼저입니다. 건물마다 같은 규칙은 파일로 따로 두면 지시서가 짧아집니다.</p>
+<p><strong>"⁠모르면 물어봐"⁠라고 적으면 충분합니까?</strong>
+그 한 줄에만 맡기지 않는 편이 안전합니다. 미정 값을 이름으로 적고, 첫 단계에서 멈추게 하고, 보고에서 추정값을 확인합니다.</p>
+<p><strong>렌더를 시킬 때도 같은 지시서를 씁니까?</strong>
+렌더는 따로 씁니다. 라이노 캡처를 첫 번째 이미지로 넣고 카메라 구도, 건물 형태, 비례, 부재 개수와 위치를 그대로 두라는 문장을 맨 앞에 씁니다.</p>
+<p>라이노 명령은 맥닐의 Rhino 8 도움말 <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/boundingbox.htm">BoundingBox</a>, <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm">선택 명령</a>, <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/showedges.htm">ShowEdges</a>에서 확인했습니다. 3층 건물과 그 지시서는 설명을 위해 만든 예시이고 라이노에서 실행한 결과는 싣지 않았습니다. 다자이후와 낙수장은 교재에 실린 실제 작업입니다.</p>
+<p>명작 7채의 치수표와 지시서, 고치기 전과 후는 전자책 <a href="https://digitart.kr/ebooks/ai-modeling-claude-code.html">AI 건축 모델링 종합편</a>에 건물별로 실려 있습니다.</p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  <aside class="goal"><a class="gimg" href="../ebooks/ai-modeling-claude-code.html"><img src="../ebooks/img/ai-modeling-claude-code/cover.jpg" alt="" loading="lazy"></a><div><em>이 글과 이어지는 전자책</em><b>[클로드 코드] AI 건축 모델링 종합편</b><p>낙수장부터 시드니 오페라 하우스까지 명작 7채를 도면 근거로 클로드 코드와 라이노 8에서 모델링하고, 같은 구도로 AI 렌더와 리터치까지 이어 가는 123쪽 교재입니다.</p><a class="gbtn" href="../ebooks/ai-modeling-claude-code.html">전자책 보기</a></div></aside>
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="nanobanana-interior-materials-prompt.html"><img src="img/nanobanana-interior-materials-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나</span></a><a href="ai-landscape-garden-mockup.html"><img src="img/ai-landscape-garden-mockup/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI 조경 시안, 마당과 정원 사진 한 장으로 조경 계획 이미지 만드는 법</span></a><a href="ai-photo-cleanup-inpainting.html"><img src="img/ai-photo-cleanup-inpainting/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI로 건축 사진에서 전선, 간판, 자동차를 지우는 법, 부분 편집⁠(인페인팅)⁠은 어디까지 믿어도 되나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/track.js" defer></script>
+</body>
+</html>

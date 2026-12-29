@@ -174,7 +174,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </tbody>
 </table></div>
 <figure class="fig dia"><a class="dz" href="img/rhino-make2d-drawings/fig_flow.jpg" target="_blank" rel="noopener"><img src="img/rhino-make2d-drawings/fig_flow.jpg" alt="3D 모델에서 입면은 Make2D로, 평면과 단면은 클리핑 평면을 거쳐 선으로 뽑는 두 갈래 흐름" loading="lazy" width="2400" height="1350"></a><figcaption>3D 모델에서 입면은 Make2D로, 평면과 단면은 클리핑 평면을 거쳐 선으로 뽑는 두 갈래 흐름</figcaption></figure>
-<p>뽑은 선을 레이아웃에 놓고 축척, PDF로 내보내는 과정은 라이노 레이아웃으로 도면 출력하는 법에 따로 정리했습니다. 이 글은 그 앞 단계, 종이에 올릴 선을 만드는 데까지 다룹니다.</p>
+<p>뽑은 선을 레이아웃에 놓고 축척, PDF로 내보내는 과정은 <a href="rhino-layout-print-scale.html">라이노 레이아웃으로 도면 출력하는 법</a>에 따로 정리했습니다. 이 글은 그 앞 단계, 종이에 올릴 선을 만드는 데까지 다룹니다.</p>
 <h2 id="s2">도면을 뽑기 전에 모델은 어떻게 정리하나</h2>
 <p>뽑기 전에 할 일은 <strong>서로 뚫고 지나가는 개체의 교차선 만들기와 레이어 나누기</strong> 두 가지입니다. Make2D 도움말의 주의 사항은 이렇게 적었습니다. "If two objects pass through each other, the Make2D command will not create the intersection line." 벽에 박힌 기둥이나 슬래브를 뚫은 계단실은 교차선이 비어서 나옵니다. 이런 곳은 Intersect 명령으로 두 개체가 만나는 곳에 커브를 만들고, 그 커브를 Make2D에 넣을 개체에 함께 고릅니다.</p>
 <p>레이어는 벽, 슬래브, 창호, 가구처럼 부재별로 나눠 둡니다. 단면 해치와 인쇄 굵기를 <mark class="nw">레이어 단위로</mark> 주기 때문입니다. 잘린 면에 해치가 채워지려면 단면이 닫혀 있어야 합니다. Section 명령 도움말도 해치는 닫힌 단면에서만 만든다고 적었으니, 벽과 슬래브는 닫힌 솔리드로 모델링해 둡니다.</p>
@@ -317,7 +317,7 @@ nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid curr
 </tbody>
 </table></div>
 <p>도움말에는 <u>단면 스타일의 색이 인쇄 색보다 앞선다</u>는 문장이 레이어, 개체, 클리핑 평면 세 페이지에 모두 있습니다. 해치 색을 인쇄 색으로 바꿨는데 그대로라면 Section Style 쪽 색을 봅니다.</p>
-<p>인쇄 굵기는 레이어의 <mark class="nw">Print Width</mark> 칸에서 고르고, 찍지 않을 레이어는 No Print로 둡니다. 잘린 벽과 슬래브는 굵게, 뒤쪽 입면 선은 가늘게 나누는 식으로 레이어마다 다르게 줍니다. 굵기 값, 헤어라인, 화면에서 인쇄 굵기를 미리 보는 PrintDisplay는 라이노 레이아웃 출력 노트에 있습니다.</p>
+<p>인쇄 굵기는 레이어의 <mark class="nw">Print Width</mark> 칸에서 고르고, 찍지 않을 레이어는 No Print로 둡니다. 잘린 벽과 슬래브는 굵게, 뒤쪽 입면 선은 가늘게 나누는 식으로 레이어마다 다르게 줍니다. 굵기 값, 헤어라인, 화면에서 인쇄 굵기를 미리 보는 PrintDisplay는 <a href="rhino-layout-print-scale.html">라이노 레이아웃 출력 노트</a>에 있습니다.</p>
 <figure class="fig dia"><a class="dz" href="img/rhino-make2d-drawings/fig_section_style.jpg" target="_blank" rel="noopener"><img src="img/rhino-make2d-drawings/fig_section_style.jpg" alt="잘린 벽은 굵은 선과 해치, 뒤쪽 선은 가는 선으로 나뉜 단면도를 레이어 패널의 Section Style과 Print Width 칸과 연결한 그림" loading="lazy" width="2400" height="1350"></a><figcaption>잘린 벽은 굵은 선과 해치, 뒤쪽 선은 가는 선으로 나뉜 단면도를 레이어 패널의 Section Style과 Print Width 칸과 연결한 그림</figcaption></figure>
 <h2 id="s7">뽑은 도면 선은 어떻게 정리하나</h2>
 <p>뽑은 선은 <strong>자리, 레이어, 빠진 선</strong> 순서로 정리합니다.</p>
@@ -346,7 +346,7 @@ ClippingDrawings 도면은 클리핑 평면을 옮길 때만 저절로 바뀝니
   <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
   <aside class="goal t"><div><em>디지트 유튜브</em><b>건축 해설 영상을 꾸준히 올립니다</b><p>건축 사건, 설계 도구, AI 작업법을 영상으로 풀어 디지트TV에 올립니다. 새 영상 소식을 받으려면 구독해 주세요.</p><a class="gbtn" href="https://www.youtube.com/@digit1212?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a></div></aside>
 </article>
-<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="grasshopper-data-tree.html"><img src="img/grasshopper-data-tree/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나</span></a><a href="architecture-rendering-meaning.html"><img src="img/architecture-rendering-meaning/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>건축 렌더링이란 무엇이고, 투시도, 조감도, CG와 어떻게 다른가</span></a><a href="corner-cut-setback.html"><img src="img/corner-cut-setback/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>가각전제 3m는 어디서 어디까지인가, 잘린 변은 4.24m</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="architecture-drawing-english-terms.html"><img src="img/architecture-drawing-english-terms/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>건축 도면 영어 용어와 약어 30여 개, 평면도, 입면도, 단면도부터 TYP, NTS, EL까지</span></a><a href="rhino-layout-print-scale.html"><img src="img/rhino-layout-print-scale/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>라이노 레이아웃으로 도면 출력하는 법, 축척 고정과 선 두께, PDF 저장까지</span></a><a href="grasshopper-data-tree.html"><img src="img/grasshopper-data-tree/thumb.jpg" alt="" loading="lazy"><em>설계 도구</em><span>그래스호퍼 데이터 트리란 무엇이고, 리스트는 왜 꼬이나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
 
 <div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
 <script src="../assets/nav.js" defer></script>

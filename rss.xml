@@ -6,7 +6,43 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>라이노 레이아웃으로 도면 출력하는 법, 축척 고정과 선 두께, PDF 저장까지</title>
+    <link>https://digitart.kr/notes/rhino-layout-print-scale.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-layout-print-scale.html</guid>
+    <description>라이노 8에서 도면을 출력하려면 레이아웃을 만들고, 디테일 뷰에 축척을 넣어 잠그고, 레이어마다 인쇄 선 두께를 정한 뒤 Print 대화상자에서 Rhino PDF로 저장합니다. 맥닐 공식 도움말의 명령과 옵션 이름으로 순서를 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino-layout-print-scale/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 공모전은 어디서 찾고 어떻게 준비하나, 학생이 낼 수 있는 공모전과 요강 읽는 법</title>
+    <link>https://digitart.kr/notes/architecture-competitions-guide.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-competitions-guide.html</guid>
+    <description>국토교통부 한국건축문화대상 학생설계 공모전, 한국건축가협회 대한민국건축대전, 서울특별시 건축상 학생 아이디어 부문, eVolo 고층건축 공모전의 2026년 요강으로 공고 찾는 곳, 응모 자격, 제출물 규격, 저작권 조항, 상금, 준비 일정을 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-competitions-guide/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>외부 계단 법규, 옥외계단과 피난용 외부 계단은 무엇이 다른가</title>
+    <link>https://digitart.kr/notes/exterior-stair-rules.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/exterior-stair-rules.html</guid>
+    <description>건물 밖 계단에도 계단참, 난간, 유효 높이 2.1m 기준이 걸리지만 용도별 너비 기준은 옥내계단에만 걸립니다. 바깥쪽 피난계단의 0.9m와 창문 2m, 시행령 제36조 옥외피난계단을 조문으로 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/exterior-stair-rules/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 도면 영어 용어와 약어 30여 개, 평면도, 입면도, 단면도부터 TYP, NTS, EL까지</title>
+    <link>https://digitart.kr/notes/architecture-drawing-english-terms.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-drawing-english-terms.html</guid>
+    <description>평면도, 입면도, 단면도의 영어 이름, 설계 치수와 바닥 높이를 영어로 적는 법, 도면에 흔히 쓰는 약어 TYP, NTS, EL, 도면 번호 A-201 읽는 법을 KS 용어 표준과 미국 국가CAD표준 계열 문서, 영국 정부 문서 기준으로 모았습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-drawing-english-terms/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>AI 조경 시안, 마당과 정원 사진 한 장으로 조경 계획 이미지 만드는 법</title>
     <link>https://digitart.kr/notes/ai-landscape-garden-mockup.html</link>

@@ -6,7 +6,43 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>건축학과 5년제와 4년제 차이, 건축학 교육 인증은 무엇이고 왜 중요한가</title>
+    <link>https://digitart.kr/notes/architecture-5year-4year.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/architecture-5year-4year.html</guid>
+    <description>5년제 건축학과(건축학사)와 4년제 건축공학과(공학사)는 배우는 내용, 인증 기관, 건축사 시험으로 가는 길이 다릅니다. 한국건축학교육인증원 인증의 뜻과 국내 인증 프로그램 76개, 캔버라 협약까지 공식 자료로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/architecture-5year-4year/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>건축 컨셉 이미지 보드는 어떻게 만들고, AI로 어디까지 도울 수 있나</title>
+    <link>https://digitart.kr/notes/concept-image-board-ai.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/concept-image-board-ai.html</guid>
+    <description>건축 컨셉 이미지 보드를 대지 사진, 재료, 빛, 인물 장면 네 칸으로 나눠 만드는 순서, 남의 사진을 쓸 때 저작권법 제28조, 제30조, 제37조가 정한 범위와 출처 표기, AI 생성 이미지를 넣을 때 표기할 것과 한계를 정리했습니다.</description>
+    <category>AI와 건축</category>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/concept-image-board-ai/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>엘리베이터 설치 의무 기준과 승강기 크기, 비상용 승강기는 언제 두나</title>
+    <link>https://digitart.kr/notes/elevator-installation-rules.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/elevator-installation-rules.html</guid>
+    <description>6층 이상이면서 연면적 2천㎡ 이상이면 승강기를 둔다는 건축법 제64조부터 용도별 설치 대수 계산, 높이 31m를 넘으면 더하는 비상용 승강기, 승강장 6㎡, 장애인용 승강기 1.1×1.35m 크기까지 조문 번호와 함께 정리했습니다.</description>
+    <category>공간 기술</category>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/elevator-installation-rules/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>라이노 파일 용량 줄이는 법 11가지, 저장 옵션부터 메시, 블록, Purge까지</title>
+    <link>https://digitart.kr/notes/rhino-file-size-reduce.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/rhino-file-size-reduce.html</guid>
+    <description>라이노 3dm 파일이 무거울 때 Save small 저장, Purge, 블록, 렌더 메시 설정, ReduceMesh, 가져온 DWG 정리, Rebuild, Worksession까지 용량을 줄이는 방법 11가지를 맥닐 라이노 8 공식 도움말 기준으로 정리했습니다.</description>
+    <category>설계 도구</category>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/rhino-file-size-reduce/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>라이노 레이아웃으로 도면 출력하는 법, 축척 고정과 선 두께, PDF 저장까지</title>
     <link>https://digitart.kr/notes/rhino-layout-print-scale.html</link>

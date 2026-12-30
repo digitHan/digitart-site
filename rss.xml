@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>줄만 맞춰도 정돈돼 보이는 이유: 게슈탈트 원리</title>
+    <link>https://digitart.kr/notes/gestalt-principles.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/gestalt-principles.html</guid>
+    <description>게슈탈트 원리는 가까운 것, 닮은 것, 이어지는 것을 한 묶음으로 보는 규칙입니다. 1923년 글의 점 예시와 2012년 리뷰를 바탕으로 건축 포트폴리오의 정렬, 간격, 묶음, 색을 고치는 순서를 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/gestalt-principles/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>"이 중에 본인이 한 건 어디죠?": 팀 작업과 기여도 보여주는 법</title>
+    <link>https://digitart.kr/notes/portfolio-team-contribution.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-team-contribution.html</guid>
+    <description>팀 프로젝트는 인원, 내가 맡은 작업 2~3개, 함께 만든 이미지를 나눠 적으면 됩니다. 해외 건축대학 지원 안내와 미국건축사협회 지침을 바탕으로 역할 문장 쓰는 법과 팀원끼리 설명을 맞추는 순서를 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-team-contribution/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>회사 도면, 포트폴리오에 넣어도 될까: 실무 자료 공개 예절</title>
+    <link>https://digitart.kr/notes/portfolio-office-work-permission.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-office-work-permission.html</guid>
+    <description>회사에서 그린 도면은 내가 그렸더라도 회사의 허락을 먼저 받아야 합니다. 저작권법의 업무상저작물 조항, 허락 메일에 적을 항목, 다시 그린 도면의 주의점, 허락을 못 받았을 때 대신 보여 줄 자료를 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-office-work-permission/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>같은 틀에 담아야 비교된다: 그리드와 기타 작업 정리법</title>
+    <link>https://digitart.kr/notes/portfolio-consistent-grid.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-consistent-grid.html</guid>
+    <description>건축 포트폴리오의 그리드를 하나로 맞추는 방법입니다. A4 가로 12단 계산값, 고정할 것과 바꿀 것, 작품 첫 쪽에 넣을 네 가지, 가구와 사진 같은 기타 작업을 맨 뒤에 모으는 법을 담았습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-consistent-grid/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>포트폴리오 이미지 출처 쓰는 법: 외부 이미지와 참고작 밝히기</title>
+    <link>https://digitart.kr/notes/portfolio-image-credits.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-image-credits.html</guid>
+    <description>포트폴리오 이미지는 직접 만든 것, 함께 만든 것, 밖에서 가져온 것으로 나누고 외부 이미지에는 작가, 제목, 출처, 사용 조건을 적습니다. 저작권법 조문과 CC, 공공누리 표기, 참고작을 밝히는 문장까지 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-image-credits/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>건축학과 5년제와 4년제 차이, 건축학 교육 인증은 무엇이고 왜 중요한가</title>
     <link>https://digitart.kr/notes/architecture-5year-4year.html</link>

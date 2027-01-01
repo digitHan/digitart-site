@@ -6,7 +6,52 @@
   <atom:link href="https://digitart.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <description>건축 이야기, 설계 도구, AI와 건축, 공간 기술을 다루는 디지트의 건축 노트입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>첫 작품이 기준선을 긋는다: 대표작과 기준점 효과</title>
+    <link>https://digitart.kr/notes/anchoring-effect.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/anchoring-effect.html</guid>
+    <description>기준점 효과는 먼저 접한 숫자가 뒤의 추정을 끌어당기는 경향입니다. 1974년 실험과 2014년 재현 연구, 체조 심판 연구를 확인하고 포트폴리오 첫 작품을 고르는 채점표를 만들었습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/anchoring-effect/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>마감 전날이 늘 모자란 이유: 계획 오류</title>
+    <link>https://digitart.kr/notes/planning-fallacy.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/planning-fallacy.html</guid>
+    <description>계획 오류는 일에 걸리는 시간을 실제보다 짧게 잡는 경향입니다. 졸업논문 예측 실험의 수치를 바탕으로 포트폴리오 작업 시간을 재고, 마감일부터 거꾸로 일정을 잡는 방법을 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/planning-fallacy/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>방위와 축척, 도면마다 무엇을 넣나: 도면 필수 표기</title>
+    <link>https://digitart.kr/notes/drawing-north-arrow-scale-bar.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/drawing-north-arrow-scale-bar.html</guid>
+    <description>배치도, 평면도, 단면도에 꼭 넣을 표기를 도면별로 정리했습니다. 방위표와 축척 막대를 두는 자리, 막대 길이 계산, 도면을 줄였을 때 1:200이 1:283이 되는 이유까지 건축법 시행규칙과 해외 도면 기준으로 확인합니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/drawing-north-arrow-scale-bar/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>파일 이름이 첫 번째 문서다: 메일 제목, 링크, 버전 관리</title>
+    <link>https://digitart.kr/notes/portfolio-file-name-email.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-file-name-email.html</guid>
+    <description>건축 포트폴리오를 메일로 낼 때 파일 이름과 메일 제목 짓는 법, 구글 드라이브 링크 권한 확인, 첨부 용량, 날짜와 버전으로 제출본을 관리하는 방법을 예시로 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-file-name-email/og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>제출 전날에는 어디까지 고칠까: 마지막 점검 순서</title>
+    <link>https://digitart.kr/notes/portfolio-final-check-order.html</link>
+    <guid isPermaLink="true">https://digitart.kr/notes/portfolio-final-check-order.html</guid>
+    <description>건축 포트폴리오 제출 직전에는 글, 도면, 쪽 번호, PDF, 메일 순서로 점검합니다. 앞 단계가 뒤 단계를 바꾸는 이유와 오류를 찾았을 때 고칠지 그대로 둘지 정하는 기준을 정리했습니다.</description>
+    <category>건축 이야기</category>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <enclosure url="https://digitart.kr/notes/img/portfolio-final-check-order/og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>도면을 작게 넣으면 읽지 않고 넘긴다: 평면과 단면 크게 싣는 법</title>
     <link>https://digitart.kr/notes/portfolio-plan-section-size.html</link>

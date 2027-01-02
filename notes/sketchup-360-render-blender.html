@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3RGG33PC8Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3RGG33PC8Q');</script>
+<title>스케치업 모델로 360 렌더링하기: 무료 렌더러 블렌더와 클로드 코드 | 디지트</title>
+<meta name="description" content="무료 프로그램 블렌더를 클로드 코드에게 말로 부탁해서 거실 360 렌더링을 작게 한 장 뽑는 순서입니다. 연습 파일과 복사해 쓰는 지시문 2개를 함께 드립니다.">
+<link rel="canonical" href="https://digitart.kr/notes/sketchup-360-render-blender.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T09:00:00+09:00">
+<meta property="og:site_name" content="건축콘텐츠연구소 디지트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스케치업 모델로 360 렌더링하기: 무료 렌더러 블렌더와 클로드 코드 | 디지트">
+<meta property="og:description" content="무료 프로그램 블렌더를 클로드 코드에게 말로 부탁해서 거실 360 렌더링을 작게 한 장 뽑는 순서입니다. 연습 파일과 복사해 쓰는 지시문 2개를 함께 드립니다.">
+<meta property="og:url" content="https://digitart.kr/notes/sketchup-360-render-blender.html">
+<meta property="og:image" content="https://digitart.kr/notes/img/sketchup-360-render-blender/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스케치업 모델로 360 렌더링하기: 무료 렌더러 블렌더와 클로드 코드", "description": "무료 프로그램 블렌더를 클로드 코드에게 말로 부탁해서 거실 360 렌더링을 작게 한 장 뽑는 순서입니다. 연습 파일과 복사해 쓰는 지시문 2개를 함께 드립니다.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "image": "https://digitart.kr/notes/img/sketchup-360-render-blender/og.jpg", "url": "https://digitart.kr/notes/sketchup-360-render-blender.html", "mainEntityOfPage": "https://digitart.kr/notes/sketchup-360-render-blender.html", "inLanguage": "ko", "author": {"@type": "Person", "@id": "https://digitart.kr/#digit", "name": "한기준", "alternateName": "디지트", "url": "https://digitart.kr/", "sameAs": ["https://www.youtube.com/@digit1212", "https://www.instagram.com/digit.tv"]}, "publisher": {"@type": "Organization", "name": "건축콘텐츠연구소 디지트", "logo": {"@type": "ImageObject", "url": "https://digitart.kr/img/logo_s.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "디지트", "item": "https://digitart.kr/"}, {"@type": "ListItem", "position": 2, "name": "건축 노트", "item": "https://digitart.kr/notes/"}, {"@type": "ListItem", "position": 3, "name": "스케치업 모델로 360 렌더링하기: 무료 렌더러 블렌더와 클로드 코드", "item": "https://digitart.kr/notes/sketchup-360-render-blender.html"}]}]}</script>
+<style>
+:root{--accent:#ffd400;--g:48px;--bg:#0b0c0e;--sub:#9a9c9f;--line:rgba(255,255,255,.14);--card:#131418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:110px}
+html,body{background:var(--bg);color:#fff;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g);background:rgba(11,12,14,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-weight:800;font-size:22px;letter-spacing:.32em}
+nav .menu{display:flex;gap:36px;font-size:18px;font-weight:500}
+nav .menu a{opacity:.85}
+nav .menu a:hover,nav .menu a.on{opacity:1;color:var(--accent)}
+nav .ad{font-size:17px;font-weight:600;padding:11px 20px;border:1.5px solid currentColor}
+.kicker{font-size:19px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.kicker i{width:28px;height:2px;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.3)}
+.chips a.on,.chips a:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.end{border-top:1px solid var(--line);padding:56px var(--g) 64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.end a{font-size:17px;font-weight:700;padding:14px 22px;border:1.5px solid rgba(255,255,255,.5)}
+.end a.pri{background:var(--accent);border-color:var(--accent);color:#111}
+.end a:hover{border-color:var(--accent);color:var(--accent)}.end a.pri:hover{background:#fff;border-color:#fff;color:#111}
+@media (max-width:760px){:root{--g:20px}nav{padding:16px var(--g)}nav .menu{display:none}nav .logo{font-size:19px}nav .ad{font-size:15px;padding:8px 12px}}
+
+.art{max-width:820px;margin:0 auto;padding:150px var(--g) 40px}
+.crumb{font-size:16px;color:var(--sub);margin-bottom:22px}.crumb a:hover{color:var(--accent)}
+.art h1{font-size:48px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:18px 0 20px;text-wrap:balance}
+.meta{font-size:16px;color:var(--sub)}
+.sum{margin:36px 0 34px;padding:26px 30px;background:var(--card);border-left:3px solid var(--accent)}
+.sum b{display:block;font-size:17px;color:var(--accent);margin-bottom:12px}
+.sum strong{color:#fff;font-weight:800}.sum mark{color:#fff;font-weight:700;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.sum li{font-size:18px;line-height:1.65;color:#e6e6e7;margin-left:20px;text-wrap:pretty}.sum li+li{margin-top:8px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--accent);display:grid;place-items:center}
+.vid .play:before{content:"";border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:15px;color:var(--sub);margin:10px 0 0}
+.toc{margin:40px 0 8px;padding:24px 28px;border:1px solid var(--line)}
+.toc b{font-size:16px;color:var(--sub);display:block;margin-bottom:10px}
+.toc ol{margin-left:20px}.toc li{font-size:17px;line-height:1.9;text-wrap:balance}.toc a:hover{color:var(--accent)}
+.body h2{font-size:30px;line-height:1.35;font-weight:800;margin:64px 0 20px;padding-top:22px;border-top:2px solid var(--accent);text-wrap:balance}
+.body p{font-size:19px;line-height:1.85;color:#dcdddf;margin:0 0 20px;text-wrap:pretty}
+.body ul,.body ol{margin:0 0 22px 22px}
+.body li{font-size:18.5px;line-height:1.8;color:#dcdddf;text-wrap:pretty}.body li+li{margin-top:6px}
+.body strong{color:#fff;font-weight:700}
+.body mark{color:#fff;background:linear-gradient(transparent 52%,rgba(255,212,0,.34) 52%);padding:0 2px}
+.body u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.body .call{margin:30px 0 32px;padding:24px 28px;background:var(--card);border-left:4px solid var(--accent)}
+.body .call p{font-size:21px;line-height:1.7;font-weight:600;color:#fff;margin:0}.body .call p+p{margin-top:12px}
+.body .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;margin:30px 0 34px;background:var(--line);border:1px solid var(--line)}
+.body .stats div{background:var(--bg);padding:22px 20px 20px}
+.body .stats b{display:block;font-size:36px;line-height:1.15;font-weight:800;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.body .stats span{display:block;text-wrap:balance;font-size:15.5px;line-height:1.55;color:#bfc0c3;margin-top:10px}
+.nw{white-space:nowrap}
+.goal{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:56px 0 8px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.goal.t{grid-template-columns:1fr}
+.goal .gimg img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.goal em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.by{display:grid;grid-template-columns:56px 1fr;gap:18px;margin:56px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}.by b{display:block;font-size:18px;font-weight:800;color:#fff}
+.by p{font-size:15.5px;line-height:1.7;color:#c9cacd;margin:6px 0 0;text-wrap:pretty}.by .how b{display:inline;font-size:15.5px;color:var(--accent);margin-right:6px}
+.by a{display:inline-block;margin-top:10px;font-size:15px;color:var(--accent)}
+.meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.goal b{display:block;font-size:22px;line-height:1.45;font-weight:800;color:#fff;text-wrap:balance}
+.goal p{font-size:16px;line-height:1.7;color:#c9cacd;margin:10px 0 18px;text-wrap:pretty}
+.goal .gbtn{display:inline-block;font-size:16px;font-weight:800;padding:12px 20px;background:var(--accent);color:#111}.goal .gbtn:hover{filter:brightness(1.08)}
+.body .bars{margin:30px 0 34px;padding:26px 28px 22px;background:var(--card);border:1px solid var(--line)}
+.body .bars .bt{font-size:17px;font-weight:800;color:#fff;margin:0 0 14px;line-height:1.5}.body .bars .br+.bt{margin-top:28px}
+.body .bars .bt small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+.body .bars .br{display:grid;grid-template-columns:236px 1fr 84px;align-items:center;gap:14px;margin:10px 0}
+.body .bars .bn{font-size:15.5px;line-height:1.4;color:#dcdddf}.body .bars .bn small{display:block;font-size:13px;color:var(--sub)}
+.body .bars .bb{height:14px;background:#24262c}.body .bars .bb i{display:block;height:100%;background:var(--accent)}
+.body .bars .br b{font-size:16px;font-weight:800;color:#fff;text-align:right;white-space:nowrap}
+.body .bars .bf{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0 0}
+.fig{margin:30px 0 32px}.fig img{width:100%;height:auto;border:1px solid var(--line)}
+.fig.tall{max-width:540px;margin-left:auto;margin-right:auto}
+.fig.dia .dz{display:block;cursor:zoom-in}
+@media(max-width:700px){.fig.dia .dz{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.dia img{width:720px;max-width:none}}
+.fig figcaption{font-size:15px;line-height:1.6;color:var(--sub);margin-top:10px;text-wrap:balance}
+.tbl{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--line)}
+.tbl::-webkit-scrollbar{height:6px;background:var(--line)}.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:0}.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}.tbl::-webkit-scrollbar-button{display:none;width:0;height:0}.tbl::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px}
+.tbl th{font-size:15px;font-weight:700;text-align:left;padding:13px 14px;background:#1a1c21;color:var(--accent);white-space:nowrap}
+.tbl td{font-size:16px;line-height:1.6;text-wrap:balance;padding:13px 14px;border-top:1px solid var(--line);color:#dcdddf;vertical-align:top}
+.more{max-width:820px;margin:0 auto;padding:40px var(--g) 20px}
+.more h2{font-size:24px;font-weight:800;margin-bottom:20px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel a{display:block;border:1px solid var(--line);background:var(--card)}
+.rel a:hover{border-color:var(--accent)}
+.rel img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.notes{padding-top:28px}.notes .rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rel em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);padding:14px 16px 0}.rel em+span{padding-top:6px}
+.notes .all{display:inline-block;margin-top:22px;font-size:16px;font-weight:700;padding:12px 18px;border:1.5px solid rgba(255,255,255,.5)}.notes .all:hover{border-color:var(--accent);color:var(--accent)}
+.rel span{display:block;font-size:17px;font-weight:700;line-height:1.45;padding:14px 16px 16px;text-wrap:balance}
+@media (max-width:760px){.art{padding-top:110px}.art h1{font-size:32px}.sum{padding:20px 18px}.sum li{font-size:17px}
+ .body h2{font-size:24px;margin-top:52px}.body .call{padding:20px 18px}.body .call p{font-size:18.5px}.body .stats b{font-size:26px}.body .stats div{padding:18px 14px 16px}.goal{grid-template-columns:1fr;gap:18px;padding:20px 18px}.goal .gimg{max-width:220px}.goal b{font-size:19.5px}.body .bars{padding:20px 16px 18px}.body .bars .br{grid-template-columns:1fr 64px;gap:6px 10px}.body .bars .bn{grid-column:1/-1}.body .bars .bt small{display:block;margin:4px 0 0}.body p{font-size:17.5px}.body li{font-size:17px}.rel,.notes .rel{grid-template-columns:1fr}.vid .play{width:64px;height:64px;margin:-32px 0 0 -32px}}
+.body pre{margin:26px 0 30px;padding:24px 28px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font-family:inherit;text-wrap:pretty}
+.body pre code{font-family:inherit;font-size:17px;line-height:1.75;color:#e6e6e7}
+@media(max-width:760px){.body pre{padding:20px 18px}.body pre code{font-size:16px}}
+.body pre{position:relative;padding-top:58px}.body pre .cpy{position:absolute;top:12px;right:12px;font:800 15px/1 inherit;font-family:inherit;padding:10px 16px;background:var(--accent);color:#111;border:0;cursor:pointer}.body pre .cpy:hover{filter:brightness(1.08)}</style>
+<link rel="stylesheet" href="../assets/nav.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="건축콘텐츠연구소 디지트 처음으로"><svg class="lg" viewBox="40 64 1056 300" aria-hidden="true"><g stroke="#071a2e" stroke-linejoin="round"><path d="M175 72 300 143V288L175 357 48 288V143ZM175 170 135 192V238L175 260 213 238V192Z" fill="#fff" fill-rule="evenodd" stroke-width="4"/><path d="M175 122V170L135 192V238L175 260 213 238 258 265 175 312 90 265V170Z" fill="#8ac0ea" stroke-width="3"/><path d="M175 122 258 170V265L213 238V192L175 170Z" fill="#1d6fb9" stroke-width="3"/><path d="M258 170 300 143V288L175 357V312L258 265Z" fill="#071d36" stroke-width="3"/><path d="M175 170 213 192V238L175 260 135 238V192Z" fill="none" stroke-width="3"/></g><g fill="none" stroke="currentColor" stroke-width="13"><path d="M404 114H468A101 101 0 0 1 468 316H404Z"/><path d="M830 114H757A101 101 0 0 0 757 316H823.5V216"/></g><g fill="currentColor"><path d="M760 210H830V223H773Z"/><path d="M917 108H1088V121H917Z"/><path d="M997 121H1009V322L997 310Z"/></g><g fill="currentColor"><path d="M605 108H617V310L605 322Z"/><path d="M866 108H878V310L866 322Z"/></g></svg></a>
+  <div class="menu"><a href="../index.html#ring">영상</a><a href="../class.html">강의</a><a href="../ai/">내일짓기</a><a href="../ebooks/index.html">전자책</a><a href="../index.html#scan">공간</a><a href="../index.html#end">고객</a><a href="../interview.html">인터뷰</a><a class="on" href="../notes/index.html">건축 노트</a><a href="../dongi/">설계동기</a><a href="../about.html">소개</a></div>
+  <div class="nr"><a class="ad" href="../contact.html">문의하기</a><button type="button" class="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
+</nav>
+<article class="art">
+  <div class="crumb"><a href="index.html">건축 노트</a> / <a href="ai/index.html">AI와 건축</a></div>
+  <div class="kicker"><i></i>AI와 건축</div>
+  <h1>스케치업 모델로 360 렌더링하기: 무료 렌더러 블렌더와 클로드 코드</h1>
+  <p class="meta">글 <a href="../index.html">한기준(디지트)</a>, 2027.01.02 씀</p>
+  <div class="sum"><b>세 줄 요약</b><ul><li>무료 렌더러 블렌더와 클로드 코드로 360 렌더링을 한 장 뽑습니다.</li><li>지시문 2개를 복사해 붙여 넣으면 거실의 작은 360 이미지가 나옵니다.</li><li>연습용 집 파일은 1월 31일 밤 11시 59분까지 무료로 받을 수 있습니다.</li></ul></div>
+  <figure class="fig cover"><img src="img/sketchup-360-render-blender/thumb.jpg" alt="" width="1280" height="720"></figure>
+  <div class="toc"><b>이 글의 순서</b><ol><li><a href="#s1">준비물</a></li><li><a href="#s2">1. 폴더를 열고 집을 읽힙니다</a></li><li><a href="#s3">2. 작은 360 한 장을 뽑습니다</a></li><li><a href="#s4">3. 어색한 곳은 말로 고칩니다</a></li><li><a href="#s5">내 모델로 한 장 뽑아 보기</a></li><li><a href="#s6">그다음은 책에서 이어집니다</a></li><li><a href="#s7">집 전체를 걸어 다니는 투어가 필요하다면</a></li></ol></div>
+  <div class="body"><p>거실 한가운데 서서 사방을 둘러보는 360 렌더링을 작게 한 장 뽑아 보겠습니다. 렌더러는 무료 프로그램인 블렌더를 쓰고, 블렌더를 다루는 일은 클로드 코드에게 말로 부탁합니다. 아래 지시문 두 개를 차례로 붙여 넣으면 됩니다. 위의 이미지는 같은 자리를 크게 뽑은 것입니다.</p>
+<p>연습 파일은 <strong>1월 31일 밤 11시 59분까지</strong> 무료로 받을 수 있습니다.</p>
+<p class="fbtn" style="margin:30px 0 8px"><a href="img/sketchup-360-render-blender/jungjeongjip-free-practice.zip" download="중정집_무료연습.zip" data-ga="practice_zip" style="display:inline-block;font-size:18px;font-weight:800;padding:15px 24px;background:#ffd400;color:#111;text-decoration:none">연습 파일 무료로 받기</a></p>
+
+<h2 id="s1">준비물</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>준비물</th>
+<th>조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">블렌더</td>
+<td>무료입니다. blender.org에서 5점대 최신판을 받아 설치합니다. 이 글은 5.3에서 해 본 순서입니다</td>
+</tr>
+<tr>
+<td class="nw">클로드 데스크톱 앱</td>
+<td>앱 안의 클로드 코드를 씁니다. Pro 이상 유료 요금제가 필요합니다</td>
+</tr>
+<tr>
+<td class="nw">연습 파일</td>
+<td>위에서 받은 압축 파일을 풉니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>연습 파일에는 마당이 있는 작은 집 한 채가 들어 있습니다. 거실, 식당, 주방이 이어진 단층집이고, 집과 가구를 모두 디지트가 모델링했습니다.</p>
+<ul>
+<li><code>중정집.glb</code>: 블렌더가 여는 파일입니다. 이 글은 이 파일로 진행합니다.</li>
+<li><code>중정집.skp</code>: 같은 집의 스케치업 파일입니다.</li>
+<li><code>지시문.txt</code>: 아래 지시문 두 개를 모아 둔 파일입니다.</li>
+</ul>
+<figure class="fig"><img src="img/sketchup-360-render-blender/02.jpg" alt="연습 집을 위에서 본 모습" loading="lazy" width="1600" height="1000"><figcaption>연습 집을 위에서 본 모습</figcaption></figure>
+<h2 id="s2">1. 폴더를 열고 집을 읽힙니다</h2>
+<p>클로드 데스크톱 앱에서 <strong>Code</strong>를 누르고, 입력 칸 아래에서 <strong>Local</strong>을 고른 다음 압축을 푼 폴더를 엽니다. 그리고 첫 지시문을 붙여 넣습니다.</p>
+<pre><code>[1] 집 읽히기
+
+이 폴더의 중정집.glb를 블렌더 5점대로 열어 보고, 무엇이 들어 있는지 알려 줘. 집과 마당 크기도 나눠서 알려 줘. 블렌더는 창을 띄우지 말고 뒤에서 돌려 줘. 블렌더가 바로 안 잡히거나 다른 버전이 잡히면, 설치된 5점대 폴더를 찾아서 써 줘.
+</code></pre>
+<p>클로드가 블렌더를 실행해도 되는지 물으면 허락합니다. 그러면 집의 크기와 가구 목록을 알려 줍니다.</p>
+<figure class="fig"><img src="img/sketchup-360-render-blender/03.png" alt="첫 지시문과 클로드의 답" loading="lazy" width="1600" height="694"><figcaption>첫 지시문과 클로드의 답</figcaption></figure>
+<h2 id="s3">2. 작은 360 한 장을 뽑습니다</h2>
+<p>답이 나오면 둘째 지시문을 붙여 넣습니다. 서는 자리와 햇빛, 밝기는 이 집에 맞춰 적어 두었습니다.</p>
+<pre><code>이 집 거실에서 작은 360 렌더링을 한 장 뽑아 줘.
+- 렌더러: 사이클스(Cycles), 샘플 64, 디노이즈 켜기
+- 카메라: 파노라마, 에퀴렉탱귤러, 수평
+- 서는 자리: x 2.9, y 1.35, 높이 1.5 (미터)
+- 처음 보이는 쪽: x 5, y 6 지점을 바라보게 (월넛 벽 선반과 소파가 함께 보이는 쪽)
+- 빛: 하늘 텍스처(MULTIPLE_SCATTERING), 세기 1, 해 높이 45도, 마당(-y) 쪽에서 남서쪽으로 35도 돌린 방향(sun_rotation 215도)
+- 밝기와 색: AgX, 노출 -0.7, 화이트 밸런스 6000K에서 시작
+- 크기: 1024×512, 파일 이름은 거실360.jpg
+다 되면 이미지를 직접 열어서 주방 쪽 흰 벽을 확인하고, 그 벽이 하얗게 날아가거나 누렇게 보이면 밝기와 색을 고쳐 줘.
+</code></pre>
+<p>그래픽카드 없이 CPU 4코어로는 41초에서 53초, 그래픽카드⁠(RTX 2070)⁠가 있는 윈도우 컴퓨터에서는 23초 걸렸습니다.</p>
+<figure class="fig"><img src="img/sketchup-360-render-blender/04.png" alt="둘째 지시문과 클로드의 답" loading="lazy" width="1600" height="1166"><figcaption>둘째 지시문과 클로드의 답</figcaption></figure>
+<p>폴더에 <code>거실360.jpg</code>가 생기면 끝입니다. 사방을 한 장에 펼친 이미지라 천장과 바닥이 휘어 보이는 것이 정상입니다.</p>
+<p>이 크기는 밝기와 분위기를 확인할 때 씁니다. 가까이 들여다보면 흐리고, 같은 자리를 크게 뽑으면 책등과 나뭇결까지 보입니다.</p>
+<figure class="fig"><img src="img/sketchup-360-render-blender/05.jpg" alt="같은 곳을 작은 360과 큰 360에서 확대한 이미지" loading="lazy" width="1600" height="664"><figcaption>같은 곳을 작은 360과 큰 360에서 확대한 이미지</figcaption></figure>
+<h2 id="s4">3. 어색한 곳은 말로 고칩니다</h2>
+<ul>
+<li><strong>너무 밝을 때:</strong> "⁠노출을 낮춰 줘"</li>
+<li><strong>가구에 너무 붙었을 때:</strong> "⁠뒤로 1m 물러나 줘"</li>
+<li><strong>햇빛이 모자랄 때:</strong> "⁠해 높이를 낮춰 줘"</li>
+</ul>
+<p>한 번에 하나씩 바꿔야 무엇이 달라졌는지 알 수 있습니다.</p>
+<h2 id="s5">내 모델로 한 장 뽑아 보기</h2>
+<p>스케치업 2024부터 블렌더가 읽는 glb로 바로 내보낼 수 있습니다. <strong>파일 &gt; 내보내기 &gt; 3D 모델</strong>에서 파일 형식을 <strong>GLTF 바이너리⁠(.glb)</strong>로 고르고, 새 폴더에 저장합니다. 지시문은 네 곳만 바꿉니다.</p>
+<ul>
+<li><code>중정집.glb</code>를 내 파일 이름으로 바꿉니다.</li>
+<li>서는 자리는 <code>거실에서 가구와 벽에 가깝지 않은 곳, 눈높이 1.5m</code>로 바꿉니다.</li>
+<li>처음 보이는 쪽은 줄을 지웁니다.</li>
+<li>빛에서 마당 쪽 방향은 <code>큰 창으로 햇빛이 들어오는 방향</code>으로 바꿉니다.</li>
+</ul>
+<h2 id="s6">그다음은 책에서 이어집니다</h2>
+<p>무료 글은 작은 한 장까지입니다. 그다음 과정은 PDF 책 "⁠스케치업·라이노 모델링, 클로드로 렌더링하기"⁠에 담았습니다.</p>
+<ul>
+<li><strong>내 모델 넣기:</strong> glb로 바꾸지 않고 스케치업⁠(.skp)⁠과 라이노⁠(.3dm) 파일을 폴더에 넣습니다. 라이노 파일은 화면용 메쉬를 함께 저장해 둡니다.</li>
+<li><strong>재질:</strong> 재질 이름을 읽어 나무와 돌, 천의 결을 입히고, "⁠주방 문을 월넛으로"⁠처럼 말해서 바꿉니다.</li>
+<li><strong>구도:</strong> 프로그램이 찾아 준 여섯 자리에서 하나를 고르고 조금씩 움직입니다.</li>
+<li><strong>크게 뽑기:</strong> 발표와 인쇄에 쓸 렌더링, 4096×2048 크기의 360을 뽑습니다.</li>
+<li><strong>폰에서 둘러보기:</strong> 손가락으로 밀어서 둘러보는 파일을 만들고 건축주에게 링크로 보냅니다.</li>
+<li><strong>가구와 소품 610점:</strong> 8가지 컨셉 폴더에 나눈 가구와 소품 610점을 스케치업과 라이노에 넣을 수 있는 파일로 드립니다.</li>
+</ul>
+<figure class="fig"><img src="img/sketchup-360-render-blender/06.jpg" alt="책의 순서로 만든 둘러보는 화면" loading="lazy" width="1600" height="1010"><figcaption>책의 순서로 만든 둘러보는 화면</figcaption></figure>
+<figure class="fig"><img src="img/sketchup-360-render-blender/07.jpg" alt="함께 드리는 가구로 꾸민 거실, 카페, 라운지, 주방" loading="lazy" width="2000" height="1250"><figcaption>함께 드리는 가구로 꾸민 거실, 카페, 라운지, 주방</figcaption></figure>
+<p>두 이미지 모두 책에 들어 있는 프로그램으로 렌더링했습니다. 가구 모델 일부: Amazon Berkeley Objects, Amazon.com (CC BY 4.0)</p>
+<p class="fbtn" style="margin:30px 0 8px"><a href="https://litt.ly/digit/sale/EEnSBd1" target="_blank" rel="noopener" data-ga="book_render" style="display:inline-block;font-size:18px;font-weight:800;padding:15px 24px;background:#ffd400;color:#111;text-decoration:none">클로드로 렌더링하기 책 보기</a></p>
+
+<h2 id="s7">집 전체를 걸어 다니는 투어가 필요하다면</h2>
+<p>아래는 디지트가 스케치업 모델로 만든 투어의 화면입니다. 버튼을 누르면 이 집을 거실에서 주방까지 직접 걸어 보실 수 있습니다. 모델을 보내 주시면 이렇게 만들어 링크로 드립니다. 건축주는 폰에서 링크만 열면 됩니다.</p>
+<figure class="fig"><img src="img/sketchup-360-render-blender/08.jpg" alt="디지트가 만든 중정 집 투어의 거실, 주방, 책장 앞" loading="lazy" width="2000" height="694"><figcaption>디지트가 만든 중정 집 투어의 거실, 주방, 책장 앞</figcaption></figure>
+<p class="fbtn" style="margin:30px 0 8px"><a href="https://lucidspace.xyz/model-tour/" target="_blank" rel="noopener" style="display:inline-block;font-size:18px;font-weight:800;padding:15px 24px;background:#ffd400;color:#111;text-decoration:none">모델투어 맡기기</a></p></div>
+  <aside class="by"><img src="../img/profile/hangijun_240.jpg" alt="한기준(디지트)" width="56" height="56" loading="lazy"><div><b>한기준⁠(디지트)</b><p class="role">건축콘텐츠연구소 디지트 대표, 《라이노 시크릿노트》 저자</p><p>홍익대학교에서 건축설계를 전공하고, 2014년부터 건축 콘텐츠를 만들며 AI 활용을 가르칩니다.</p><a href="../about.html">디지트 소개 보기</a></div></aside>
+  
+</article>
+<section class="more notes"><h2>함께 보면 좋은 노트</h2><div class="rel"><a href="concept-image-board-ai.html"><img src="img/concept-image-board-ai/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>건축 컨셉 이미지 보드는 어떻게 만들고, AI로 어디까지 도울 수 있나</span></a><a href="ai-rhino-modeling-brief.html"><img src="img/ai-rhino-modeling-brief/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>AI에게 라이노 모델링을 시킬 때 지시서는 어떻게 쓰나, 치수와 순서와 확인 항목</span></a><a href="nanobanana-interior-materials-prompt.html"><img src="img/nanobanana-interior-materials-prompt/thumb.jpg" alt="" loading="lazy"><em>AI와 건축</em><span>나노바나나 인테리어 재료와 마감 프롬프트, 바닥, 벽, 가구 소재는 어떻게 적나</span></a></div><a class="all" href="index.html">건축 노트 전체 보기</a></section>
+<script>document.querySelectorAll('.body pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='cpy';b.textContent='복사';b.addEventListener('click',function(){var c=p.querySelector('code');var t=(c?c:p).innerText;var ok=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){b.textContent='길게 눌러 복사'})}else{b.textContent='길게 눌러 복사'}});p.appendChild(b)})</script>
+
+<div class="end"><a class="pri" href="../class.html">강의실 둘러보기 →</a><a href="https://www.youtube.com/@digit1212" target="_blank" rel="noopener">유튜브 구독하기 →</a><a href="../contact.html">문의하기 →</a></div>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>
